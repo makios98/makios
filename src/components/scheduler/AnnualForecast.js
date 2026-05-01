@@ -20,7 +20,7 @@ const DEFAULT_REVENUE_STREAMS = [
 
 const DEFAULT_COSTS = [
   { id: 1, name: 'Nómina / Colaboradores', monthly: 1200 },
-  { id: 2, name: 'Herramientas (Predix, Canva, etc.)', monthly: 150 },
+  { id: 2, name: 'Herramientas (MakiOS, Canva, etc.)', monthly: 150 },
   { id: 3, name: 'Marketing propio', monthly: 200 },
   { id: 4, name: 'Administración / Contador', monthly: 100 },
 ];
@@ -104,7 +104,7 @@ export default function AnnualForecast() {
 
   const handleExport = () => {
     const rows = [
-      ['Pronóstico Anual — Predix', '', '', '', '', '', '', '', '', '', '', '', '', ''],
+      ['Pronóstico Anual — MakiOS', '', '', '', '', '', '', '', '', '', '', '', '', ''],
       ['', ...MONTHS],
       ['Ingresos', ...monthlyData.map(m => m.totalRevenue.toFixed(0))],
       ['Costos', ...monthlyData.map(m => m.totalCosts.toFixed(0))],
@@ -121,7 +121,7 @@ export default function AnnualForecast() {
     const csv = rows.map(r => r.join(',')).join('\n');
     const blob = new Blob([csv], { type: 'text/csv' });
     const url = URL.createObjectURL(blob);
-    const a = document.createElement('a'); a.href = url; a.download = 'forecast-anual-predix.csv'; a.click();
+    const a = document.createElement('a'); a.href = url; a.download = 'forecast-anual-makios.csv'; a.click();
     URL.revokeObjectURL(url);
   };
 

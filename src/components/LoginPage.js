@@ -64,7 +64,7 @@ const LoginPage = ({ onLogin }) => {
               animate={{ scale: 1 }}
               transition={{ duration: 0.6, delay: 0.2 }}
             >
-              Predix
+              MakiOS
             </motion.h1>
             <p className="text-gray-300">
               {isLogin ? 'Inicia sesión en tu cuenta' : 'Crea tu cuenta gratuita'}

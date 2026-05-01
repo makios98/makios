@@ -1,5 +1,5 @@
 /**
- * Formatting Utilities for Predix
+ * Formatting Utilities for MakiOS
  */
 
 import type { Platform } from '../types';

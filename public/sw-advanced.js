@@ -1,8 +1,8 @@
 // 📱 SERVICE WORKER AVANZADO PARA PWA COMPLETA
 const CACHE_VERSION = 'v2.0.0';
-const STATIC_CACHE = `predix-static-${CACHE_VERSION}`;
-const DYNAMIC_CACHE = `predix-dynamic-${CACHE_VERSION}`;
-const API_CACHE = `predix-api-${CACHE_VERSION}`;
+const STATIC_CACHE = `makios-static-${CACHE_VERSION}`;
+const DYNAMIC_CACHE = `makios-dynamic-${CACHE_VERSION}`;
+const API_CACHE = `makios-api-${CACHE_VERSION}`;
 
 // Recursos estáticos críticos
 const STATIC_ASSETS = [
@@ -99,7 +99,7 @@ self.addEventListener('push', (event) => {
   };
   
   event.waitUntil(
-    self.registration.showNotification('Predix - Tendencia Viral', options)
+    self.registration.showNotification('MakiOS - Tendencia Viral', options)
   );
 });
 

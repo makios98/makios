@@ -147,7 +147,7 @@ const TechnologyPage = () => {
               <div className="w-8 h-8 bg-gradient-to-r from-blue-500 to-cyan-400 rounded-lg flex items-center justify-center">
                 <Brain className="w-5 h-5 text-white" />
               </div>
-              <span className="text-xl font-bold text-white">Predix</span>
+              <span className="text-xl font-bold text-white">MakiOS</span>
               <span className="text-xs bg-cyan-500/20 text-cyan-400 px-2 py-1 rounded-full">AI-Powered</span>
             </div>
 
@@ -306,7 +306,7 @@ const TechnologyPage = () => {
               ¿Listo para Experimentar el Poder de la IA?
             </h2>
             <p className="text-xl text-gray-400 mb-8">
-              Únete a miles de empresas que ya utilizan Predix para anticipar tendencias virales
+              Únete a miles de empresas que ya utilizan MakiOS para anticipar tendencias virales
             </p>
             
             <div className="flex flex-col sm:flex-row gap-4 justify-center">

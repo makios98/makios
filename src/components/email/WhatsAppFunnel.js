@@ -146,7 +146,7 @@ export default function WhatsAppFunnel() {
     const all = seq.messages.map((m, i) =>
       `════ ${m.moment} ════\n🕐 ${m.delay}\n\n${m.template(data)}`
     ).join('\n\n' + '─'.repeat(50) + '\n\n');
-    const blob = new Blob([`SECUENCIA WHATSAPP — ${seq.label}\nGenerado con Predix\n\n${all}`], { type: 'text/plain' });
+    const blob = new Blob([`SECUENCIA WHATSAPP — ${seq.label}\nGenerado con MakiOS\n\n${all}`], { type: 'text/plain' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a'); a.href = url; a.download = `secuencia-whatsapp-${activeSequence}.txt`; a.click();
     URL.revokeObjectURL(url);

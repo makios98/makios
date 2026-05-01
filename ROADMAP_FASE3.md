@@ -1,6 +1,6 @@
 # 🗺️ ROADMAP FASE 3 — Estado Actualizado al 27 Abr 2026
 
-Este es el plano maestro en tiempo real para transformar Predix de un "Frontend Premium" a un **SaaS Completamente Funcional y Real**. Daniel lo actualiza conforme avanzamos.
+Este es el plano maestro en tiempo real para transformar MakiOS de un "Frontend Premium" a un **SaaS Completamente Funcional y Real**. Daniel lo actualiza conforme avanzamos.
 
 ---
 
@@ -15,12 +15,12 @@ Este es el plano maestro en tiempo real para transformar Predix de un "Frontend 
 
 ### 📊 Google Analytics Data API
 - **Estado**: ✅ HABILITADA en Google Cloud Console
-- **Proyecto**: `Predix-AI`
+- **Proyecto**: `MakiOS-AI`
 - `GOOGLE_CLIENT_ID` ✅ Configurada
 - `GOOGLE_CLIENT_SECRET` ✅ Configurada
 
 ### 🎵 TikTok for Developers
-- **Estado**: ✅ App "Predix-Web" creada y activa (modo Individual/Sandbox)
+- **Estado**: ✅ App "MakiOS-Web" creada y activa (modo Individual/Sandbox)
 - **Qué hará**: Extraer tendencias virales de música y hashtags para el Radar
 - `TIKTOK_CLIENT_KEY` ✅ Configurada
 - `TIKTOK_CLIENT_SECRET` ✅ Configurada
@@ -30,7 +30,7 @@ Este es el plano maestro en tiempo real para transformar Predix de un "Frontend 
 ## ⏳ PENDIENTE — Lo que falta para el 100/100
 
 ### 1️⃣ Supabase — Persistencia y Autenticación (PRIORIDAD ALTA)
-Es el "cerebro de datos" de Predix. Sin esto, todo se borra al cerrar el navegador.
+Es el "cerebro de datos" de MakiOS. Sin esto, todo se borra al cerrar el navegador.
 
 **Lo que activaremos:**
 - **Login y Registro real** (Email/Contraseña + Login con Google)
@@ -43,7 +43,7 @@ Es el "cerebro de datos" de Predix. Sin esto, todo se borra al cerrar el navegad
 
 > **Tu tarea:**
 > 1. Ir a [supabase.com](https://supabase.com) → Crear cuenta gratuita
-> 2. Crear proyecto nuevo → Llámarlo `Predix-App`
+> 2. Crear proyecto nuevo → Llámarlo `MakiOS-App`
 > 3. Ir a **Configuración del Proyecto → API** y copiarme:
 >    - `URL del Proyecto` (ej: `https://xxxxx.supabase.co`)
 >    - `anon public key` (empieza con `eyJ...`)
@@ -59,13 +59,13 @@ VITE_SUPABASE_ANON_KEY=pendiente
 Para las métricas reales de engagement y el Planificador Omni.
 
 **Lo que activaremos:**
-- Publicar directamente desde Predix a Instagram/Facebook
+- Publicar directamente desde MakiOS a Instagram/Facebook
 - Extraer métricas de alcance, interacciones y seguidores
 - Sincronizar el calendario de publicaciones con tu página
 
 > **Tu tarea:**
 > 1. Ir a [developers.facebook.com](https://developers.facebook.com/) con tu cuenta personal de Facebook
-> 2. Crear App → Tipo "Negocios" → Nombre: `Predix-Web`
+> 2. Crear App → Tipo "Negocios" → Nombre: `MakiOS-Web`
 > 3. Ir a **Configuración → Básica** y copiarme:
 >    - `App ID` (número de 15 dígitos)
 >    - `App Secret` (cadena de letras y números)
@@ -79,7 +79,7 @@ META_ACCESS_TOKEN=pendiente
 ---
 
 ### 3️⃣ Pasarela de Pagos — Stripe o Paymentez (PRIORIDAD ALTA)
-Sin pagos, Predix no genera ingresos. Activaremos planes Free, Pro y Enterprise.
+Sin pagos, MakiOS no genera ingresos. Activaremos planes Free, Pro y Enterprise.
 
 **Opciones disponibles:**
 | Opción | Ideal para | Comisión |
@@ -116,7 +116,7 @@ Una vez que Supabase, Meta y Pagos estén activos:
 
 1. **Frontend → Vercel** (Gratis, despliegue automático desde GitHub)
 2. **Backend → Railway o Render** (Gratis en tier básico)
-3. **Dominio personalizado** → `predix.app` o `usepredix.com`
+3. **Dominio personalizado** → `makios.app` o `usemakios.com`
 4. **Variables de entorno** configuradas en los servidores (nadie verá tus llaves)
 
 ---

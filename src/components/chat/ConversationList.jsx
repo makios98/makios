@@ -427,7 +427,7 @@ const ConversationList = ({ onSelectConversation, activeConversationId, onNewCha
                         PA
                     </div>
                     <div className="flex-1 overflow-hidden">
-                        <div className="text-sm font-medium text-white truncate">Predix Admin</div>
+                        <div className="text-sm font-medium text-white truncate">MakiOS Admin</div>
                         <div className="text-xs text-gray-500">Plan Enterprise</div>
                     </div>
                     {/* Settings Cog could go here */}

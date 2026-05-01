@@ -284,7 +284,7 @@ export const useAnalytics = () => {
         const jsonUrl = URL.createObjectURL(jsonBlob);
         const jsonLink = document.createElement('a');
         jsonLink.href = jsonUrl;
-        jsonLink.download = `predix-analytics-${Date.now()}.json`;
+        jsonLink.download = `makios-analytics-${Date.now()}.json`;
         jsonLink.click();
         break;
 
@@ -302,7 +302,7 @@ export const useAnalytics = () => {
         const csvUrl = URL.createObjectURL(csvBlob);
         const csvLink = document.createElement('a');
         csvLink.href = csvUrl;
-        csvLink.download = `predix-analytics-${Date.now()}.csv`;
+        csvLink.download = `makios-analytics-${Date.now()}.csv`;
         csvLink.click();
         break;
 

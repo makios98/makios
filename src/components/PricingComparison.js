@@ -68,35 +68,35 @@ const PricingComparison = () => {
   const competitorComparison = [
     {
       feature: 'Predicción con IA',
-      predix: true,
+      makios: true,
       hootsuite: false,
       buffer: false,
       sprout: false
     },
     {
       feature: 'Generador de contenido IA',
-      predix: true,
+      makios: true,
       hootsuite: false,
       buffer: false,
       sprout: false
     },
     {
       feature: 'API incluida',
-      predix: true,
+      makios: true,
       hootsuite: false,
       buffer: false,
       sprout: false
     },
     {
       feature: 'Análisis predictivo',
-      predix: true,
+      makios: true,
       hootsuite: false,
       buffer: false,
       sprout: true
     },
     {
       feature: 'Precio (Plan Pro)',
-      predix: '$29',
+      makios: '$29',
       hootsuite: '$99',
       buffer: '$15',
       sprout: '$249'
@@ -205,7 +205,7 @@ const PricingComparison = () => {
                   <tr className="border-b border-gray-700">
                     <th className="text-left p-4 text-white font-semibold">Funcionalidad</th>
                     <th className="text-center p-4 text-[#00ff9d] font-semibold">
-                      Predix
+                      MakiOS
                       <div className="text-xs text-gray-400 font-normal">Nuevo</div>
                     </th>
                     <th className="text-center p-4 text-gray-400 font-semibold">
@@ -227,14 +227,14 @@ const PricingComparison = () => {
                     <tr key={index} className="border-b border-gray-700/50">
                       <td className="p-4 text-white font-medium">{row.feature}</td>
                       <td className="p-4 text-center">
-                        {typeof row.predix === 'boolean' ? (
-                          row.predix ? (
+                        {typeof row.makios === 'boolean' ? (
+                          row.makios ? (
                             <Check className="w-5 h-5 text-[#00ff9d] mx-auto" />
                           ) : (
                             <X className="w-5 h-5 text-red-400 mx-auto" />
                           )
                         ) : (
-                          <span className="text-[#00ff9d] font-bold">{row.predix}</span>
+                          <span className="text-[#00ff9d] font-bold">{row.makios}</span>
                         )}
                       </td>
                       <td className="p-4 text-center">

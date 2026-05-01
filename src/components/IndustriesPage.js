@@ -46,7 +46,7 @@ const IndustriesPage = () => {
       caseStudy: {
         company: "Agencia Digital Global",
         challenge: "Reducir costos publicitarios manteniendo efectividad",
-        solution: "Implementación de targeting predictivo con Predix",
+        solution: "Implementación de targeting predictivo con MakiOS",
         results: ["ROI incrementado 250%", "Costos reducidos 60%", "Engagement mejorado 340%"]
       }
     },
@@ -83,7 +83,7 @@ const IndustriesPage = () => {
       caseStudy: {
         company: "Fashion Retailer Internacional",
         challenge: "Predecir tendencias de moda y optimizar inventario",
-        solution: "Sistema de predicción de tendencias con Predix AI",
+        solution: "Sistema de predicción de tendencias con MakiOS AI",
         results: ["Ventas incrementadas 180%", "Inventario optimizado 40%", "Conversión mejorada 95%"]
       }
     },
@@ -120,7 +120,7 @@ const IndustriesPage = () => {
       caseStudy: {
         company: "Agencia de Marketing Digital",
         challenge: "Diferenciarse en un mercado saturado",
-        solution: "Servicios de predicción de tendencias con Predix",
+        solution: "Servicios de predicción de tendencias con MakiOS",
         results: ["Clientes nuevos +300%", "Retención mejorada +85%", "Ingresos incrementados +220%"]
       }
     },
@@ -157,14 +157,14 @@ const IndustriesPage = () => {
       caseStudy: {
         company: "Influencer de Lifestyle",
         challenge: "Mantener relevancia y crecimiento constante",
-        solution: "Predicción de contenido viral con Predix",
+        solution: "Predicción de contenido viral con MakiOS",
         results: ["Engagement +400%", "Seguidores +250%", "Ingresos +180%"]
       }
     }
   };
 
   const globalStats = [
-    { number: "10,000+", label: "Empresas confían en Predix", icon: Building },
+    { number: "10,000+", label: "Empresas confían en MakiOS", icon: Building },
     { number: "500M+", label: "Impresiones generadas", icon: Eye },
     { number: "99.7%", label: "Precisión en predicciones", icon: Target },
     { number: "24-72h", label: "Anticipación promedio", icon: Zap }
@@ -193,7 +193,7 @@ const IndustriesPage = () => {
               <div className="w-8 h-8 bg-gradient-to-r from-blue-500 to-cyan-400 rounded-lg flex items-center justify-center">
                 <Briefcase className="w-5 h-5 text-white" />
               </div>
-              <span className="text-xl font-bold text-white">Predix</span>
+              <span className="text-xl font-bold text-white">MakiOS</span>
               <span className="text-xs bg-cyan-500/20 text-cyan-400 px-2 py-1 rounded-full">Industries</span>
             </div>
 
@@ -220,7 +220,7 @@ const IndustriesPage = () => {
               Soluciones por <span className="bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">Industria</span>
             </h1>
             <p className="text-xl text-gray-400 max-w-3xl mx-auto">
-              Descubre cómo Predix transforma diferentes industrias con predicciones 
+              Descubre cómo MakiOS transforma diferentes industrias con predicciones 
               de tendencias precisas y análisis de IA avanzada
             </p>
           </motion.div>
@@ -378,7 +378,7 @@ const IndustriesPage = () => {
               ¿Listo para Transformar tu Industria?
             </h2>
             <p className="text-xl text-gray-400 mb-8">
-              Únete a miles de empresas que ya utilizan Predix para anticipar tendencias y superar a la competencia
+              Únete a miles de empresas que ya utilizan MakiOS para anticipar tendencias y superar a la competencia
             </p>
             
             <div className="flex flex-col sm:flex-row gap-4 justify-center">

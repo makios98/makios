@@ -19,7 +19,7 @@ const STARTUP_GUIDE = [
     color: '#00ff9d',
     icon: User,
     roles: ['Director General / CEO', 'Community Manager', 'Content Strategist'],
-    tip: 'Empieza aquí. Con Predix IA puedes operar como si fueras 3 personas diferentes.'
+    tip: 'Empieza aquí. Con MakiOS IA puedes operar como si fueras 3 personas diferentes.'
   },
   {
     phase: 2,
@@ -378,7 +378,7 @@ export default function AgencyFloorPlan({ onSelectTool }) {
             <Building2 className="w-4 h-4 text-white" />
           </div>
           <div className="flex-1">
-            <h2 className="text-white font-black text-sm tracking-tight">Predix Agency OS — Torre Corporativa</h2>
+            <h2 className="text-white font-black text-sm tracking-tight">MakiOS Agency OS — Torre Corporativa</h2>
             <p className="text-gray-700 text-[10px] font-semibold uppercase tracking-widest">
               5 Pisos · Organigrama Funcional · {activePhaseFilter ? `Mostrando Fase ${activePhaseFilter}` : 'Todos los Roles'}
             </p>

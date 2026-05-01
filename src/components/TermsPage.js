@@ -9,15 +9,15 @@ const TermsPage = () => {
     const sections = [
         {
             title: "1. Aceptación de los Términos",
-            content: "Al acceder y utilizar Predix, usted acepta estar sujeto a estos Términos y Condiciones. Si no está de acuerdo con alguna parte de estos términos, no podrá acceder al servicio."
+            content: "Al acceder y utilizar MakiOS, usted acepta estar sujeto a estos Términos y Condiciones. Si no está de acuerdo con alguna parte de estos términos, no podrá acceder al servicio."
         },
         {
             title: "2. Descripción del Servicio",
-            content: "Predix es una plataforma de inteligencia artificial que proporciona predicciones de tendencias digitales basadas en análisis de Big Data. El servicio incluye acceso a dashboards, API, análisis predictivo y otras funcionalidades descritas en los planes de suscripción."
+            content: "MakiOS es una plataforma de inteligencia artificial que proporciona predicciones de tendencias digitales basadas en análisis de Big Data. El servicio incluye acceso a dashboards, API, análisis predictivo y otras funcionalidades descritas en los planes de suscripción."
         },
         {
             title: "3. Registro y Cuenta",
-            content: "Para utilizar Predix, debe registrarse proporcionando información precisa y completa. Usted es responsable de mantener la confidencialidad de su cuenta y contraseña. Debe notificarnos inmediatamente de cualquier uso no autorizado de su cuenta."
+            content: "Para utilizar MakiOS, debe registrarse proporcionando información precisa y completa. Usted es responsable de mantener la confidencialidad de su cuenta y contraseña. Debe notificarnos inmediatamente de cualquier uso no autorizado de su cuenta."
         },
         {
             title: "4. Suscripciones y Pagos",
@@ -25,15 +25,15 @@ const TermsPage = () => {
         },
         {
             title: "5. Uso Aceptable",
-            content: "No puede usar Predix para: (a) actividades ilegales, (b) manipular mercados o engañar a usuarios, (c) realizar ingeniería inversa del servicio, (d) sobrecargar nuestros sistemas, o (e) revender el servicio sin autorización explícita."
+            content: "No puede usar MakiOS para: (a) actividades ilegales, (b) manipular mercados o engañar a usuarios, (c) realizar ingeniería inversa del servicio, (d) sobrecargar nuestros sistemas, o (e) revender el servicio sin autorización explícita."
         },
         {
             title: "6. Propiedad Intelectual",
-            content: "Todo el contenido, tecnología, algoritmos y software de Predix son propiedad de Predix Inc. o sus licenciantes. No adquiere ningún derecho de propiedad sobre el servicio, solo una licencia limitada de uso según estos términos."
+            content: "Todo el contenido, tecnología, algoritmos y software de MakiOS son propiedad de MakiOS Inc. o sus licenciantes. No adquiere ningún derecho de propiedad sobre el servicio, solo una licencia limitada de uso según estos términos."
         },
         {
             title: "7. Limitación de Responsabilidad",
-            content: "Predix se proporciona 'tal cual' sin garantías de ningún tipo. No garantizamos que el servicio será ininterrumpido o libre de errores. Nuestra responsabilidad total no excederá las tarifas pagadas por usted en los últimos 12 meses."
+            content: "MakiOS se proporciona 'tal cual' sin garantías de ningún tipo. No garantizamos que el servicio será ininterrumpido o libre de errores. Nuestra responsabilidad total no excederá las tarifas pagadas por usted en los últimos 12 meses."
         },
         {
             title: "8. Protección de Datos",
@@ -70,7 +70,7 @@ const TermsPage = () => {
                         <div className="w-8 h-8 bg-gradient-to-r from-[#007bff] to-[#00ff9d] rounded-xl flex items-center justify-center">
                             <Brain className="w-5 h-5 text-white" />
                         </div>
-                        <span className="text-xl font-bold text-white">Predix</span>
+                        <span className="text-xl font-bold text-white">MakiOS</span>
                     </div>
 
                     <div className="w-20"></div>
@@ -98,7 +98,7 @@ const TermsPage = () => {
                             Última actualización: 20 de Diciembre, 2024
                         </p>
                         <p className="text-gray-500 text-sm">
-                            Por favor, lea estos términos cuidadosamente antes de usar Predix
+                            Por favor, lea estos términos cuidadosamente antes de usar MakiOS
                         </p>
                     </motion.div>
 
@@ -114,7 +114,7 @@ const TermsPage = () => {
                             <div>
                                 <h3 className="text-yellow-400 font-semibold mb-2">Aviso Importante</h3>
                                 <p className="text-gray-300 text-sm">
-                                    Estos términos constituyen un acuerdo legal vinculante entre usted y Predix Inc.
+                                    Estos términos constituyen un acuerdo legal vinculante entre usted y MakiOS Inc.
                                     Al usar nuestros servicios, usted acepta cumplir con estos términos en su totalidad.
                                 </p>
                             </div>
@@ -152,7 +152,7 @@ const TermsPage = () => {
                                     Si tiene alguna pregunta sobre estos Términos y Condiciones, puede contactarnos:
                                 </p>
                                 <ul className="text-gray-400 text-sm space-y-1">
-                                    <li>• Email: legal@predix.com</li>
+                                    <li>• Email: legal@makios.com</li>
                                     <li>• Dirección: 123 Innovation Street, San Francisco, CA 94102</li>
                                     <li>• Teléfono: +1 (555) 123-4567</li>
                                 </ul>

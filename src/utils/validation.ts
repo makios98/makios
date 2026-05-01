@@ -1,5 +1,5 @@
 /**
- * Validation Utilities for Predix
+ * Validation Utilities for MakiOS
  */
 
 import type { TrendInputData } from '../types';

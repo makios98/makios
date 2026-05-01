@@ -1,6 +1,6 @@
 {
-  "short_name": "Predix",
-  "name": "Predix - Predicción de Tendencias Virales",
+  "short_name": "MakiOS",
+  "name": "MakiOS - Predicción de Tendencias Virales",
   "description": "Plataforma avanzada de predicción de tendencias con IA, análisis de redes sociales y generación de contenido viral",
   "icons": [
     {
@@ -60,7 +60,7 @@
       "sizes": "1280x720",
       "type": "image/png",
       "form_factor": "wide",
-      "label": "Dashboard principal de Predix"
+      "label": "Dashboard principal de MakiOS"
     },
     {
       "src": "screenshot-narrow.png", 

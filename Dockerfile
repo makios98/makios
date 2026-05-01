@@ -1,4 +1,4 @@
-# Multi-stage build for Predix Frontend
+# Multi-stage build for MakiOS Frontend
 FROM node:18-alpine as builder
 
 # Set working directory
@@ -33,17 +33,17 @@ COPY docker-entrypoint.sh /docker-entrypoint.sh
 RUN chmod +x /docker-entrypoint.sh
 
 # Create non-root user
-RUN addgroup -g 1001 -S predix && \
-    adduser -S predix -u 1001
+RUN addgroup -g 1001 -S makios && \
+    adduser -S makios -u 1001
 
 # Change ownership of nginx directories
-RUN chown -R predix:predix /var/cache/nginx && \
-    chown -R predix:predix /var/log/nginx && \
-    chown -R predix:predix /etc/nginx/conf.d && \
-    chown -R predix:predix /usr/share/nginx/html
+RUN chown -R makios:makios /var/cache/nginx && \
+    chown -R makios:makios /var/log/nginx && \
+    chown -R makios:makios /etc/nginx/conf.d && \
+    chown -R makios:makios /usr/share/nginx/html
 
 # Switch to non-root user
-USER predix
+USER makios
 
 # Health check
 HEALTHCHECK --interval=30s --timeout=10s --start-period=5s --retries=3 \

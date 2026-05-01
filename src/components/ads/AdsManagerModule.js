@@ -140,7 +140,7 @@ export default function AdsManagerModule() {
 
   const handleExport = () => {
     const lines = [
-      'SIMULACIÓN DE PAUTA — PREDIX',
+      'SIMULACIÓN DE PAUTA — MAKIOS',
       `Plataforma: ${plat.label}`,
       `Fecha: ${new Date().toLocaleDateString('es-ES', { dateStyle: 'long' })}`,
       '',
@@ -163,7 +163,7 @@ export default function AdsManagerModule() {
     ].join('\n');
     const blob = new Blob([lines], { type: 'text/plain' });
     const url = URL.createObjectURL(blob);
-    const a = document.createElement('a'); a.href = url; a.download = 'simulacion-ads-predix.txt'; a.click();
+    const a = document.createElement('a'); a.href = url; a.download = 'simulacion-ads-makios.txt'; a.click();
     URL.revokeObjectURL(url);
   };
 

@@ -57,7 +57,7 @@ const EnhancedAIAssistant = ({ isOpen, onClose, context = null }) => {
     {
       id: 1,
       type: 'ai',
-      content: '¡Hola! Soy tu asistente IA avanzado de Predix 🚀\n\nPuedo ayudarte con:\n• **Análisis de tendencias** en tiempo real\n• **Generación de contenido viral** personalizado\n• **Estrategias de crecimiento** específicas\n• **Optimización de hashtags** y timing\n• **Predicciones de viralidad** con IA\n\n¿En qué te gustaría que te ayude hoy?',
+      content: '¡Hola! Soy tu asistente IA avanzado de MakiOS 🚀\n\nPuedo ayudarte con:\n• **Análisis de tendencias** en tiempo real\n• **Generación de contenido viral** personalizado\n• **Estrategias de crecimiento** específicas\n• **Optimización de hashtags** y timing\n• **Predicciones de viralidad** con IA\n\n¿En qué te gustaría que te ayude hoy?',
       timestamp: new Date(),
       suggestions: [
         'Analiza las tendencias actuales',
@@ -66,7 +66,7 @@ const EnhancedAIAssistant = ({ isOpen, onClose, context = null }) => {
         'Predice el mejor horario'
       ],
       confidence: 100,
-      sources: ['GPT-4 Turbo', 'Predix Analytics']
+      sources: ['GPT-4 Turbo', 'MakiOS Analytics']
     }
   ];
 
@@ -97,7 +97,7 @@ const EnhancedAIAssistant = ({ isOpen, onClose, context = null }) => {
       content: `🎯 **Análisis contextual detectado**\n\n${getContextualResponse(contextData)}`,
       timestamp: new Date(),
       confidence: 95,
-      sources: ['Predix Context Engine', 'GPT-4 Turbo']
+      sources: ['MakiOS Context Engine', 'GPT-4 Turbo']
     };
     setMessages(prev => [...prev, contextualMessage]);
   };
@@ -258,7 +258,7 @@ const EnhancedAIAssistant = ({ isOpen, onClose, context = null }) => {
       timestamp: new Date(),
       suggestions: response.suggestions,
       confidence: response.confidence,
-      sources: ['GPT-4 Turbo', 'Predix Analytics Engine', 'Real-time Trend Data'],
+      sources: ['GPT-4 Turbo', 'MakiOS Analytics Engine', 'Real-time Trend Data'],
       actions: [
         { type: 'copy', label: 'Copiar respuesta' },
         { type: 'save', label: 'Guardar análisis' },

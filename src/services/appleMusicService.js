@@ -65,7 +65,7 @@ class AppleMusicService {
 
             const data = await response.json();
 
-            // Transformar datos al formato unificado de Predix
+            // Transformar datos al formato unificado de MakiOS
             const tracks = data.feed.results.map((song, index) => ({
                 id: song.id,
                 rank: index + 1,

@@ -441,7 +441,7 @@ const useStore = create<Store>()(
             }
         }),
         {
-            name: 'predix-storage',
+            name: 'makios-storage',
             storage: createJSONStorage(() => localStorage),
             partialize: (state) => ({
                 user: state.user,

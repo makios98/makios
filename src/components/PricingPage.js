@@ -15,7 +15,7 @@ const FULL_PLANS = [
     {
         id: 'starter',
         name: 'Starter',
-        tagline: 'Para explorar Predix',
+        tagline: 'Para explorar MakiOS',
         price: { monthly: 0, yearly: 0 },
         color: 'from-slate-500 to-slate-400',
         borderColor: 'border-slate-700',
@@ -261,7 +261,7 @@ const PricingPageNew = () => {
                         <div className="w-8 h-8 bg-gradient-to-r from-[#007bff] to-[#00ff9d] rounded-xl flex items-center justify-center">
                             <Sparkles className="w-4 h-4 text-white" />
                         </div>
-                        <span className="text-xl font-bold bg-gradient-to-r from-[#007bff] to-[#00ff9d] bg-clip-text text-transparent">Predix</span>
+                        <span className="text-xl font-bold bg-gradient-to-r from-[#007bff] to-[#00ff9d] bg-clip-text text-transparent">MakiOS</span>
                     </div>
                     <button onClick={() => navigate('/register')} className="bg-gradient-to-r from-[#007bff] to-[#00ff9d] text-white px-5 py-2 rounded-xl font-semibold text-sm hover:opacity-90 transition-opacity">
                         Empezar Gratis

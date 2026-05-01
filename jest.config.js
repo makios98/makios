@@ -1,4 +1,4 @@
-// Jest Configuration for Predix Frontend Tests
+// Jest Configuration for MakiOS Frontend Tests
 module.exports = {
     // Test environment
     testEnvironment: 'jsdom',

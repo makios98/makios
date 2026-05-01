@@ -147,7 +147,7 @@ const TrendScoreExplainer = ({ score = 85, signals = null }) => {
             <div className="mt-3 p-2 bg-yellow-500/10 border border-yellow-500/20 rounded-lg">
               <p className="text-xs text-yellow-400">
                 ⚠️ Las predicciones son estimaciones basadas en datos históricos. 
-                Predix no garantiza resultados específicos.
+                MakiOS no garantiza resultados específicos.
               </p>
             </div>
           </motion.div>

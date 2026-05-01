@@ -155,7 +155,7 @@ export default function SWOTMatrix() {
   const handleExport = () => {
     const lines = [
       '═══════════════════════════════════════════',
-      '  ANÁLISIS DOFA — Generado con Predix',
+      '  ANÁLISIS DOFA — Generado con MakiOS',
       `  Fecha: ${new Date().toLocaleDateString('es-ES', { dateStyle: 'long' })}`,
       '═══════════════════════════════════════════',
       '',
@@ -177,7 +177,7 @@ export default function SWOTMatrix() {
     const blob = new Blob([lines], { type: 'text/plain' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
-    a.href = url; a.download = 'analisis-dofa-predix.txt'; a.click();
+    a.href = url; a.download = 'analisis-dofa-makios.txt'; a.click();
     URL.revokeObjectURL(url);
   };
 

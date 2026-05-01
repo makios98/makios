@@ -1,10 +1,10 @@
-# 🤖 PREDIX AI SYSTEM ARCHITECTURE
+# 🤖 MAKIOS AI SYSTEM ARCHITECTURE
 
 ## 📊 **OVERVIEW DEL SISTEMA**
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
-│                    PREDIX AI PREDICTION SYSTEM                  │
+│                    MAKIOS AI PREDICTION SYSTEM                  │
 └─────────────────────────────────────────────────────────────────┘
 
 ┌─────────────────┐    ┌─────────────────┐    ┌─────────────────┐

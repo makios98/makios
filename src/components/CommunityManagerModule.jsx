@@ -109,7 +109,7 @@ export default function CommunityManagerModule() {
         <div style={{ textAlign: 'center', marginBottom: 40 }}>
           <div style={{ display: 'inline-flex', alignItems: 'center', gap: 12, background: 'rgba(99,102,241,0.12)', border: '1px solid rgba(99,102,241,0.3)', borderRadius: 50, padding: '6px 18px', marginBottom: 16 }}>
             <span style={{ fontSize: 18 }}>🤖</span>
-            <span style={{ fontSize: 13, color: '#a78bfa', fontWeight: 600, letterSpacing: 1 }}>PREDIX AI — COMMUNITY MANAGER</span>
+            <span style={{ fontSize: 13, color: '#a78bfa', fontWeight: 600, letterSpacing: 1 }}>MAKIOS AI — COMMUNITY MANAGER</span>
           </div>
           <h1 style={{ fontSize: 'clamp(28px,5vw,48px)', fontWeight: 800, background: 'linear-gradient(90deg,#818cf8,#a78bfa,#c084fc)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', margin: '0 0 12px' }}>
             Tu Community Manager IA

@@ -127,7 +127,7 @@ const AdminAuth = () => {
               <Shield className="w-8 h-8 text-white" />
             </motion.div>
             <h1 className="text-2xl font-bold text-white mb-2">
-              Predix Admin
+              MakiOS Admin
             </h1>
             <p className="text-gray-300">
               {isLogin ? 'Sign in to your admin account' : 'Create your admin account'}
@@ -367,8 +367,8 @@ const AdminAuth = () => {
 
         {/* Footer */}
         <div className="text-center mt-6 text-gray-400 text-sm">
-          <p>Predix Admin Dashboard v1.0</p>
-          <p>© 2024 Predix. All rights reserved.</p>
+          <p>MakiOS Admin Dashboard v1.0</p>
+          <p>© 2024 MakiOS. All rights reserved.</p>
         </div>
       </motion.div>
     </div>

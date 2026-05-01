@@ -41,7 +41,10 @@ import {
   Sparkles,
   ChevronDown,
   Building,
-  Plus
+  Plus,
+  FileText,
+  Star,
+  Shield
 } from 'lucide-react';
 import { Line, Doughnut, Bar } from 'react-chartjs-2';
 import RadarGlobal from './RadarGlobal';
@@ -80,6 +83,21 @@ import CopyGeneratorModule from './CopyGeneratorModule';
 import MusicTrendsModule from './MusicTrendsModule';
 import ViralMusicTracker from './ViralMusicTracker';  // New 13-tab tracker
 import ViralPredictorModule from './ViralPredictorModule';
+import CMVault from './CMVault';
+import AgencyIncubatorModule from './AgencyIncubatorModule';
+import AgencyCRM from './AgencyCRM';
+import PricingCalculator from './PricingCalculator';
+import ClientPortalModule from './ClientPortalModule';
+import ProposalGeneratorModule from './ProposalGeneratorModule';
+import PlaybookModule from './PlaybookModule';
+import TeamHubModule from './TeamHubModule';
+import AccountingModule from './AccountingModule';
+import ProjectManagerModule from './ProjectManagerModule';
+import ResourcesModule from './ResourcesModule';
+import InfluencerHubModule from './InfluencerHubModule';
+import ReputationCenterModule from './ReputationCenterModule';
+import ClientOnboardingModule from './ClientOnboardingModule';
+import MonthlyReportModule from './MonthlyReportModule';
 import NicheSelectorModule from './NicheSelectorModule';
 import ContentSchedulerModule from './ContentSchedulerModule';
 import CreateReminderPage from './CreateReminderPage';
@@ -272,7 +290,7 @@ const MainDashboard = () => {
   const [showOnboarding, setShowOnboarding] = useState(false);
 
   useEffect(() => {
-    const hasSeenTour = localStorage.getItem('predix_tour_completed');
+    const hasSeenTour = localStorage.getItem('makios_tour_completed');
     if (!hasSeenTour) {
       setTimeout(() => setShowOnboarding(true), 1500);
     }
@@ -280,7 +298,7 @@ const MainDashboard = () => {
 
   const completeOnboarding = () => {
     setShowOnboarding(false);
-    localStorage.setItem('predix_tour_completed', 'true');
+    localStorage.setItem('makios_tour_completed', 'true');
     showToast('¡Todo listo! Explora el dashboard libremente.', 'success');
   };
   // ---------------------------
@@ -365,7 +383,7 @@ const MainDashboard = () => {
     const contextMessage = {
       id: Date.now(),
       type: 'ai',
-      message: `🎯 ¡Predix detectó una nueva tendencia! "${trend.name}" en la categoría ${trend.category} está creciendo ${trend.growth} con un score de ${trend.score}. ¿Te gustaría que genere copy optimizado para esta tendencia?`,
+      message: `🎯 ¡MakiOS detectó una nueva tendencia! "${trend.name}" en la categoría ${trend.category} está creciendo ${trend.growth} con un score de ${trend.score}. ¿Te gustaría que genere copy optimizado para esta tendencia?`,
       time: 'Ahora',
       priority: 'high'
     };
@@ -411,7 +429,7 @@ const MainDashboard = () => {
         aiResponse = {
           id: Date.now() + 1,
           type: 'ai',
-          message: `🤖 Entiendo tu consulta: "${chatMessage}". Como IA de Predix, puedo ayudarte con:\n\n• Análisis de tendencias en tiempo real\n• Generación de copy optimizado\n• Predicciones de crecimiento\n• Estrategias de contenido\n\n¿En qué te gustaría que me enfoque?`,
+          message: `🤖 Entiendo tu consulta: "${chatMessage}". Como IA de MakiOS, puedo ayudarte con:\n\n• Análisis de tendencias en tiempo real\n• Generación de copy optimizado\n• Predicciones de crecimiento\n• Estrategias de contenido\n\n¿En qué te gustaría que me enfoque?`,
           time: 'Ahora',
           priority: 'medium'
         };
@@ -538,10 +556,22 @@ const MainDashboard = () => {
   
   const agencyDepartments = [
     {
+      id: 'dept-academy',
+      category: '🚀 MakiOS Academy',
+      roles: 'Incubadora de Agencias',
+      items: [
+        { id: 'academy', label: 'Business in a Box', icon: Target },
+        { id: 'onboarding-client', label: 'Onboarding de Clientes', icon: Target },
+        { id: 'monthly-report', label: 'Reporte Mensual PDF', icon: Target },
+      ]
+    },
+    {
       id: 'dept-1',
       category: '1. Dirección y Estrategia',
       roles: 'CEO · Estratega · Account Manager',
       items: [
+        { id: 'calculator', label: 'Calculadora Financiera', icon: BarChart3 },
+        { id: 'accounting', label: 'Centro Contable', icon: BarChart3 },
         { id: 'analytics', label: 'Finanzas & CRM', icon: BarChart3 },
         { id: 'strategist', label: 'Estrategia & Insights', icon: Brain },
         { id: 'radar', label: 'Radar de Tendencias', icon: Target },
@@ -553,6 +583,8 @@ const MainDashboard = () => {
       roles: 'Dir. Creativo · UI Designer · Videomaker',
       items: [
         { id: 'studio', label: 'Estudio Creativo', icon: Wand2 },
+        { id: 'resources', label: 'Centro de Recursos', icon: Target },
+        { id: 'projects', label: 'Project Manager', icon: Target },
       ]
     },
     {
@@ -587,7 +619,14 @@ const MainDashboard = () => {
       category: '6. Comercial y Operaciones',
       roles: 'Head of Sales · Project Manager',
       items: [
-        { id: 'linkedin', label: 'Máquina B2B', icon: Users },
+        { id: 'crm', label: 'CRM & Pipeline', icon: Users },
+        { id: 'proposal', label: 'Generador de Propuestas', icon: FileText },
+        { id: 'client-portal', label: 'Portal del Cliente', icon: Target },
+        { id: 'team', label: 'Team & Partner Hub', icon: Users },
+        { id: 'playbook', label: 'The Playbook', icon: Brain },
+        { id: 'influencer', label: 'Influencer Hub', icon: Star },
+        { id: 'reputation', label: 'Centro de Reputación', icon: Shield },
+        { id: 'linkedin', label: 'Máquina B2B', icon: Target },
       ]
     }
   ];
@@ -672,7 +711,7 @@ const MainDashboard = () => {
         {/* Logo */}
         <div className={`px-5 h-[88px] flex items-center border-b ${theme === 'dark' ? 'border-gray-800' : 'border-gray-200'} shrink-0`}>
           <div className="flex items-center gap-2">
-            <img src="/logo.png" alt="Predix Logo" className="w-24 h-12 object-contain rounded-lg" />
+            <img src="/logo.png" alt="MakiOS Logo" className="w-24 h-12 object-contain rounded-lg" />
           </div>
         </div>
 
@@ -864,7 +903,7 @@ const MainDashboard = () => {
                   {user?.name || 'Demo User'}
                 </p>
                 <p className="text-xs text-gray-500 truncate">
-                  {user?.email || 'demo@predix.ai'}
+                  {user?.email || 'demo@makios.ai'}
                 </p>
               </div>
             )}
@@ -985,6 +1024,104 @@ const MainDashboard = () => {
                       }
                     }}
                   />
+                </motion.div>
+              )}
+
+              {activeSection === 'academy' && (
+                <motion.div
+                  key="academy"
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -20 }}
+                  transition={{ duration: 0.3 }}
+                  className="pb-20 md:pb-0"
+                >
+                  <AgencyIncubatorModule />
+                </motion.div>
+              )}
+
+              {activeSection === 'crm' && (
+                <motion.div
+                  key="crm"
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -20 }}
+                  transition={{ duration: 0.3 }}
+                  className="pb-20 md:pb-0"
+                >
+                  <AgencyCRM />
+                </motion.div>
+              )}
+
+              {activeSection === 'calculator' && (
+                <motion.div key="calculator" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }} transition={{ duration: 0.3 }} className="pb-20 md:pb-0">
+                  <PricingCalculator />
+                </motion.div>
+              )}
+
+              {activeSection === 'client-portal' && (
+                <motion.div key="client-portal" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }} transition={{ duration: 0.3 }} className="pb-20 md:pb-0">
+                  <ClientPortalModule />
+                </motion.div>
+              )}
+
+              {activeSection === 'proposal' && (
+                <motion.div key="proposal" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }} transition={{ duration: 0.3 }} className="pb-20 md:pb-0">
+                  <ProposalGeneratorModule />
+                </motion.div>
+              )}
+
+              {activeSection === 'playbook' && (
+                <motion.div key="playbook" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }} transition={{ duration: 0.3 }} className="pb-20 md:pb-0">
+                  <PlaybookModule />
+                </motion.div>
+              )}
+
+              {activeSection === 'team' && (
+                <motion.div key="team" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }} transition={{ duration: 0.3 }} className="pb-20 md:pb-0">
+                  <TeamHubModule />
+                </motion.div>
+              )}
+
+              {activeSection === 'accounting' && (
+                <motion.div key="accounting" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }} transition={{ duration: 0.3 }} className="pb-20 md:pb-0">
+                  <AccountingModule />
+                </motion.div>
+              )}
+
+              {activeSection === 'projects' && (
+                <motion.div key="projects" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }} transition={{ duration: 0.3 }} className="pb-20 md:pb-0">
+                  <ProjectManagerModule />
+                </motion.div>
+              )}
+
+              {activeSection === 'resources' && (
+                <motion.div key="resources" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }} transition={{ duration: 0.3 }} className="pb-20 md:pb-0">
+                  <ResourcesModule />
+                </motion.div>
+              )}
+
+              {activeSection === 'influencer' && (
+                <motion.div key="influencer" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }} transition={{ duration: 0.3 }} className="pb-20 md:pb-0">
+                  <InfluencerHubModule />
+                </motion.div>
+              )}
+
+              {activeSection === 'reputation' && (
+                <motion.div key="reputation" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }} transition={{ duration: 0.3 }} className="pb-20 md:pb-0">
+                  <ReputationCenterModule />
+                </motion.div>
+              )}
+
+              {activeSection === 'onboarding-client' && (
+                <motion.div key="onboarding-client" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }} transition={{ duration: 0.3 }} className="pb-20 md:pb-0">
+                  <ClientOnboardingModule />
+                </motion.div>
+              )}
+
+              {activeSection === 'monthly-report' && (
+                <motion.div key="monthly-report" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }} transition={{ duration: 0.3 }} className="pb-20 md:pb-0">
+                  <MonthlyReportModule />
                 </motion.div>
               )}
 
@@ -1468,7 +1605,7 @@ const MainDashboard = () => {
                     <div className="mx-auto w-16 h-16 bg-gradient-to-tr from-[#00ff9d] to-[#007bff] rounded-2xl flex items-center justify-center mb-4 shadow-lg shadow-blue-500/20">
                       <Sparkles className="w-8 h-8 text-black" />
                     </div>
-                    <h2 className="text-2xl font-bold text-white mb-2">¡Bienvenido a Predix! 🚀</h2>
+                    <h2 className="text-2xl font-bold text-white mb-2">¡Bienvenido a MakiOS! 🚀</h2>
                     <p className="text-gray-400">
                       Tu centro de comando para detectar tendencias virales antes que nadie.
                     </p>
@@ -1540,7 +1677,7 @@ const MainDashboard = () => {
         </div>
       </div>
 
-      {/* ── ARIA: Asistente Interna de Predix ── */}
+      {/* ── ARIA: Asistente Interna de MakiOS ── */}
       <ARIAAssistant 
         onNavigate={(target) => {
           if (target === 'configuracion' || target === 'settings') {

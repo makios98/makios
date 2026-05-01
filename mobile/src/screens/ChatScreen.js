@@ -15,7 +15,7 @@ const ChatScreen = () => {
         {
             id: 'welcome',
             type: 'ai',
-            text: `¡Hola ${user?.name || 'Creador'}! Soy Predix IA. Detecto +245% en tendencias hoy. ¿Sobre qué quieres trabajar?`,
+            text: `¡Hola ${user?.name || 'Creador'}! Soy MakiOS IA. Detecto +245% en tendencias hoy. ¿Sobre qué quieres trabajar?`,
             timestamp: new Date().toISOString()
         }
     ]);
@@ -104,7 +104,7 @@ const ChatScreen = () => {
                         <ArrowLeft color="white" size={24} />
                     </TouchableOpacity>
                     <View>
-                        <Text className="text-white font-bold text-lg">Predix Chat</Text>
+                        <Text className="text-white font-bold text-lg">MakiOS Chat</Text>
                         <View className="flex-row items-center gap-1">
                             <View className="w-2 h-2 rounded-full bg-green-500" />
                             <Text className="text-green-500 text-xs">En línea</Text>

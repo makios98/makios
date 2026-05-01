@@ -1,6 +1,6 @@
 /**
  * Zustand Store - TypeScript
- * Global state management for Predix application
+ * Global state management for MakiOS application
  */
 
 import { create } from 'zustand';
@@ -156,7 +156,7 @@ export const useStore = create<AppState>()(
                     ),
             }),
             {
-                name: 'predix-storage',
+                name: 'makios-storage',
                 partialize: (state) => ({
                     user: state.user,
                     isAuthenticated: state.isAuthenticated,
@@ -165,7 +165,7 @@ export const useStore = create<AppState>()(
                 }),
             }
         ),
-        { name: 'PredixStore' }
+        { name: 'MakiOSStore' }
     )
 );
 

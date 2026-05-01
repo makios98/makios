@@ -11,10 +11,10 @@ if [ -f "$ENV_FILE" ]; then
 fi
 
 # Configuration
-BACKUP_DIR="${BACKUP_DIR:-/var/backups/predix}"
+BACKUP_DIR="${BACKUP_DIR:-/var/backups/makios}"
 RETENTION_DAYS="${BACKUP_RETENTION_DAYS:-30}"
 DATE=$(date +%Y%m%d_%H%M%S)
-BACKUP_FILE="predix_backup_${DATE}.sql.gz"
+BACKUP_FILE="makios_backup_${DATE}.sql.gz"
 S3_BUCKET="${S3_BACKUP_BUCKET:-}"
 
 # Colors for output
@@ -95,7 +95,7 @@ fi
 
 # Cleanup old backups
 log "Cleaning up old backups (older than ${RETENTION_DAYS} days)..."
-find "$BACKUP_DIR" -name "predix_backup_*.sql.gz" -type f -mtime +${RETENTION_DAYS} -delete
+find "$BACKUP_DIR" -name "makios_backup_*.sql.gz" -type f -mtime +${RETENTION_DAYS} -delete
 
 # Cleanup old backups from S3
 if [ -n "$S3_BUCKET" ] && command -v aws &> /dev/null; then
@@ -126,7 +126,7 @@ log "=== Backup Complete ==="
 # Send notification (optional)
 if command -v mailx &> /dev/null && [ -n "$BACKUP_NOTIFICATION_EMAIL" ]; then
     echo "Database backup completed successfully: ${BACKUP_FILE} (${BACKUP_SIZE})" | \
-        mailx -s "Predix Database Backup - Success" "$BACKUP_NOTIFICATION_EMAIL"
+        mailx -s "MakiOS Database Backup - Success" "$BACKUP_NOTIFICATION_EMAIL"
 fi
 
 exit 0

@@ -36,7 +36,7 @@ const ContactPage = () => {
                     <div className="w-10 h-10 bg-gradient-to-r from-[#007bff] to-[#00ff9d] rounded-xl flex items-center justify-center">
                         <Brain className="w-6 h-6 text-white" />
                     </div>
-                    <span className="text-2xl font-bold gradient-text">Predix</span>
+                    <span className="text-2xl font-bold gradient-text">MakiOS</span>
                 </div>
                 <button
                     onClick={() => navigate('/')}
@@ -71,8 +71,8 @@ const ContactPage = () => {
                                 </div>
                                 <div>
                                     <h3 className="text-white font-bold text-lg">Email Directo</h3>
-                                    <p className="text-gray-400">hola@predix.ai</p>
-                                    <p className="text-gray-400">soporte@predix.ai</p>
+                                    <p className="text-gray-400">hola@makios.ai</p>
+                                    <p className="text-gray-400">soporte@makios.ai</p>
                                 </div>
                             </div>
 

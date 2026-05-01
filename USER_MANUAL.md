@@ -1,4 +1,4 @@
-# 📘 Predix User Manual
+# 📘 MakiOS User Manual
 
 ## 1. Dashboard Principal
 El centro de comando. Aquí verás:

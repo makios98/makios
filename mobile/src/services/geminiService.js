@@ -13,7 +13,7 @@ const GEMINI_API_URL = 'https://generativelanguage.googleapis.com/v1beta/models/
 // Let's assume the user will set it up or we fallback to AsyncStorage if they paste it.
 const getApiKey = async () => {
     try {
-        const storedKey = await AsyncStorage.getItem('predix_gemini_key');
+        const storedKey = await AsyncStorage.getItem('makios_gemini_key');
         // PRO API KEY FALLBACK (Ideally from Env)
         // const envKey = process.env.EXPO_PUBLIC_GEMINI_API_KEY; 
         return storedKey; // || envKey;
@@ -23,7 +23,7 @@ const getApiKey = async () => {
 };
 
 const SYSTEM_INSTRUCTIONS = {
-    marketing: (country) => `Eres "Predix AI", el MEJOR Community Manager y Estratega Digital del mundo mobil... (Adapted Mobile Prompt)...`
+    marketing: (country) => `Eres "MakiOS AI", el MEJOR Community Manager y Estratega Digital del mundo mobil... (Adapted Mobile Prompt)...`
 };
 
 export const checkGeminiStatus = async () => {
@@ -73,7 +73,7 @@ export const generateGeminiResponse = async (input, intent, country = 'México')
         return {
             success: true,
             response: data.response,
-            model: 'predix-secure-backend'
+            model: 'makios-secure-backend'
         };
 
     } catch (error) {
@@ -83,7 +83,7 @@ export const generateGeminiResponse = async (input, intent, country = 'México')
         // For production, strictly fail or queue.
         return {
             success: false,
-            error: "No se pudo conectar con el servidor seguro de Predix.",
+            error: "No se pudo conectar con el servidor seguro de MakiOS.",
             fallbackResponse: "Error de conexión con el Servidor Seguro."
         };
     }

@@ -35,8 +35,8 @@ const PostPreviewModal = ({ post, isOpen, onClose, onEdit, onDelete, onDuplicate
                 headers: { 'Content-Type': 'application/json' },
                 credentials: 'include',
                 body: JSON.stringify({
-                    summary: post.title || 'Predix Content',
-                    description: post.content || post.description || 'Scheduled via Predix',
+                    summary: post.title || 'MakiOS Content',
+                    description: post.content || post.description || 'Scheduled via MakiOS',
                     startDateTime: new Date(post.scheduledDate || post.date).toISOString(),
                     endDateTime: new Date(new Date(post.scheduledDate || post.date).getTime() + 60 * 60 * 1000).toISOString()
                 })

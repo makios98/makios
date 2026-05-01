@@ -10988,7 +10988,7 @@ const ContentSchedulerModule = ({ onNavigateToCreate, scheduledReminders = [], o
               {/* Botón para pedir recomendaciones a la IA */}
               <div className="mt-8 flex items-center justify-between gap-4 flex-wrap border-t pt-6 dark:border-gray-800 border-gray-100">
                 <p className={`text-sm ${theme === 'dark' ? 'text-gray-400' : 'text-gray-500'}`}>
-                  Usa la IA de Predix para analizar estos resultados y proponer tu próximo plan de contenidos.
+                  Usa la IA de MakiOS para analizar estos resultados y proponer tu próximo plan de contenidos.
                 </p>
                 <button
                   disabled={aiLoading || !analytics.topPosts || analytics.topPosts.length === 0}

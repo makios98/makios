@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Predix - Sin Conexión</title>
+    <title>MakiOS - Sin Conexión</title>
     <style>
         * {
             margin: 0;
@@ -162,7 +162,7 @@
         
         <p class="offline-message">
             No hay conexión a internet disponible. Pero no te preocupes, 
-            Predix funciona offline con datos en caché.
+            MakiOS funciona offline con datos en caché.
         </p>
         
         <div class="offline-features">
@@ -194,7 +194,7 @@
             if (navigator.onLine) {
                 statusElement.textContent = '🌐 Conexión restaurada';
                 statusElement.className = 'connection-status status-online';
-                retryButton.textContent = '🏠 Ir a Predix';
+                retryButton.textContent = '🏠 Ir a MakiOS';
                 retryButton.onclick = () => window.location.href = '/';
             } else {
                 statusElement.textContent = '📴 Sin conexión a internet';

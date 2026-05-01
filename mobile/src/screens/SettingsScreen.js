@@ -77,7 +77,7 @@ const SettingsScreen = () => {
                         </Text>
                     </View>
                     <Text className="text-white text-xl font-bold">{user?.name || 'Usuario'}</Text>
-                    <Text className="text-gray-400">{user?.email || 'email@predix.ai'}</Text>
+                    <Text className="text-gray-400">{user?.email || 'email@makios.ai'}</Text>
                     <View className="mt-3 bg-blue-500/20 px-3 py-1 rounded-full">
                         <Text className="text-blue-400 text-xs font-bold">PLAN PRO</Text>
                     </View>
@@ -131,7 +131,7 @@ const SettingsScreen = () => {
                         <LogOut size={20} color="#ef4444" />
                         <Text className="text-red-500 font-bold">Cerrar Sesión</Text>
                     </TouchableOpacity>
-                    <Text className="text-center text-gray-600 text-xs mt-4">Predix Mobile v1.0.0 (Build 2026)</Text>
+                    <Text className="text-center text-gray-600 text-xs mt-4">MakiOS Mobile v1.0.0 (Build 2026)</Text>
                 </View>
             </ScrollView>
         </SafeAreaView>

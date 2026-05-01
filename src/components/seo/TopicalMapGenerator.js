@@ -95,7 +95,7 @@ export default function TopicalMapGenerator() {
   const handleExport = () => {
     const lines = [
       `TOPICAL MAP: ${coreTopic.toUpperCase()}`,
-      `Generado con Predix SEO Studio\n`,
+      `Generado con MakiOS SEO Studio\n`,
       ...clusters.map(c => `[CLUSTER] ${c.name}\n${c.articles.map(a => `  - ${a}`).join('\n')}\n`)
     ];
     const blob = new Blob([lines.join('\n')], { type: 'text/plain' });

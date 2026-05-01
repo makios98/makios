@@ -32,7 +32,7 @@ const AffiliateDashboard = () => {
   useEffect(() => {
     // Generar link de referido único
     const userId = 'USER123'; // Esto vendría del store de usuario
-    setReferralLink(`https://predix.com/ref/${userId}`);
+    setReferralLink(`https://makios.com/ref/${userId}`);
   }, []);
 
   const copyReferralLink = () => {
@@ -76,9 +76,9 @@ const AffiliateDashboard = () => {
       description: 'Copys listos para usar',
       preview: '📝',
       content: [
-        "🚀 ¿Quieres predecir las próximas tendencias virales? Predix usa IA para detectar microtendencias 24-72h antes. ¡Pruébalo gratis! [LINK]",
-        "💡 Deja de perseguir tendencias y empieza a predecirlas. Predix te da ventaja competitiva real. Regístrate gratis: [LINK]",
-        "📈 +300% más engagement cuando predices vs cuando reaccionas. Predix hace la diferencia. Comienza gratis: [LINK]"
+        "🚀 ¿Quieres predecir las próximas tendencias virales? MakiOS usa IA para detectar microtendencias 24-72h antes. ¡Pruébalo gratis! [LINK]",
+        "💡 Deja de perseguir tendencias y empieza a predecirlas. MakiOS te da ventaja competitiva real. Regístrate gratis: [LINK]",
+        "📈 +300% más engagement cuando predices vs cuando reaccionas. MakiOS hace la diferencia. Comienza gratis: [LINK]"
       ]
     }
   ];
@@ -106,7 +106,7 @@ const AffiliateDashboard = () => {
             </div>
             <div>
               <h1 className="text-3xl font-bold text-white">Dashboard Emprendedor</h1>
-              <p className="text-gray-400">Programa de Embajadores Predix</p>
+              <p className="text-gray-400">Programa de Embajadores MakiOS</p>
             </div>
           </div>
 

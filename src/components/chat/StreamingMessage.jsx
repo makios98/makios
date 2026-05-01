@@ -45,7 +45,7 @@ const StreamingMessage = ({ content, onStop, isStreaming }) => {
             {/* Streaming Content */}
             <div className="flex-1 max-w-3xl">
                 <div className="text-xs text-gray-400 mb-1 flex items-center gap-2">
-                    <span className="font-semibold text-cyan-400">Predix AI</span>
+                    <span className="font-semibold text-cyan-400">MakiOS AI</span>
                     <span className="italic">escribiendo...</span>
                 </div>
 

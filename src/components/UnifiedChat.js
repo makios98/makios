@@ -746,7 +746,7 @@ const UnifiedChat = () => {
                 <Bot className="w-4 h-4 text-white" />
               </div>
               <div>
-                <h2 className="text-white font-semibold">Predix AI Assistant</h2>
+                <h2 className="text-white font-semibold">MakiOS AI Assistant</h2>
                 <p className="text-gray-400 text-sm">Content Marketing Expert</p>
               </div>
             </div>
@@ -895,7 +895,7 @@ const UnifiedChat = () => {
             </button>
           </div>
           <div className="mt-2 text-xs text-gray-500 text-center">
-            Predix AI puede generar thumbnails, carousels, videos, hashtags y contenido completo
+            MakiOS AI puede generar thumbnails, carousels, videos, hashtags y contenido completo
           </div>
         </div>
       </div>

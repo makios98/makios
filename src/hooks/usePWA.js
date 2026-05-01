@@ -57,7 +57,7 @@ export const usePWA = () => {
           installPrompt: null
         }));
         
-        showToast('🎉 Predix instalado correctamente', 'success');
+        showToast('🎉 MakiOS instalado correctamente', 'success');
         return true;
       } else {
         showToast('Instalación cancelada', 'info');

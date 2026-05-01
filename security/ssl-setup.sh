@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# SSL/TLS Setup Script for Predix on Hetzner Cloud
+# SSL/TLS Setup Script for MakiOS on Hetzner Cloud
 # Configures Let's Encrypt certificates with automatic renewal
 
 set -e
@@ -14,8 +14,8 @@ NC='\033[0m'
 
 # Configuration
 ENVIRONMENT=${1:-staging}
-DOMAIN=${2:-predix.com}
-EMAIL=${3:-ssl@predix.com}
+DOMAIN=${2:-makios.com}
+EMAIL=${3:-ssl@makios.com}
 
 # Logging functions
 log_info() {
@@ -81,8 +81,8 @@ configure_nginx() {
     fi
     
     # Create Nginx configuration for main domain
-    sudo tee /etc/nginx/sites-available/predix << EOF
-# Predix Nginx Configuration with SSL
+    sudo tee /etc/nginx/sites-available/makios << EOF
+# MakiOS Nginx Configuration with SSL
 server {
     listen 80;
     server_name $main_domain $www_domain;
@@ -130,7 +130,7 @@ server {
     limit_req zone=main burst=20 nodelay;
     
     # Root directory
-    root /var/www/predix;
+    root /var/www/makios;
     index index.html;
     
     # Frontend routes
@@ -264,7 +264,7 @@ server {
     add_header X-XSS-Protection "1; mode=block" always;
     
     # Basic Auth for monitoring
-    auth_basic "Predix Monitoring";
+    auth_basic "MakiOS Monitoring";
     auth_basic_user_file /etc/nginx/.htpasswd;
     
     # Proxy to Grafana
@@ -283,7 +283,7 @@ server {
 EOF
     
     # Enable the site
-    sudo ln -sf /etc/nginx/sites-available/predix /etc/nginx/sites-enabled/
+    sudo ln -sf /etc/nginx/sites-available/makios /etc/nginx/sites-enabled/
     sudo rm -f /etc/nginx/sites-enabled/default
     
     # Test Nginx configuration
@@ -355,9 +355,9 @@ if certbot renew --quiet --nginx; then
     echo "$(date): Nginx reloaded" >> $LOG_FILE
     
     # Restart Docker services if needed
-    if systemctl is-active --quiet predix; then
-        systemctl restart predix
-        echo "$(date): Predix services restarted" >> $LOG_FILE
+    if systemctl is-active --quiet makios; then
+        systemctl restart makios
+        echo "$(date): MakiOS services restarted" >> $LOG_FILE
     fi
 else
     echo "$(date): Certificate renewal failed" >> $LOG_FILE
@@ -416,13 +416,13 @@ setup_monitoring_auth() {
     echo "admin:$(openssl passwd -apr1 "$monitoring_password")" | sudo tee /etc/nginx/.htpasswd
     
     # Save credentials
-    echo "Monitoring credentials:" > /opt/predix/monitoring-credentials.txt
-    echo "Username: admin" >> /opt/predix/monitoring-credentials.txt
-    echo "Password: $monitoring_password" >> /opt/predix/monitoring-credentials.txt
-    chmod 600 /opt/predix/monitoring-credentials.txt
+    echo "Monitoring credentials:" > /opt/makios/monitoring-credentials.txt
+    echo "Username: admin" >> /opt/makios/monitoring-credentials.txt
+    echo "Password: $monitoring_password" >> /opt/makios/monitoring-credentials.txt
+    chmod 600 /opt/makios/monitoring-credentials.txt
     
     log_success "Monitoring authentication configured"
-    log_info "Monitoring credentials saved to /opt/predix/monitoring-credentials.txt"
+    log_info "Monitoring credentials saved to /opt/makios/monitoring-credentials.txt"
 }
 
 # Configure firewall
@@ -478,7 +478,7 @@ test_ssl() {
 
 # Main function
 main() {
-    echo "🔒 Setting up SSL/TLS for Predix on Hetzner Cloud"
+    echo "🔒 Setting up SSL/TLS for MakiOS on Hetzner Cloud"
     echo "Environment: $ENVIRONMENT"
     echo "Domain: $DOMAIN"
     echo "Email: $EMAIL"
@@ -496,7 +496,7 @@ main() {
     echo
     log_success "🎉 SSL/TLS setup completed successfully!"
     echo
-    echo "Your Predix application is now secured with SSL/TLS certificates."
+    echo "Your MakiOS application is now secured with SSL/TLS certificates."
     echo "Certificates will be automatically renewed every 12 hours."
     echo
     echo "URLs:"

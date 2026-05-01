@@ -30,7 +30,7 @@ const DEFAULT_SERVICES = [
   { id: 3, name: 'Pauta Publicitaria (setup)', hours: 5, rate: 60 },
 ];
 const DEFAULT_COSTS = [
-  { id: 1, name: 'Herramientas (Predix, Canva, etc.)', amount: 120 },
+  { id: 1, name: 'Herramientas (MakiOS, Canva, etc.)', amount: 120 },
   { id: 2, name: 'Nómina / Freelancers', amount: 800 },
   { id: 3, name: 'Publicidad de la agencia', amount: 200 },
 ];

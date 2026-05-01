@@ -1,12 +1,12 @@
 @echo off
 REM ========================================
-REM Predix Platform - Local Development
+REM MakiOS Platform - Local Development
 REM Start Script for Windows
 REM ========================================
 
 echo.
 echo ========================================
-echo   PREDIX PLATFORM - LOCAL STARTUP
+echo   MAKIOS PLATFORM - LOCAL STARTUP
 echo ========================================
 echo.
 
@@ -53,17 +53,17 @@ echo ========================================
 echo.
 
 REM Start backend in new window
-start "Predix Backend" cmd /k "cd backend && venv\Scripts\activate && uvicorn main:app --reload --host 0.0.0.0 --port 8000"
+start "MakiOS Backend" cmd /k "cd backend && venv\Scripts\activate && uvicorn main:app --reload --host 0.0.0.0 --port 8000"
 
 REM Wait 3 seconds for backend to start
 timeout /t 3 /nobreak >nul
 
 REM Start frontend
-start "Predix Frontend" cmd /k "npm run dev"
+start "MakiOS Frontend" cmd /k "npm run dev"
 
 echo.
 echo ========================================
-echo   PREDIX IS STARTING!
+echo   MAKIOS IS STARTING!
 echo ========================================
 echo.
 echo Frontend: http://localhost:3000
@@ -75,7 +75,7 @@ pause >nul
 
 REM Stop services
 echo Stopping services...
-taskkill /FI "WindowTitle eq Predix*" /F
+taskkill /FI "WindowTitle eq MakiOS*" /F
 
 echo.
-echo Predix stopped. Goodbye!
+echo MakiOS stopped. Goodbye!

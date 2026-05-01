@@ -257,7 +257,7 @@ describe('Admin Panel E2E Tests', () => {
 
         it('should configure email notifications', () => {
             cy.get('[data-testid="email-notifications"]').check();
-            cy.get('[data-testid="notification-email"]').clear().type('admin@predix.com');
+            cy.get('[data-testid="notification-email"]').clear().type('admin@makios.com');
             cy.get('[data-testid="save-settings"]').click();
 
             cy.checkToast('Email settings updated');
@@ -330,9 +330,9 @@ describe('Admin Panel E2E Tests', () => {
         });
 
         it('should search by user email', () => {
-            cy.get('[data-testid="audit-search"]').type('admin@predix.com');
+            cy.get('[data-testid="audit-search"]').type('admin@makios.com');
             cy.get('[data-testid="audit-user"]').each(($user) => {
-                cy.wrap($user).should('contain', 'admin@predix.com');
+                cy.wrap($user).should('contain', 'admin@makios.com');
             });
         });
 

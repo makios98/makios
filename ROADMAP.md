@@ -1,4 +1,4 @@
-# 🗺 Predix Roadmap
+# 🗺 MakiOS Roadmap
 
 ## ✅ Completed (v1.0 Beta)
 - [x] **Core Platform**: Web Dashboard & Mobile App (React Native).

@@ -1,5 +1,5 @@
 /**
- * Global Type Definitions for Predix
+ * Global Type Definitions for MakiOS
  * Centralized types for the entire application
  */
 

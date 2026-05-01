@@ -1,7 +1,7 @@
-# 🚀 Predix - AI Predictive Trends Platform
+# 🚀 MakiOS - AI Predictive Trends Platform
 
 <div align="center">
-  <img src="public/logo512.png" alt="Predix Logo" width="120" height="120">
+  <img src="public/logo512.png" alt="MakiOS Logo" width="120" height="120">
   
   **Predice. Actúa. Lidera.**
   
@@ -19,14 +19,14 @@
 - [Documentación](#-documentación)
 
 ## 🔭 Visión General
-Predix es un ecosistema SaaS diseñado para creators y marketers. Utiliza inteligencia artificial (Google Gemini 1.5) para analizar patrones en redes sociales y predecir qué contenido será viral en las próximas 24-72 horas.
+MakiOS es un ecosistema SaaS diseñado para creators y marketers. Utiliza inteligencia artificial (Google Gemini 1.5) para analizar patrones en redes sociales y predecir qué contenido será viral en las próximas 24-72 horas.
 
 ## 🧩 Componentes del Sistema
 El proyecto es un **Monorepo** que contiene:
 
-1.  **Predix Web (SaaS)**: React 18 + Vite. Dashboard completo para escritorio.
-2.  **Predix Mobile**: React Native (Expo). App nativa para iOS y Android.
-3.  **Predix Backend**: Node.js Proxy. Servidor seguro para gestionar claves de IA y pagos.
+1.  **MakiOS Web (SaaS)**: React 18 + Vite. Dashboard completo para escritorio.
+2.  **MakiOS Mobile**: React Native (Expo). App nativa para iOS y Android.
+3.  **MakiOS Backend**: Node.js Proxy. Servidor seguro para gestionar claves de IA y pagos.
 
 ## 🚀 Instalación Rápida
 
@@ -46,7 +46,7 @@ npm start
 
 ### 2. Frontend Web
 ```bash
-# En la raíz (d:/predix)
+# En la raíz (d:/makios)
 npm install
 npm run start
 # Corre en http://localhost:3000
@@ -69,7 +69,7 @@ npx expo start
 
 ## 📂 Estructura del Proyecto
 ```
-predix/
+makios/
 ├── backend/           # Servidor Node.js (Proxy IA + Webhooks)
 ├── mobile/            # App React Native (Expo)
 ├── src/               # Código Fuente Web (React)
@@ -88,5 +88,5 @@ Para detalles profundos, consulta los archivos especializados en esta carpeta:
 
 ---
 <div align="center">
-  Hecho con ❤️ por el equipo de Predix
+  Hecho con ❤️ por el equipo de MakiOS
 </div>

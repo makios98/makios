@@ -1,14 +1,14 @@
-# 🚀 PREDIX BACKEND - ENTERPRISE API
+# 🚀 MAKIOS BACKEND - ENTERPRISE API
 
 ## 📊 **OVERVIEW**
 
-Predix Backend is a production-ready FastAPI application that powers the viral trend prediction platform. It provides secure authentication, AI integration, payment processing, real-time notifications, and comprehensive analytics.
+MakiOS Backend is a production-ready FastAPI application that powers the viral trend prediction platform. It provides secure authentication, AI integration, payment processing, real-time notifications, and comprehensive analytics.
 
 ## 🏗️ **ARCHITECTURE**
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
-│                    PREDIX BACKEND ARCHITECTURE                  │
+│                    MAKIOS BACKEND ARCHITECTURE                  │
 └─────────────────────────────────────────────────────────────────┘
 
 FRONTEND ←→ API GATEWAY ←→ BACKEND ←→ AI SYSTEM
@@ -23,7 +23,7 @@ WebSocket   JWT Auth     Database   Predictions
 ## 📁 **PROJECT STRUCTURE**
 
 ```
-predix/backend/
+makios/backend/
 ├── main.py                 # FastAPI application entry point
 ├── config/                 # Configuration management
 │   └── settings.py        # Environment-based settings
@@ -63,8 +63,8 @@ predix/backend/
 ### **Installation**
 ```bash
 # Clone repository
-git clone <predix-repo>
-cd predix/backend
+git clone <makios-repo>
+cd makios/backend
 
 # Create virtual environment
 python -m venv venv
@@ -91,7 +91,7 @@ uvicorn main:app --reload --host 0.0.0.0 --port 8000
 ### **Environment Variables**
 ```bash
 # Database
-DATABASE_URL=postgresql://predix_user:predix_pass@localhost:5432/predix_db
+DATABASE_URL=postgresql://makios_user:makios_pass@localhost:5432/makios_db
 REDIS_URL=redis://localhost:6379/0
 
 # Security
@@ -374,8 +374,8 @@ CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
 
 ```bash
 # Build and run
-docker build -t predix-backend .
-docker run -p 8000:8000 --env-file .env predix-backend
+docker build -t makios-backend .
+docker run -p 8000:8000 --env-file .env makios-backend
 ```
 
 ### **Production Configuration**
@@ -384,7 +384,7 @@ docker run -p 8000:8000 --env-file .env predix-backend
 DEBUG = False
 DATABASE_POOL_SIZE = 20
 REDIS_EXPIRE_SECONDS = 3600
-CORS_ORIGINS = ["https://app.predix.com"]
+CORS_ORIGINS = ["https://app.makios.com"]
 RATE_LIMIT_REQUESTS = 1000
 LOG_LEVEL = "INFO"
 ```
@@ -393,8 +393,8 @@ LOG_LEVEL = "INFO"
 ```bash
 # Production environment
 ENVIRONMENT=production
-DATABASE_URL=postgresql://prod_user:secure_pass@db.predix.com:5432/predix_prod
-REDIS_URL=redis://redis.predix.com:6379/0
+DATABASE_URL=postgresql://prod_user:secure_pass@db.makios.com:5432/makios_prod
+REDIS_URL=redis://redis.makios.com:6379/0
 SECRET_KEY=super-secure-production-key
 PAYMENTEZ_ENVIRONMENT=prod
 ```
@@ -431,7 +431,7 @@ PERFORMANCE_TARGETS = {
 #### **Database Connection Errors**
 ```bash
 # Check database status
-docker exec -it postgres psql -U predix_user -d predix_db -c "SELECT 1;"
+docker exec -it postgres psql -U makios_user -d makios_db -c "SELECT 1;"
 
 # Reset connections
 python -c "from database.connection import engine; engine.dispose()"
@@ -536,7 +536,7 @@ uvicorn main:app --reload --log-level debug
 
 ### 🎯 **INTEGRATION READY**
 
-The Predix Backend is **100% complete** and ready for:
+The MakiOS Backend is **100% complete** and ready for:
 - ✅ **Frontend Integration**: All endpoints match frontend requirements
 - ✅ **AI System Connection**: Direct integration with ML models
 - ✅ **Payment Processing**: Real payment gateway integration

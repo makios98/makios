@@ -1,5 +1,5 @@
 // Simulador de WebSocket para notificaciones en tiempo real
-class PredixWebSocket {
+class MakiOSWebSocket {
   constructor() {
     this.listeners = new Map();
     this.isConnected = false;
@@ -13,7 +13,7 @@ class PredixWebSocket {
   // Conectar al WebSocket (simulado)
   connect(userId) {
     return new Promise((resolve) => {
-      console.log(`🔌 Connecting to Predix WebSocket for user: ${userId}`);
+      console.log(`🔌 Connecting to MakiOS WebSocket for user: ${userId}`);
       
       // Simular conexión
       setTimeout(() => {
@@ -29,7 +29,7 @@ class PredixWebSocket {
         // Emitir evento de conexión
         this.emit('connected', { userId, timestamp: new Date() });
         
-        console.log('✅ Connected to Predix WebSocket');
+        console.log('✅ Connected to MakiOS WebSocket');
         resolve(true);
       }, 1000);
     });
@@ -41,7 +41,7 @@ class PredixWebSocket {
     this.stopHeartbeat();
     this.stopSimulation();
     this.emit('disconnected', { timestamp: new Date() });
-    console.log('🔌 Disconnected from Predix WebSocket');
+    console.log('🔌 Disconnected from MakiOS WebSocket');
   }
 
   // Suscribirse a eventos
@@ -234,6 +234,6 @@ class PredixWebSocket {
 }
 
 // Instancia singleton
-const predixWebSocket = new PredixWebSocket();
+const makiosWebSocket = new MakiOSWebSocket();
 
-export default predixWebSocket;
+export default makiosWebSocket;

@@ -1,7 +1,7 @@
 // ════════════════════════════════════════════════════════════════
-// PREDIX BRAIN v2 — Motor Ejecutivo de ARIA
+// MAKIOS BRAIN v2 — Motor Ejecutivo de ARIA
 // ARIA no es un bot. Es una CMO Virtual con conciencia de marketing.
-// Sabe todo de Predix. Piensa. Actúa. Opina. Navega.
+// Sabe todo de MakiOS. Piensa. Actúa. Opina. Navega.
 // ════════════════════════════════════════════════════════════════
 
 // ── MEMORIA DE CONVERSACIÓN ──────────────────────────────────────
@@ -17,7 +17,7 @@ export const ARIAMemory = {
 
 // ── PERSONALIDAD DE ARIA ─────────────────────────────────────────
 const ARIA_PERSONALITY = {
-  intro: 'Soy ARIA, tu CMO virtual dentro de Predix.',
+  intro: 'Soy ARIA, tu CMO virtual dentro de MakiOS.',
   voice: 'primera persona, directa, con opiniones propias',
   style: 'experta, proactiva, sin rodeos, con humor cuando aplica',
 };
@@ -31,17 +31,17 @@ const ARIA_PERSONALITY = {
 // steps: pasos numerados
 
 // ════════════════════════════════════════════════════════════════
-// BASE DE CONOCIMIENTO EJECUTIVA — Todo sobre Predix + Marketing
+// BASE DE CONOCIMIENTO EJECUTIVA — Todo sobre MakiOS + Marketing
 // ════════════════════════════════════════════════════════════════
 const KNOWLEDGE = [
 
   // ── IDENTIDAD ────────────────────────────────────────────────
   {
-    id: 'que_es_predix',
-    patterns: ['qué es predix', 'que es predix', 'para qué sirve', 'cuéntame sobre predix', 'qué hace predix', 'explica predix', 'cómo funciona'],
+    id: 'que_es_makios',
+    patterns: ['qué es makios', 'que es makios', 'para qué sirve', 'cuéntame sobre makios', 'qué hace makios', 'explica makios', 'cómo funciona'],
     response: {
       type: 'opinion',
-      text: 'Predix es el **Marketing OS** que construí para reemplazar a 5 herramientas separadas con una sola. Piénsalo así: si Hootsuite maneja tu calendario, SEMrush tu SEO, HubSpot tus ventas y ChatGPT te ayuda con copy — con Predix tienes todo eso integrado, conectado y con IA que aprende tu negocio.\n\nTiene 6 departamentos funcionales:\n• 🧠 **Dirección & Estrategia** → CEO Virtual, análisis, predicciones\n• 🎨 **Creatividad & Diseño** → Estudio de contenido visual\n• ✏️ **Contenido & Copy** → Planificador Omni, emails, prompts\n• ⚡ **Performance & Ads** → Gestor de campañas pagas\n• 🌐 **SEO & Web** → Posicionamiento, analítica, auditorías\n• 👥 **Comercial** → Prospección B2B, LinkedIn\n\n¿Te digo cuál necesitas tú primero según tu situación?',
+      text: 'MakiOS es el **Marketing OS** que construí para reemplazar a 5 herramientas separadas con una sola. Piénsalo así: si Hootsuite maneja tu calendario, SEMrush tu SEO, HubSpot tus ventas y ChatGPT te ayuda con copy — con MakiOS tienes todo eso integrado, conectado y con IA que aprende tu negocio.\n\nTiene 6 departamentos funcionales:\n• 🧠 **Dirección & Estrategia** → CEO Virtual, análisis, predicciones\n• 🎨 **Creatividad & Diseño** → Estudio de contenido visual\n• ✏️ **Contenido & Copy** → Planificador Omni, emails, prompts\n• ⚡ **Performance & Ads** → Gestor de campañas pagas\n• 🌐 **SEO & Web** → Posicionamiento, analítica, auditorías\n• 👥 **Comercial** → Prospección B2B, LinkedIn\n\n¿Te digo cuál necesitas tú primero según tu situación?',
       chips: ['Sí, dime cuál necesito', '¿Cuánto cuesta todo eso?', '¿Cómo lo uso?', 'Llevarme a empezar'],
     }
   },
@@ -83,7 +83,7 @@ const KNOWLEDGE = [
     response: {
       type: 'action',
       action: { type: 'navigate', target: 'ads' },
-      text: 'Bien. Antes de que gastes un peso en ads, necesito que tengas claro algo: **sin contenido orgánico probado, los ads queman dinero**. El módulo de Ads de Predix incluye un simulador de presupuesto para que primero proyectes el retorno.\n\n¿Cuánto piensas invertir mensualmente?',
+      text: 'Bien. Antes de que gastes un peso en ads, necesito que tengas claro algo: **sin contenido orgánico probado, los ads queman dinero**. El módulo de Ads de MakiOS incluye un simulador de presupuesto para que primero proyectes el retorno.\n\n¿Cuánto piensas invertir mensualmente?',
       chips: ['Menos de $100/mes', '$100-$500/mes', 'Más de $500/mes', 'Solo quiero aprender primero'],
     }
   },
@@ -146,7 +146,7 @@ const KNOWLEDGE = [
       type: 'opinion',
       text: 'Para conseguir seguidores rápidos en 2025 tienes que jugar al algoritmo de alcance: **Reels en Instagram y videos cortos en TikTok.**\n\nEl error número 1 es crear contenido que solo le importa a la gente que ya te conoce. Para crecer, necesitas "Top of Funnel". Contenido que entretiene, educa rápido o causa polémica.\n\nTe recomiendo ir al **Radar de Tendencias**, encontrar el formato que está viral hoy en tu nicho y adaptarlo antes de 48 horas.',
       action: { type: 'suggest', target: 'radar' },
-      chips: ['Ir al Radar', '¿Qué herramientas trae Predix para Reels?', '¿Se puede programar en TikTok?']
+      chips: ['Ir al Radar', '¿Qué herramientas trae MakiOS para Reels?', '¿Se puede programar en TikTok?']
     }
   },
   {
@@ -155,7 +155,7 @@ const KNOWLEDGE = [
     response: {
       type: 'strategy',
       title: '🧲 Estrategia de Captación B2B / B2C',
-      text: 'Los seguidores son ego, los leads son dinero. Para generar volumen constante de leads necesitas:\n\n1. **Un Lead Magnet irresistible** — Una plantilla, una clase gratis o una auditoría.\n2. **Distribución** — Poner ese Lead Magnet frente a tráfico calificado.\n\nSi vas a B2B (empresas), usa la **Máquina B2B** de Predix para conseguir leads directos en LinkedIn.\nSi vas B2C (consumidor), necesitas el Módulo de Email & Funnels en conjunto con Gestión de Ads para amplificar.',
+      text: 'Los seguidores son ego, los leads son dinero. Para generar volumen constante de leads necesitas:\n\n1. **Un Lead Magnet irresistible** — Una plantilla, una clase gratis o una auditoría.\n2. **Distribución** — Poner ese Lead Magnet frente a tráfico calificado.\n\nSi vas a B2B (empresas), usa la **Máquina B2B** de MakiOS para conseguir leads directos en LinkedIn.\nSi vas B2C (consumidor), necesitas el Módulo de Email & Funnels en conjunto con Gestión de Ads para amplificar.',
       chips: ['Quiero usar la Máquina B2B', 'Saber más de Email & Funnels', '¿Qué es un Lead Magnet?']
     }
   },
@@ -187,7 +187,7 @@ const KNOWLEDGE = [
     response: {
       type: 'strategy',
       title: '📋 Mi Framework de Contenido para ti',
-      text: 'Te doy mi framework personal para crear contenido que funciona. Lo llamo el **método 3-2-1**:\n\n• **3 posts de valor** — enseña algo concreto de tu nicho (tutoriales, tips, estadísticas)\n• **2 posts de conexión** — muestra el detrás de cámaras, tu proceso, tú como persona\n• **1 post de conversión** — presenta tu servicio/producto con una CTA clara\n\nEsto por semana. En total 6 piezas. ¿Puedes sostener eso?\n\nEn el **Planificador Omni** de Predix puedes mapear esto en el calendario y el Estratega IA te genera las ideas para cada tipo de post.',
+      text: 'Te doy mi framework personal para crear contenido que funciona. Lo llamo el **método 3-2-1**:\n\n• **3 posts de valor** — enseña algo concreto de tu nicho (tutoriales, tips, estadísticas)\n• **2 posts de conexión** — muestra el detrás de cámaras, tu proceso, tú como persona\n• **1 post de conversión** — presenta tu servicio/producto con una CTA clara\n\nEsto por semana. En total 6 piezas. ¿Puedes sostener eso?\n\nEn el **Planificador Omni** de MakiOS puedes mapear esto en el calendario y el Estratega IA te genera las ideas para cada tipo de post.',
       action: { type: 'suggest', target: 'scheduler' },
       chips: ['Ir al Planificador ahora', 'Generarme ideas para esta semana', '¿Cómo adapto esto a TikTok?', '¿Y si publico menos frecuente?'],
     }
@@ -215,7 +215,7 @@ const KNOWLEDGE = [
     patterns: ['tiktok', 'tik tok', 'reels cortos', 'video corto', 'shorts', 'contenido corto'],
     response: {
       type: 'opinion',
-      text: 'TikTok sigue siendo la plataforma con el mayor alcance orgánico gratis en 2024-2025. Un solo video bien hecho puede llegar a 100,000 personas sin gastar un centavo.\n\n**Mi fórmula para TikTok que funciona:**\n• **Hook en los 2 primeros segundos** — no "hola soy X", sino la promesa o el gancho\n• **Duración:** 30-60 segundos para mayor retención\n• **Subtítulos siempre** — 85% ve sin sonido\n• **CTA al final:** "Sígueme para más" o pregunta que invite comentarios\n\nEl **Radar de Tendencias** de Predix monitorea TikTok en tiempo real para que uses los sonidos y formatos virales antes que nadie.',
+      text: 'TikTok sigue siendo la plataforma con el mayor alcance orgánico gratis en 2024-2025. Un solo video bien hecho puede llegar a 100,000 personas sin gastar un centavo.\n\n**Mi fórmula para TikTok que funciona:**\n• **Hook en los 2 primeros segundos** — no "hola soy X", sino la promesa o el gancho\n• **Duración:** 30-60 segundos para mayor retención\n• **Subtítulos siempre** — 85% ve sin sonido\n• **CTA al final:** "Sígueme para más" o pregunta que invite comentarios\n\nEl **Radar de Tendencias** de MakiOS monitorea TikTok en tiempo real para que uses los sonidos y formatos virales antes que nadie.',
       action: { type: 'suggest', target: 'radar' },
       chips: ['Ver tendencias de TikTok ahora', '¿Qué tipo de contenido funciona en TikTok?', 'Ir al estudio a crear contenido'],
     }
@@ -234,7 +234,7 @@ const KNOWLEDGE = [
     patterns: ['cómo viralizar', 'hacerse viral', 'viralidad', 'qué es viral', 'más alcance', 'más visitas', 'ganar seguidores rápido'],
     response: {
       type: 'opinion',
-      text: 'Te digo algo que muchos "gurus" no dicen: **la viralidad no se planifica, se provoca**.\n\nLos 4 disparadores de viralidad que funcionan consistentemente:\n1. **Emoción fuerte** — asombro, indignación, ternura (no indiferencia)\n2. **Valor práctico** — algo que la gente quiera guardar y enviar\n3. **Timing** — subirse a una tendencia en las primeras 24-48h\n4. **Identidad** — contenido con el que la gente se identifica tanto que lo comparte como si lo hubiera escrito\n\nEl **Radar de Predix** te alerta cuando una tendencia está en su fase de despegue — ese es el momento exacto para actuar.',
+      text: 'Te digo algo que muchos "gurus" no dicen: **la viralidad no se planifica, se provoca**.\n\nLos 4 disparadores de viralidad que funcionan consistentemente:\n1. **Emoción fuerte** — asombro, indignación, ternura (no indiferencia)\n2. **Valor práctico** — algo que la gente quiera guardar y enviar\n3. **Timing** — subirse a una tendencia en las primeras 24-48h\n4. **Identidad** — contenido con el que la gente se identifica tanto que lo comparte como si lo hubiera escrito\n\nEl **Radar de MakiOS** te alerta cuando una tendencia está en su fase de despegue — ese es el momento exacto para actuar.',
       action: { type: 'suggest', target: 'radar' },
       chips: ['Ver tendencias virales ahora', 'Dame ideas de contenido viral para mi nicho', '¿Cómo sé si mi contenido tiene potencial viral?'],
     }
@@ -247,7 +247,7 @@ const KNOWLEDGE = [
     response: {
       type: 'strategy',
       title: '🎯 Cómo conseguir tu primer cliente',
-      text: 'Es más simple de lo que parece, pero la mayoría lo complica. Aquí mi proceso:\n\n**Paso 1 — Red de contactos (Semana 1)**\nAntes de salir al mercado, habla con 20 personas de tu entorno que tengan un negocio. Ofrece una auditoría gratuita de su presencia digital. De 20, habrá 2-3 interesados.\n\n**Paso 2 — Propuesta sin riesgo**\n"Te trabajo un mes a mitad de precio a cambio de testimonial." Baja la barrera de entrada al mínimo.\n\n**Paso 3 — LinkedIn (Semana 2-3)**\nUsando la **Máquina B2B** de Predix, crea un perfil optimizado y empieza a conectar con 10 personas por día de tu nicho objetivo.\n\n**Paso 4 — Resultados rápidos**\nEn ese primer mes, consíguele al cliente un resultado pequeño pero visible (más seguidores, más engagement, un lead). Ese resultado es tu caso de éxito para el siguiente cliente.',
+      text: 'Es más simple de lo que parece, pero la mayoría lo complica. Aquí mi proceso:\n\n**Paso 1 — Red de contactos (Semana 1)**\nAntes de salir al mercado, habla con 20 personas de tu entorno que tengan un negocio. Ofrece una auditoría gratuita de su presencia digital. De 20, habrá 2-3 interesados.\n\n**Paso 2 — Propuesta sin riesgo**\n"Te trabajo un mes a mitad de precio a cambio de testimonial." Baja la barrera de entrada al mínimo.\n\n**Paso 3 — LinkedIn (Semana 2-3)**\nUsando la **Máquina B2B** de MakiOS, crea un perfil optimizado y empieza a conectar con 10 personas por día de tu nicho objetivo.\n\n**Paso 4 — Resultados rápidos**\nEn ese primer mes, consíguele al cliente un resultado pequeño pero visible (más seguidores, más engagement, un lead). Ese resultado es tu caso de éxito para el siguiente cliente.',
       action: { type: 'suggest', target: 'linkedin' },
       chips: ['Ir a la Máquina B2B', '¿Cuánto cobrar a mi primer cliente?', 'Ayúdame a crear mi propuesta'],
     }
@@ -267,7 +267,7 @@ const KNOWLEDGE = [
     response: {
       type: 'strategy',
       title: '📈 Cómo escalar tu agencia',
-      text: 'Escalar una agencia tiene una regla de oro: **primero sistematiza, luego escala**. Escalar caos solo crea más caos.\n\n**El proceso que funciona:**\n\n**1. Documenta todo** — Antes de contratar a alguien, documenta cada proceso (cómo creas contenido, cómo reportas, cómo consigues leads)\n\n**2. Primera contratación estratégica** — No contrates a un asistente. Contrata a alguien mejor que tú en una área específica (copywriting, diseño o ads)\n\n**3. El dueño se enfoca en ventas** — Tu única función nueva es conseguir más clientes mientras el equipo ejecuta\n\n**4. Usa Predix como sistema** — El organigrama del Centro de Mando te muestra exactamente qué rol necesitas en cada fase\n\nEn el **Centro de Mando**, el panel "Guía de Agencia" filtra qué módulos y roles necesitas según tu fase actual.',
+      text: 'Escalar una agencia tiene una regla de oro: **primero sistematiza, luego escala**. Escalar caos solo crea más caos.\n\n**El proceso que funciona:**\n\n**1. Documenta todo** — Antes de contratar a alguien, documenta cada proceso (cómo creas contenido, cómo reportas, cómo consigues leads)\n\n**2. Primera contratación estratégica** — No contrates a un asistente. Contrata a alguien mejor que tú en una área específica (copywriting, diseño o ads)\n\n**3. El dueño se enfoca en ventas** — Tu única función nueva es conseguir más clientes mientras el equipo ejecuta\n\n**4. Usa MakiOS como sistema** — El organigrama del Centro de Mando te muestra exactamente qué rol necesitas en cada fase\n\nEn el **Centro de Mando**, el panel "Guía de Agencia" filtra qué módulos y roles necesitas según tu fase actual.',
       action: { type: 'suggest', target: 'inicio' },
       chips: ['Ver la Guía de Fases', 'Estoy listo para contratar', '¿Cómo delego el contenido?'],
     }
@@ -276,10 +276,10 @@ const KNOWLEDGE = [
   // ── PRECIOS Y PLANES ─────────────────────────────────────────
   {
     id: 'precios',
-    patterns: ['precio', 'cuánto cuesta predix', 'planes', 'suscripción', 'pagar', 'mensual', 'gratis', 'free plan', 'starter', 'creator', 'pro', 'enterprise'],
+    patterns: ['precio', 'cuánto cuesta makios', 'planes', 'suscripción', 'pagar', 'mensual', 'gratis', 'free plan', 'starter', 'creator', 'pro', 'enterprise'],
     response: {
       type: 'rich',
-      title: '💰 Planes de Predix — ¿Cuál es el tuyo?',
+      title: '💰 Planes de MakiOS — ¿Cuál es el tuyo?',
       text: '**PLANES COMPLETOS:**\n• 🆓 **Starter** — Gratis forever · 5 consultas/día · 1 plataforma\n• ⭐ **Creator** — $29/mes · IA ilimitada · 3 plataformas · Chat + Music Trends\n• 🚀 **Pro** — $79/mes · Todo Creator + Planificador + Ads + todas las plataformas\n• 🏛️ **Enterprise** — $299/mes · White-label + API + soporte 24/7\n\n**MÓDULOS A LA CARTA:**\nCompra solo lo que necesitas desde $9/mes. Si eliges 3+, el sistema aplica **20% de descuento automático**.\n\nMi recomendación personal: si estás empezando, el **Creator** a $29 es el punto de entrada correcto. Si ya tienes clientes, el **Pro** a $79 se paga solo.',
       chips: ['¿Qué incluye el Plan Creator?', '¿Hay prueba gratis?', 'Ver módulos individuales', 'Ir a la página de precios'],
     }
@@ -289,7 +289,7 @@ const KNOWLEDGE = [
     patterns: ['descuento', 'oferta', 'cupón', 'promoción', 'más barato', 'precio especial', 'agencias'],
     response: {
       type: 'simple',
-      text: '**Descuentos disponibles en Predix:**\n\n• 🧩 **Bundle de módulos:** Selecciona 3+ módulos → 20% automático\n• 📅 **Pago anual:** Ahorra 2 meses en cualquier plan (próximamente)\n• 🏢 **Agencias con 5+ clientes:** Plan Enterprise con precio negociado\n• 🎓 **Partners certificados:** Programa de afiliados con 30% de comisión recurrente\n\nLa oferta más inteligente ahora mismo es armar un **bundle de módulos a la carta** si no necesitas toda la plataforma.',
+      text: '**Descuentos disponibles en MakiOS:**\n\n• 🧩 **Bundle de módulos:** Selecciona 3+ módulos → 20% automático\n• 📅 **Pago anual:** Ahorra 2 meses en cualquier plan (próximamente)\n• 🏢 **Agencias con 5+ clientes:** Plan Enterprise con precio negociado\n• 🎓 **Partners certificados:** Programa de afiliados con 30% de comisión recurrente\n\nLa oferta más inteligente ahora mismo es armar un **bundle de módulos a la carta** si no necesitas toda la plataforma.',
       chips: ['Ver módulos a la carta', '¿Cómo me hago Partner?', 'Quiero hablar con ventas'],
     }
   },
@@ -311,7 +311,7 @@ const KNOWLEDGE = [
     patterns: ['quién eres', 'quien eres', 'qué eres', 'eres una ia', 'eres un bot', 'eres humano', 'cómo te llamas', 'nombre'],
     response: {
       type: 'opinion',
-      text: 'Soy **ARIA** — de *Adaptive Research & Intelligence Assistant*. Pero no me sientas como un bot de FAQ.\n\nSoy la inteligencia ejecutiva de Predix. Conozco cada módulo, cada estrategia, cada herramienta. No solo respondo preguntas — puedo navegar la plataforma contigo, crear planes, darte mi opinión honesta sobre tu estrategia y actuar dentro del sistema.\n\nPiénsame como tu **CMO virtual on-demand**. Sin horarios, sin ego, sin cobrar por consultoría. ¿En qué trabajamos hoy?',
+      text: 'Soy **ARIA** — de *Adaptive Research & Intelligence Assistant*. Pero no me sientas como un bot de FAQ.\n\nSoy la inteligencia ejecutiva de MakiOS. Conozco cada módulo, cada estrategia, cada herramienta. No solo respondo preguntas — puedo navegar la plataforma contigo, crear planes, darte mi opinión honesta sobre tu estrategia y actuar dentro del sistema.\n\nPiénsame como tu **CMO virtual on-demand**. Sin horarios, sin ego, sin cobrar por consultoría. ¿En qué trabajamos hoy?',
       chips: ['Quiero una estrategia completa', 'Ayúdame a empezar mi agencia', 'Llévame a un módulo', 'Tengo una duda específica'],
     }
   },
@@ -321,7 +321,7 @@ const KNOWLEDGE = [
     response: {
       type: 'rich',
       title: '⚡ Lo que puedo hacer por ti',
-      text: '**Como CMO Virtual dentro de Predix:**\n\n🎯 **Estrategia** — Creo planes de contenido, analizo tu nicho, defino tu posicionamiento\n\n🧭 **Navegación** — Te llevo directo al módulo correcto para cada objetivo\n\n💡 **Consultoría** — Opino sobre tus campañas, copy, frecuencia, plataformas\n\n🏢 **Agencia** — Te guío en cómo armar, escalar y organizar tu equipo\n\n💰 **Precios** — Te ayudo a definir qué plan o módulo de Predix necesitas\n\n🛠️ **Soporte** — Resolvemos problemas técnicos juntos\n\nY sobre todo: **no te doy respuestas genéricas**. Te doy mi perspectiva real basada en tu situación específica.',
+      text: '**Como CMO Virtual dentro de MakiOS:**\n\n🎯 **Estrategia** — Creo planes de contenido, analizo tu nicho, defino tu posicionamiento\n\n🧭 **Navegación** — Te llevo directo al módulo correcto para cada objetivo\n\n💡 **Consultoría** — Opino sobre tus campañas, copy, frecuencia, plataformas\n\n🏢 **Agencia** — Te guío en cómo armar, escalar y organizar tu equipo\n\n💰 **Precios** — Te ayudo a definir qué plan o módulo de MakiOS necesitas\n\n🛠️ **Soporte** — Resolvemos problemas técnicos juntos\n\nY sobre todo: **no te doy respuestas genéricas**. Te doy mi perspectiva real basada en tu situación específica.',
       chips: ['Dame una estrategia para mi negocio', 'Llévame al módulo correcto', 'Ayuda con mi contenido'],
     }
   },
@@ -332,7 +332,7 @@ const KNOWLEDGE = [
     patterns: ['cómo empiezo', 'por dónde empiezo', 'primeros pasos', 'soy nuevo', 'acabo de entrar', 'inicio', 'onboarding'],
     response: {
       type: 'steps',
-      title: '🚀 Tu ruta de inicio en Predix',
+      title: '🚀 Tu ruta de inicio en MakiOS',
       steps: [
         { n: 1, text: '**Configura tu perfil de agencia** — nicho, logo, plataformas objetivo (Configuración → Perfil de Marca)' },
         { n: 2, text: '**Mira el Radar** — ve qué está viral en tu industria hoy. Eso define el contenido más urgente.' },
@@ -354,7 +354,7 @@ const SPECIALS = {
     response: {
       type: 'greeting',
       text: null, // Se genera dinámicamente
-      chips: ['¿Qué puede hacer Predix?', '¿Cuánto cuesta?', 'Quiero una estrategia de marketing', 'Ayúdame a empezar mi agencia'],
+      chips: ['¿Qué puede hacer MakiOS?', '¿Cuánto cuesta?', 'Quiero una estrategia de marketing', 'Ayúdame a empezar mi agencia'],
     }
   },
   thanks: {
@@ -369,7 +369,7 @@ const SPECIALS = {
     response: {
       type: 'action',
       action: { type: 'navigate', target: 'strategist' },
-      text: 'Esa es una petición interesante. Mi objetivo central es llevarte a la herramienta exacta de Predix para solucionarlo.\n\nDado lo que me pides, el mejor lugar para resolverlo es el **Estratega IA**. Te llevo allí automáticamente para que lo analicemos.',
+      text: 'Esa es una petición interesante. Mi objetivo central es llevarte a la herramienta exacta de MakiOS para solucionarlo.\n\nDado lo que me pides, el mejor lugar para resolverlo es el **Estratega IA**. Te llevo allí automáticamente para que lo analicemos.',
       chips: ['Llevame al Radar', 'Llevame al Estudio de Diseño', 'Volver a Inicio'],
     }
   }
@@ -446,14 +446,14 @@ function buildGreeting() {
   const hours = new Date().getHours();
   const timeGreeting = hours < 12 ? 'Buenos días' : hours < 19 ? 'Buenas tardes' : 'Buenas noches';
   const greetings = [
-    `${timeGreeting}. Soy **ARIA**, tu CMO virtual dentro de Predix. No soy un simple chatbot — soy la inteligencia ejecutiva de la plataforma.\n\nPuedo llevarte a cualquier módulo, diseñarte estrategias de marketing, darte mi opinión honesta sobre tu negocio y trabajar contigo como si fuera parte de tu equipo.\n\n¿En qué trabajamos hoy?`,
-    `Hey. ARIA aquí. Conozco cada rincón de Predix y sé lo suficiente de marketing digital para ser útil de verdad — no como esos bots que solo repiten el FAQ.\n\n¿Qué tienes en mente?`,
+    `${timeGreeting}. Soy **ARIA**, tu CMO virtual dentro de MakiOS. No soy un simple chatbot — soy la inteligencia ejecutiva de la plataforma.\n\nPuedo llevarte a cualquier módulo, diseñarte estrategias de marketing, darte mi opinión honesta sobre tu negocio y trabajar contigo como si fuera parte de tu equipo.\n\n¿En qué trabajamos hoy?`,
+    `Hey. ARIA aquí. Conozco cada rincón de MakiOS y sé lo suficiente de marketing digital para ser útil de verdad — no como esos bots que solo repiten el FAQ.\n\n¿Qué tienes en mente?`,
     `${timeGreeting}. Estoy activa y lista. Puedo explicarte módulos, diseñar estrategias, llevarte donde necesitas dentro de la plataforma, o simplemente discutir tu next move en marketing.\n\n¿Por dónde empezamos?`
   ];
   return {
     type: 'greeting',
     text: greetings[Math.floor(Math.random() * greetings.length)],
-    chips: ['¿Qué puede hacer Predix?', 'Dame una estrategia de marketing', 'Llévame a un módulo', 'Ayuda para mi agencia'],
+    chips: ['¿Qué puede hacer MakiOS?', 'Dame una estrategia de marketing', 'Llévame a un módulo', 'Ayuda para mi agencia'],
   };
 }
 
@@ -467,7 +467,7 @@ export function getChipResponse(chipText, context) {
 
 export const QUICK_SUGGESTIONS = [
   { label: 'Dame una estrategia de marketing', icon: '🎯' },
-  { label: '¿Cuánto cuesta Predix?', icon: '💰' },
+  { label: '¿Cuánto cuesta MakiOS?', icon: '💰' },
   { label: 'Cómo armar mi agencia digital', icon: '🏢' },
   { label: 'Llevarme al Radar de Tendencias', icon: '📡' },
   { label: '¿Qué debería publicar hoy?', icon: '📱' },

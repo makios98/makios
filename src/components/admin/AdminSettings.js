@@ -141,7 +141,7 @@ const AdminSettings = () => {
                     </label>
                     <input
                       type="text"
-                      value={localSettings.site_name || 'Predix'}
+                      value={localSettings.site_name || 'MakiOS'}
                       onChange={(e) => handleSettingChange('site_name', e.target.value)}
                       className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent dark:bg-gray-700"
                     />
@@ -153,7 +153,7 @@ const AdminSettings = () => {
                     </label>
                     <input
                       type="url"
-                      value={localSettings.site_url || 'https://predix.com'}
+                      value={localSettings.site_url || 'https://makios.com'}
                       onChange={(e) => handleSettingChange('site_url', e.target.value)}
                       className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent dark:bg-gray-700"
                     />
@@ -177,7 +177,7 @@ const AdminSettings = () => {
                     </label>
                     <input
                       type="email"
-                      value={localSettings.contact_email || 'support@predix.com'}
+                      value={localSettings.contact_email || 'support@makios.com'}
                       onChange={(e) => handleSettingChange('contact_email', e.target.value)}
                       className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent dark:bg-gray-700"
                     />
@@ -322,7 +322,7 @@ const AdminSettings = () => {
                     </label>
                     <input
                       type="email"
-                      value={localSettings.from_email || 'noreply@predix.com'}
+                      value={localSettings.from_email || 'noreply@makios.com'}
                       onChange={(e) => handleSettingChange('from_email', e.target.value)}
                       className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent dark:bg-gray-700"
                     />

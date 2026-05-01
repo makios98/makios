@@ -1,4 +1,4 @@
-# 🏗 Predix Architecture
+# 🏗 MakiOS Architecture
 
 ## 🛠 Tech Stack
 

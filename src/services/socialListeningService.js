@@ -405,7 +405,7 @@ class SocialListeningService {
     if ('serviceWorker' in navigator && 'PushManager' in window) {
       try {
         const registration = await navigator.serviceWorker.ready;
-        await registration.showNotification('🚨 Alerta de Crisis - Predix', {
+        await registration.showNotification('🚨 Alerta de Crisis - MakiOS', {
           body: `Detectada crisis de tipo: ${type}`,
           icon: '/favicon.ico',
           badge: '/favicon.ico',
@@ -530,12 +530,12 @@ class SocialListeningService {
   // 🧪 DATOS MOCK PARA DESARROLLO
   generateMockMentions(platform) {
     const mockTexts = [
-      'Me encanta esta nueva funcionalidad de Predix!',
-      'Predix está revolucionando el marketing digital',
-      'No puedo creer lo preciso que es Predix',
+      'Me encanta esta nueva funcionalidad de MakiOS!',
+      'MakiOS está revolucionando el marketing digital',
+      'No puedo creer lo preciso que es MakiOS',
       'Tengo algunos problemas con la interfaz',
-      'Predix vs competencia - definitivamente Predix gana',
-      'El soporte de Predix es increíble'
+      'MakiOS vs competencia - definitivamente MakiOS gana',
+      'El soporte de MakiOS es increíble'
     ];
 
     const mockUsers = [
@@ -557,7 +557,7 @@ class SocialListeningService {
           views: Math.floor(Math.random() * 10000)
         },
         timestamp: new Date(Date.now() - Math.random() * 3600000),
-        hashtags: ['#Predix', '#MarketingDigital'],
+        hashtags: ['#MakiOS', '#MarketingDigital'],
         mentions: [],
         media: []
       };

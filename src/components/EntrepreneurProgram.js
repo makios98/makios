@@ -94,14 +94,14 @@ const EntrepreneurProgram = ({ onClose }) => {
     {
       icon: Star,
       title: 'Certificación Oficial',
-      description: 'Partner verificado de Predix',
+      description: 'Partner verificado de MakiOS',
       color: 'text-pink-400'
     }
   ];
 
   const requirements = [
     'Mínimo 1,000 seguidores en redes sociales',
-    'Crear contenido sobre Predix (2 posts por mes)',
+    'Crear contenido sobre MakiOS (2 posts por mes)',
     'Generar mínimo 5 referidos en los primeros 3 meses',
     'Mantener engagement activo con la comunidad'
   ];
@@ -176,10 +176,10 @@ const EntrepreneurProgram = ({ onClose }) => {
           <div className="flex items-center justify-between">
             <div>
               <h2 className="text-2xl font-bold text-white mb-2">
-                Programa Emprendedor Predix
+                Programa Emprendedor MakiOS
               </h2>
               <p className="text-gray-400">
-                Únete a nuestro programa de embajadores y gana dinero promocionando Predix
+                Únete a nuestro programa de embajadores y gana dinero promocionando MakiOS
               </p>
             </div>
             <button
@@ -436,12 +436,12 @@ const EntrepreneurProgram = ({ onClose }) => {
                     onChange={(e) => handleInputChange('whyJoin', e.target.value)}
                     rows={4}
                     className="w-full bg-gray-800 border border-gray-600 rounded-xl px-4 py-3 text-white focus:border-[#007bff] focus:outline-none resize-none"
-                    placeholder="Cuéntanos tu motivación para ser embajador de Predix..."
+                    placeholder="Cuéntanos tu motivación para ser embajador de MakiOS..."
                   />
                 </div>
                 
                 <div>
-                  <label className="block text-gray-300 mb-2">¿Cómo planeas promocionar Predix? *</label>
+                  <label className="block text-gray-300 mb-2">¿Cómo planeas promocionar MakiOS? *</label>
                   <textarea
                     value={formData.contentStrategy}
                     onChange={(e) => handleInputChange('contentStrategy', e.target.value)}

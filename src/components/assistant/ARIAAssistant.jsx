@@ -4,10 +4,10 @@ import {
   X, Send, Sparkles, ChevronRight, Bot,
   Minimize2, Zap, ArrowRight, Navigation
 } from 'lucide-react';
-import { askARIA, getWelcomeMessage, QUICK_SUGGESTIONS } from '../../services/predixBrain';
+import { askARIA, getWelcomeMessage, QUICK_SUGGESTIONS } from '../../services/makiosBrain';
 
 // ══════════════════════════════════════════════════════════════
-// ARIA — CMO Virtual de Predix
+// ARIA — CMO Virtual de MakiOS
 // Piensa. Opina. Actúa. Navega. Estratega.
 // ══════════════════════════════════════════════════════════════
 
@@ -154,7 +154,7 @@ export default function ARIAAssistant({ onNavigate, currentSection }) {
               <div className="flex-1 min-w-0">
                 <p className="text-white font-black text-sm tracking-tight">ARIA</p>
                 <p className="text-[10px] font-semibold" style={{ color: 'rgba(0,255,157,0.7)' }}>
-                  CMO Virtual · Predix Intelligence · En línea
+                  CMO Virtual · MakiOS Intelligence · En línea
                 </p>
               </div>
 
@@ -300,7 +300,7 @@ export default function ARIAAssistant({ onNavigate, currentSection }) {
                   </motion.button>
                 </div>
                 <p className="text-[9px] text-gray-800 text-center mt-1.5">
-                  ARIA · IA Ejecutiva · Solo sobre Predix y Marketing Digital
+                  ARIA · IA Ejecutiva · Solo sobre MakiOS y Marketing Digital
                 </p>
               </div>
             )}
@@ -387,7 +387,7 @@ function ARIAMessage({ msg, onChipClick, onNavigate, isLatest }) {
                 <Navigation className="w-2.5 h-2.5 text-[#a78bfa]" />
               </div>
               <span className="text-[9px] font-black uppercase tracking-widest text-[#a78bfa]">
-                Acción en Predix
+                Acción en MakiOS
               </span>
             </div>
           )}

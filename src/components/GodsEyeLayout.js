@@ -38,7 +38,7 @@ const GodsEyeLayout = () => {
                <div className="absolute inset-0 bg-primary/20 blur-md rounded-full group-hover:bg-primary/50 transition-colors"></div>
              </div>
              <div>
-               <h1 className="text-2xl font-display font-bold text-white tracking-widest">PREDIX</h1>
+               <h1 className="text-2xl font-display font-bold text-white tracking-widest">MAKIOS</h1>
                <p className="text-[10px] text-primary font-mono tracking-[0.2em] uppercase">God's Eye System</p>
              </div>
           </NavLink>

@@ -97,7 +97,7 @@ const MobileMenu = () => {
                                 {/* Header */}
                                 <div className="flex items-center justify-between p-6 border-b border-gray-800/50">
                                     <div className="flex items-center gap-3">
-                                        <img src="/logo.png" alt="Predix Logo" className="w-32 h-12 object-contain" />
+                                        <img src="/logo.png" alt="MakiOS Logo" className="w-32 h-12 object-contain" />
                                     </div>
                                     <button
                                         onClick={() => setIsOpen(false)}

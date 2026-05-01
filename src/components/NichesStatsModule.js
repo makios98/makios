@@ -226,7 +226,7 @@ const NichesStatsModule = () => {
             <h1 className="text-4xl font-bold">Estadísticas de Nichos</h1>
           </div>
           <p className="text-xl text-gray-400">
-            Análisis completo de los {totalStats.total_niches} nichos implementados en Predix
+            Análisis completo de los {totalStats.total_niches} nichos implementados en MakiOS
           </p>
         </motion.div>
 
@@ -400,7 +400,7 @@ const NichesStatsModule = () => {
             🎉 16 Nichos Completamente Implementados
           </h2>
           <p className="text-gray-300 mb-6">
-            Predix ahora cubre todos los nichos principales de contenido viral, 
+            MakiOS ahora cubre todos los nichos principales de contenido viral, 
             con IA especializada y templates optimizados para cada uno.
           </p>
           

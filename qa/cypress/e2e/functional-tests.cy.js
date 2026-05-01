@@ -1,8 +1,8 @@
-// Predix Functional Tests - Cypress E2E
+// MakiOS Functional Tests - Cypress E2E
 // QA Tester: Senior QA Engineer
 // Coverage: Critical User Flows
 
-describe('Predix Platform - Functional Testing Suite', () => {
+describe('MakiOS Platform - Functional Testing Suite', () => {
   
   beforeEach(() => {
     cy.visit('/')
@@ -14,7 +14,7 @@ describe('Predix Platform - Functional Testing Suite', () => {
     it('Should display landing page correctly', () => {
       cy.get('[data-testid="landing-hero"]').should('be.visible')
       cy.get('[data-testid="cta-button"]').should('contain', 'Comenzar')
-      cy.title().should('contain', 'Predix')
+      cy.title().should('contain', 'MakiOS')
     })
 
     it('Should navigate to login page', () => {
@@ -37,7 +37,7 @@ describe('Predix Platform - Functional Testing Suite', () => {
       cy.get('[data-testid="email-error"]').should('contain', 'válido')
       
       // Test password length validation
-      cy.get('[data-testid="email-input"]').clear().type('test@predix.com')
+      cy.get('[data-testid="email-input"]').clear().type('test@makios.com')
       cy.get('[data-testid="password-input"]').type('123')
       cy.get('[data-testid="login-submit"]').click()
       cy.get('[data-testid="password-error"]').should('contain', 'mínimo')
@@ -45,7 +45,7 @@ describe('Predix Platform - Functional Testing Suite', () => {
 
     it('Should perform successful login', () => {
       cy.visit('/login')
-      cy.get('[data-testid="email-input"]').type('qa.tester@predix.com')
+      cy.get('[data-testid="email-input"]').type('qa.tester@makios.com')
       cy.get('[data-testid="password-input"]').type('QATest123!')
       cy.get('[data-testid="login-submit"]').click()
       
@@ -68,7 +68,7 @@ describe('Predix Platform - Functional Testing Suite', () => {
       cy.visit('/register')
       
       const timestamp = Date.now()
-      const testEmail = `qa.test.${timestamp}@predix.com`
+      const testEmail = `qa.test.${timestamp}@makios.com`
       
       cy.get('[data-testid="name-input"]').type('QA Test User')
       cy.get('[data-testid="email-input"]').type(testEmail)
@@ -86,7 +86,7 @@ describe('Predix Platform - Functional Testing Suite', () => {
     
     beforeEach(() => {
       // Login before each dashboard test
-      cy.login('qa.tester@predix.com', 'QATest123!')
+      cy.login('qa.tester@makios.com', 'QATest123!')
     })
 
     it('Should load dashboard with all components', () => {
@@ -133,7 +133,7 @@ describe('Predix Platform - Functional Testing Suite', () => {
   describe('🤖 AI Predictions Module', () => {
     
     beforeEach(() => {
-      cy.login('qa.tester@predix.com', 'QATest123!')
+      cy.login('qa.tester@makios.com', 'QATest123!')
       cy.visit('/predictions')
     })
 
@@ -181,7 +181,7 @@ describe('Predix Platform - Functional Testing Suite', () => {
   describe('📈 Analytics Dashboard', () => {
     
     beforeEach(() => {
-      cy.login('qa.tester@predix.com', 'QATest123!')
+      cy.login('qa.tester@makios.com', 'QATest123!')
       cy.visit('/analytics')
     })
 
@@ -210,7 +210,7 @@ describe('Predix Platform - Functional Testing Suite', () => {
   describe('🔔 Alerts System', () => {
     
     beforeEach(() => {
-      cy.login('qa.tester@predix.com', 'QATest123!')
+      cy.login('qa.tester@makios.com', 'QATest123!')
       cy.visit('/alerts')
     })
 
@@ -240,7 +240,7 @@ describe('Predix Platform - Functional Testing Suite', () => {
   describe('👤 User Profile Management', () => {
     
     beforeEach(() => {
-      cy.login('qa.tester@predix.com', 'QATest123!')
+      cy.login('qa.tester@makios.com', 'QATest123!')
       cy.visit('/profile')
     })
 
@@ -282,7 +282,7 @@ describe('Predix Platform - Functional Testing Suite', () => {
   describe('💳 Subscription Management', () => {
     
     beforeEach(() => {
-      cy.login('qa.tester@predix.com', 'QATest123!')
+      cy.login('qa.tester@makios.com', 'QATest123!')
       cy.visit('/subscription')
     })
 
@@ -352,7 +352,7 @@ describe('Predix Platform - Functional Testing Suite', () => {
 
     it('Should have proper ARIA labels', () => {
       cy.visit('/dashboard')
-      cy.login('qa.tester@predix.com', 'QATest123!')
+      cy.login('qa.tester@makios.com', 'QATest123!')
       
       cy.get('[data-testid="metrics-cards"] [role="region"]').should('exist')
       cy.get('[data-testid="trends-chart"] [aria-label]').should('exist')
@@ -365,7 +365,7 @@ describe('Predix Platform - Functional Testing Suite', () => {
     it('Should handle network errors gracefully', () => {
       cy.intercept('GET', '/api/v1/predictions', { forceNetworkError: true })
       
-      cy.login('qa.tester@predix.com', 'QATest123!')
+      cy.login('qa.tester@makios.com', 'QATest123!')
       cy.visit('/predictions')
       
       cy.get('[data-testid="error-message"]').should('be.visible')
@@ -379,7 +379,7 @@ describe('Predix Platform - Functional Testing Suite', () => {
     })
 
     it('Should handle session expiration', () => {
-      cy.login('qa.tester@predix.com', 'QATest123!')
+      cy.login('qa.tester@makios.com', 'QATest123!')
       
       // Mock expired token
       cy.intercept('GET', '/api/v1/user/profile', { statusCode: 401 })

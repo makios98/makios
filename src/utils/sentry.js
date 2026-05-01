@@ -87,8 +87,8 @@ export const initSentry = () => {
 
             // Allowed URLs (only send errors from your domain)
             allowUrls: environment === "production" ? [
-                /https:\/\/predix\.com/,
-                /https:\/\/app\.predix\.com/,
+                /https:\/\/makios\.com/,
+                /https:\/\/app\.makios\.com/,
             ] : undefined,
         });
 

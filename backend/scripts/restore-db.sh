@@ -11,7 +11,7 @@ if [ -f "$ENV_FILE" ]; then
 fi
 
 # Configuration
-BACKUP_DIR="${BACKUP_DIR:-/var/backups/predix}"
+BACKUP_DIR="${BACKUP_DIR:-/var/backups/makios}"
 S3_BUCKET="${S3_BACKUP_BUCKET:-}"
 
 # Colors
@@ -47,9 +47,9 @@ usage() {
     echo "  --force        Skip confirmation prompt"
     echo ""
     echo "Examples:"
-    echo "  $0 predix_backup_20241223_120000.sql.gz"
+    echo "  $0 makios_backup_20241223_120000.sql.gz"
     echo "  $0 /path/to/backup.sql.gz"
-    echo "  $0 --from-s3 predix_backup_20241223_120000.sql.gz"
+    echo "  $0 --from-s3 makios_backup_20241223_120000.sql.gz"
     exit 1
 }
 
@@ -231,7 +231,7 @@ log "=== Restore Complete ==="
 # Send notification
 if command -v mailx &> /dev/null && [ -n "$BACKUP_NOTIFICATION_EMAIL" ]; then
     echo "Database restore completed successfully from: $(basename $BACKUP_FILE)" | \
-        mailx -s "Predix Database Restore - Success" "$BACKUP_NOTIFICATION_EMAIL"
+        mailx -s "MakiOS Database Restore - Success" "$BACKUP_NOTIFICATION_EMAIL"
 fi
 
 exit 0

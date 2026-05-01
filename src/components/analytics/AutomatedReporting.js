@@ -24,7 +24,7 @@ const AutomatedReporting = () => {
           <div>
             <label className="block text-xs font-semibold text-gray-400 mb-1.5 uppercase tracking-wide">Cliente / Marca</label>
             <input
-              type="text" defaultValue="Predix Demo"
+              type="text" defaultValue="MakiOS Demo"
               className="w-full bg-[#111318] border border-gray-700/80 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-orange-500 transition-colors"
             />
           </div>
@@ -82,7 +82,7 @@ const AutomatedReporting = () => {
             <div className="flex-1 border border-gray-700 bg-white rounded-xl overflow-hidden shadow-xl flex flex-col max-w-sm mx-auto w-full p-8">
               <div className="text-center mb-8">
                 <h1 className="text-2xl font-black text-gray-900 mb-1">REPORTE MENSUAL</h1>
-                <h2 className="text-base text-gray-600 font-semibold">PREDIX DEMO</h2>
+                <h2 className="text-base text-gray-600 font-semibold">MAKIOS DEMO</h2>
                 <div className="w-12 h-1 bg-orange-500 mx-auto mt-3" />
               </div>
               <div className="space-y-5">
@@ -125,7 +125,7 @@ const AutomatedReporting = () => {
                 </div>
               </div>
               <div className="mt-auto flex justify-between items-end border-t border-gray-200 pt-3">
-                <div className="text-xs text-gray-400">Generado por Predix IA</div>
+                <div className="text-xs text-gray-400">Generado por MakiOS IA</div>
                 <div className="text-xs font-bold text-gray-800">Pág. 1 / 8</div>
               </div>
             </div>

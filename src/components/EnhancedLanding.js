@@ -92,7 +92,7 @@ const EnhancedLanding = () => {
               whileHover={{ scale: 1.02 }}
               onClick={() => navigate('/')}
             >
-              <img src="/logo.png" alt="Predix Logo" className="w-32 h-12 object-contain" />
+              <img src="/logo.png" alt="MakiOS Logo" className="w-32 h-12 object-contain" />
             </motion.div>
 
             <div className="hidden md:flex items-center space-x-8">
@@ -177,7 +177,7 @@ const EnhancedLanding = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.4 }}
           >
-            Predix es el primer <strong className="text-[#00ff9d]">Marketing OS</strong> diseñado para freelancers y agencias. 
+            MakiOS es el primer <strong className="text-[#00ff9d]">Marketing OS</strong> diseñado para freelancers y agencias. 
             Integra Dirección, SEO, Creatividad, Performance y B2B en un solo entorno unificado. 
             <strong className="text-white"> Multiplica los resultados de tus clientes.</strong>
           </motion.p>
@@ -466,7 +466,7 @@ const EnhancedLanding = () => {
               Lo que dicen <span className="gradient-text">nuestros colegas</span>
             </h2>
             <p className="text-lg text-gray-400">
-              Freelancers y directores de agencia que ya centralizaron su operación en Predix.
+              Freelancers y directores de agencia que ya centralizaron su operación en MakiOS.
             </p>
           </motion.div>
 
@@ -476,14 +476,14 @@ const EnhancedLanding = () => {
                 name: "Carlos Mendoza",
                 role: "Director de Agencia, CMZ",
                 avatar: "👨‍💼",
-                quote: "Predix nos permitió dejar de pagar 5 suscripciones distintas. Ahora tengo SEO, Ads y Creatividad en un solo lugar bajo mi propio logo.",
+                quote: "MakiOS nos permitió dejar de pagar 5 suscripciones distintas. Ahora tengo SEO, Ads y Creatividad en un solo lugar bajo mi propio logo.",
                 rating: 5
               },
               {
                 name: "Laura Gómez",
                 role: "Freelancer Social Media",
                 avatar: "👩‍💻",
-                quote: "El planificador omnicanal es mi salvavidas. Manejo 8 clientes yo sola y Predix me hace parecer un equipo de 5 personas.",
+                quote: "El planificador omnicanal es mi salvavidas. Manejo 8 clientes yo sola y MakiOS me hace parecer un equipo de 5 personas.",
                 rating: 5
               },
               {
@@ -543,8 +543,8 @@ const EnhancedLanding = () => {
           <div className="space-y-4">
             {[
               {
-                q: "¿Predix reemplazará mi trabajo como Marketer?",
-                a: "Absolutamente NO. Predix es tu copiloto. Nosotros ponemos la infraestructura pesada, los algoritmos y la organización, tú pones la estrategia, el gusto y la relación humana con el cliente."
+                q: "¿MakiOS reemplazará mi trabajo como Marketer?",
+                a: "Absolutamente NO. MakiOS es tu copiloto. Nosotros ponemos la infraestructura pesada, los algoritmos y la organización, tú pones la estrategia, el gusto y la relación humana con el cliente."
               },
               {
                 q: "¿Cómo funciona la Marca Blanca (White-label)?",
@@ -552,7 +552,7 @@ const EnhancedLanding = () => {
               },
               {
                 q: "¿Puedo tener múltiples clientes separados?",
-                a: "Sí. La arquitectura de Predix es Multi-Workspace. Puedes crear un entorno para 'Empresa A' y otro totalmente separado para 'Empresa B', sin cruzar datos."
+                a: "Sí. La arquitectura de MakiOS es Multi-Workspace. Puedes crear un entorno para 'Empresa A' y otro totalmente separado para 'Empresa B', sin cruzar datos."
               },
               {
                 q: "¿Qué herramientas incluye exactamente?",
@@ -583,7 +583,7 @@ const EnhancedLanding = () => {
             {/* Brand */}
             <div className="md:col-span-2">
               <div className="flex items-center gap-3 mb-4">
-                <img src="/logo.png" alt="Predix Logo" className="w-40 h-16 object-contain" />
+                <img src="/logo.png" alt="MakiOS Logo" className="w-40 h-16 object-contain" />
               </div>
               <p className="text-gray-400 text-sm mb-4 max-w-xs">
                 El Marketing OS diseñado para escalar agencias y potenciar el talento de freelancers globales.
@@ -620,7 +620,7 @@ const EnhancedLanding = () => {
 
             {/* Company */}
             <div>
-              <h4 className="text-white font-semibold mb-4">Predix</h4>
+              <h4 className="text-white font-semibold mb-4">MakiOS</h4>
               <ul className="space-y-2">
                 {[
                   { label: 'Nuestra Misión', href: '#' },
@@ -640,7 +640,7 @@ const EnhancedLanding = () => {
           {/* Footer Bottom */}
           <div className="border-t border-gray-800 pt-6 flex flex-col md:flex-row justify-between items-center gap-4">
             <p className="text-gray-400 text-sm">
-              © 2024 Predix OS. Todos los derechos reservados. Impulsando el marketing mundial.
+              © 2024 MakiOS OS. Todos los derechos reservados. Impulsando el marketing mundial.
             </p>
             <div className="flex gap-6">
               <button onClick={() => navigate('/terms')} className="text-gray-400 hover:text-white transition-colors text-sm bg-transparent border-none cursor-pointer">Términos</button>

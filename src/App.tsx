@@ -41,6 +41,9 @@ const CMVault = lazy(() => import('./components/CMVault'));
 // NEW: Community Manager Automated Module
 const CommunityManagerModule = lazy(() => import('./components/CommunityManagerModule'));
 
+// NEW: MakiOS Academy / Incubator
+const AgencyIncubatorModule = lazy(() => import('./components/AgencyIncubatorModule'));
+
 // Store & Hooks
 import useStore from './store/useStore';
 import { useAdminStore } from './store/useAdminStore';
@@ -150,6 +153,9 @@ const App: React.FC = () => {
                                 {/* NEW: Community Manager Automated */}
                                 <Route path="/community-manager" element={<CommunityManagerModule />} />
                                 <Route path="/cm" element={<Navigate to="/community-manager" replace />} />
+
+                                {/* NEW: MakiOS Academy */}
+                                <Route path="/academy" element={<AgencyIncubatorModule />} />
                             </>
                         )}
 

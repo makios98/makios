@@ -109,7 +109,7 @@ export default function BrandPentagon() {
   };
 
   const handleDownload = () => {
-    const content = `PERFIL DE MARCA — PENTÁGONO ESTRATÉGICO\nGenerado con Predix — ${new Date().toLocaleDateString('es-ES', { dateStyle: 'long' })}\n${'═'.repeat(60)}\n\n${generateProfile()}`;
+    const content = `PERFIL DE MARCA — PENTÁGONO ESTRATÉGICO\nGenerado con MakiOS — ${new Date().toLocaleDateString('es-ES', { dateStyle: 'long' })}\n${'═'.repeat(60)}\n\n${generateProfile()}`;
     const blob = new Blob([content], { type: 'text/plain' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');

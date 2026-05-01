@@ -5,7 +5,7 @@
 
 describe('Complete User Flow', () => {
     const testUser = {
-        email: `test${Date.now()}@predix.com`,
+        email: `test${Date.now()}@makios.com`,
         username: `testuser${Date.now()}`,
         password: 'SecureTestPass123!',
     };

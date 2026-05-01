@@ -73,7 +73,7 @@ export default function RoasSimulator() {
 
   const handleExport = () => {
     const lines = [
-      `SIMULACIÓN DE PAUTA — PREDIX`,
+      `SIMULACIÓN DE PAUTA — MAKIOS`,
       `Plataforma: ${plat.label}`,
       `Objetivo: ${objective}`,
       `Fecha: ${new Date().toLocaleDateString('es-ES', { dateStyle: 'long' })}`,

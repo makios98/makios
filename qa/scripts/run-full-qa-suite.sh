@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# Predix QA Automation Suite
+# MakiOS QA Automation Suite
 # Comprehensive testing script for production readiness validation
 # QA Team: Senior QA Engineer
 
@@ -20,8 +20,8 @@ PROJECT_ROOT="$(dirname "$(dirname "$QA_DIR")")"
 REPORTS_DIR="$QA_DIR/reports"
 TIMESTAMP=$(date +"%Y%m%d_%H%M%S")
 TEST_ENV=${1:-staging}
-BASE_URL=${2:-"https://staging.predix.com"}
-API_URL=${3:-"https://api.staging.predix.com"}
+BASE_URL=${2:-"https://staging.makios.com"}
+API_URL=${3:-"https://api.staging.makios.com"}
 
 # Create reports directory
 mkdir -p "$REPORTS_DIR"
@@ -468,7 +468,7 @@ display_final_results() {
     log_section "🏆 Final QA Results"
     
     echo "======================================"
-    echo "        PREDIX QA TEST SUMMARY        "
+    echo "        MAKIOS QA TEST SUMMARY        "
     echo "======================================"
     echo "Environment: $TEST_ENV"
     echo "Total Tests: $TOTAL_TESTS"
@@ -500,7 +500,7 @@ display_final_results() {
 
 # Main execution
 main() {
-    echo "🧪 Starting Predix QA Automation Suite"
+    echo "🧪 Starting MakiOS QA Automation Suite"
     echo "Environment: $TEST_ENV"
     echo "Frontend URL: $BASE_URL"
     echo "API URL: $API_URL"

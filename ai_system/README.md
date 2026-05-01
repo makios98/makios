@@ -1,14 +1,14 @@
-# 🤖 PREDIX AI SYSTEM - COMPLETE DOCUMENTATION
+# 🤖 MAKIOS AI SYSTEM - COMPLETE DOCUMENTATION
 
 ## 📊 **SYSTEM OVERVIEW**
 
-The Predix AI System is a comprehensive machine learning platform designed to predict viral trends and content growth across social media platforms. It combines advanced data collection, feature engineering, and ensemble modeling to provide accurate predictions with 65%+ precision for 48-72 hour forecasts.
+The MakiOS AI System is a comprehensive machine learning platform designed to predict viral trends and content growth across social media platforms. It combines advanced data collection, feature engineering, and ensemble modeling to provide accurate predictions with 65%+ precision for 48-72 hour forecasts.
 
 ## 🏗️ **ARCHITECTURE**
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
-│                    PREDIX AI PREDICTION SYSTEM                  │
+│                    MAKIOS AI PREDICTION SYSTEM                  │
 └─────────────────────────────────────────────────────────────────┘
 
 DATA COLLECTION → PROCESSING → ML MODELS → API → FRONT-END
@@ -22,7 +22,7 @@ DATA COLLECTION → PROCESSING → ML MODELS → API → FRONT-END
 ## 📁 **PROJECT STRUCTURE**
 
 ```
-predix/ai_system/
+makios/ai_system/
 ├── collectors/              # Data collection from social platforms
 │   ├── base_collector.py   # Abstract base collector class
 │   ├── tiktok_collector.py # TikTok data collector
@@ -111,8 +111,8 @@ spacy>=3.7.0
 ### **Environment Setup**
 ```bash
 # Clone repository
-git clone <predix-repo>
-cd predix/ai_system
+git clone <makios-repo>
+cd makios/ai_system
 
 # Install dependencies
 pip install -r requirements.txt
@@ -122,7 +122,7 @@ python -m spacy download en_core_web_sm
 python -m nltk.downloader punkt vader_lexicon
 
 # Set environment variables
-export PREDIX_API_KEY="your-api-key"
+export MAKIOS_API_KEY="your-api-key"
 export TIKTOK_API_KEY="your-tiktok-key"
 export TWITTER_BEARER_TOKEN="your-twitter-token"
 ```
@@ -362,8 +362,8 @@ open http://localhost:8000/docs
 ### **Production**
 ```bash
 # Docker deployment
-docker build -t predix-ai .
-docker run -p 8000:8000 -e PREDIX_API_KEY=xxx predix-ai
+docker build -t makios-ai .
+docker run -p 8000:8000 -e MAKIOS_API_KEY=xxx makios-ai
 
 # Kubernetes deployment
 kubectl apply -f k8s/deployment.yaml
@@ -416,8 +416,8 @@ kubectl apply -f k8s/deployment.yaml
 ### **Technical Support**
 - **Documentation**: `/docs` endpoint
 - **Issues**: GitHub issue tracker
-- **Email**: ai-team@predix.com
-- **Slack**: #predix-ai-support
+- **Email**: ai-team@makios.com
+- **Slack**: #makios-ai-support
 
 ### **Performance Issues**
 - Check `/health` endpoint
@@ -447,4 +447,4 @@ kubectl apply -f k8s/deployment.yaml
 - **🔄 Auto-scaling**: Handles 1000+ predictions/second
 - **📈 Continuous Learning**: Model retraining pipeline
 
-**🎉 The Predix AI System is now a complete, production-ready platform for viral trend prediction with enterprise-grade performance and scalability.**
+**🎉 The MakiOS AI System is now a complete, production-ready platform for viral trend prediction with enterprise-grade performance and scalability.**

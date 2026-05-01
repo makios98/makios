@@ -1,4 +1,4 @@
-// Sistema de validaciones robusto para Predix
+// Sistema de validaciones robusto para MakiOS
 import DOMPurify from 'dompurify';
 
 // Expresiones regulares comunes

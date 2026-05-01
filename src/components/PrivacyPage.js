@@ -75,7 +75,7 @@ const PrivacyPage = () => {
                         <div className="w-8 h-8 bg-gradient-to-r from-[#007bff] to-[#00ff9d] rounded-xl flex items-center justify-center">
                             <Brain className="w-5 h-5 text-white" />
                         </div>
-                        <span className="text-xl font-bold text-white">Predix</span>
+                        <span className="text-xl font-bold text-white">MakiOS</span>
                     </div>
 
                     <div className="w-20"></div>
@@ -208,9 +208,9 @@ const PrivacyPage = () => {
                             Para solicitudes relacionadas con privacidad GDPR/CCPA, contáctenos:
                         </p>
                         <ul className="text-gray-400 text-sm space-y-1">
-                            <li>• Email: privacy@predix.com</li>
-                            <li>• Formulario: predix.com/privacy-request</li>
-                            <li>• DPO: dpo@predix.com</li>
+                            <li>• Email: privacy@makios.com</li>
+                            <li>• Formulario: makios.com/privacy-request</li>
+                            <li>• DPO: dpo@makios.com</li>
                         </ul>
                         <p className="text-gray-500 text-xs mt-3">
                             Responderemos a todas las solicitudes dentro de 30 días según GDPR.

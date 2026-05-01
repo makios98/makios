@@ -184,7 +184,7 @@ const PaymentPage = () => {
                                 <CheckCircle className="w-12 h-12 text-[#0b0c10]" />
                             </motion.div>
                             <h2 className="text-3xl font-bold text-white mb-2">¡Pago Exitoso!</h2>
-                            <p className="text-gray-400 mb-8">Bienvenido a Predix {selectedPlan.name}</p>
+                            <p className="text-gray-400 mb-8">Bienvenido a MakiOS {selectedPlan.name}</p>
                             <p className="text-sm text-gray-500">Redirigiendo a tu dashboard...</p>
                         </div>
                     </motion.div>
@@ -203,7 +203,7 @@ const PaymentPage = () => {
 
                     <div className="mb-8">
                         <h1 className="text-3xl font-bold text-white mb-2">Finalizar Suscripción</h1>
-                        <p className="text-gray-400">Estás a un paso de acceder a Predix {selectedPlan.name}.</p>
+                        <p className="text-gray-400">Estás a un paso de acceder a MakiOS {selectedPlan.name}.</p>
                     </div>
 
                     {/* Paddle Checkout Section */}

@@ -141,7 +141,7 @@ const AdminDashboard = () => {
                     <div className="w-8 h-8 bg-white rounded-lg flex items-center justify-center">
                       <Shield className="w-5 h-5 text-purple-600" />
                     </div>
-                    <span className="text-white font-bold text-lg">Predix Admin</span>
+                    <span className="text-white font-bold text-lg">MakiOS Admin</span>
                   </div>
                   <button
                     onClick={() => setSidebarOpen(false)}

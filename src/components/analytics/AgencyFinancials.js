@@ -14,7 +14,7 @@ const defaultServices = [
 ];
 
 const defaultCosts = [
-  { id: 1, name: 'Herramientas (Predix, Canva, etc.)', amount: 120 },
+  { id: 1, name: 'Herramientas (MakiOS, Canva, etc.)', amount: 120 },
   { id: 2, name: 'Nómina / Freelancers', amount: 800 },
   { id: 3, name: 'Publicidad de la agencia', amount: 200 },
 ];
@@ -74,7 +74,7 @@ export default function AgencyFinancials() {
 
   const exportCSV = () => {
     const rows = [
-      ['Modelo Financiero Agencia - Predix'],
+      ['Modelo Financiero Agencia - MakiOS'],
       [],
       ['SERVICIOS', 'Horas/mes', 'Tarifa/hora', 'Total'],
       ...services.map(s => [s.name, s.hours, `${CURRENCY}${s.rate}`, `${CURRENCY}${s.hours * s.rate}`]),

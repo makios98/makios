@@ -1,138 +1,84 @@
 /**
  * Auth Service - TypeScript
- * Authentication and authorization utilities
+ * Authentication and authorization utilities using Supabase
  */
 
-import apiService from './apiConfig';
+import { supabase } from './supabaseClient';
 import type { User, LoginCredentials, RegisterCredentials } from '../types';
 
 class AuthService {
-    private readonly TOKEN_KEY = 'auth_token';
-    private readonly REFRESH_TOKEN_KEY = 'refresh_token';
-
     /**
-     * Login user
+     * Login user with Supabase
      */
-    async login(credentials: LoginCredentials): Promise<{ user: User; token: string }> {
-        const response = await apiService.post<{
-            user: User;
-            access_token: string;
-            refresh_token: string;
-        }>('/users/login', credentials);
-
-        this.setToken(response.access_token);
-        this.setRefreshToken(response.refresh_token);
-        apiService.setAuthToken(response.access_token);
-
-        return {
-            user: response.user,
-            token: response.access_token,
-        };
-    }
-
-    /**
-     * Register new user
-     */
-    async register(credentials: RegisterCredentials): Promise<{ user: User; token: string }> {
-        const response = await apiService.post<{
-            user: User;
-            access_token: string;
-            refresh_token: string;
-        }>('/users/register', credentials);
-
-        this.setToken(response.access_token);
-        this.setRefreshToken(response.refresh_token);
-        apiService.setAuthToken(response.access_token);
-
-        return {
-            user: response.user,
-            token: response.access_token,
-        };
-    }
-
-    /**
-     * Logout user
-     */
-    async logout(): Promise<void> {
-        try {
-            await apiService.post('/users/logout');
-        } catch (error) {
-            console.error('Logout error:', error);
-        } finally {
-            this.clearTokens();
-            apiService.setAuthToken(null);
-        }
-    }
-
-    /**
-     * Refresh access token
-     */
-    async refreshToken(): Promise<string> {
-        const refreshToken = this.getRefreshToken();
-        if (!refreshToken) {
-            throw new Error('No refresh token available');
-        }
-
-        const response = await apiService.post<{ access_token: string }>('/users/refresh', {
-            refresh_token: refreshToken,
+    async login(credentials: LoginCredentials): Promise<{ user: any; session: any }> {
+        const { data, error } = await supabase.auth.signInWithPassword({
+            email: credentials.email,
+            password: credentials.password,
         });
 
-        this.setToken(response.access_token);
-        apiService.setAuthToken(response.access_token);
+        if (error) throw error;
 
-        return response.access_token;
+        return {
+            user: data.user,
+            session: data.session,
+        };
     }
 
     /**
-     * Get current user
+     * Register new user with Supabase
      */
-    async getCurrentUser(): Promise<User> {
-        return apiService.get<User>('/users/me');
+    async register(credentials: RegisterCredentials): Promise<{ user: any; session: any }> {
+        const { data, error } = await supabase.auth.signUp({
+            email: credentials.email,
+            password: credentials.password,
+            options: {
+                data: {
+                    full_name: credentials.full_name,
+                    username: credentials.username,
+                }
+            }
+        });
+
+        if (error) throw error;
+
+        return {
+            user: data.user,
+            session: data.session,
+        };
     }
 
     /**
-     * Check if user is authenticated
+     * Logout user from Supabase
      */
-    isAuthenticated(): boolean {
-        return !!this.getToken();
+    async logout(): Promise<void> {
+        const { error } = await supabase.auth.signOut();
+        if (error) console.error('Logout error:', error);
     }
 
     /**
-     * Get stored token
+     * Get current user from Supabase
      */
-    getToken(): string | null {
-        return localStorage.getItem(this.TOKEN_KEY);
+    async getCurrentUser(): Promise<any> {
+        const { data: { user }, error } = await supabase.auth.getUser();
+        if (error) throw error;
+        return user;
     }
 
     /**
-     * Get stored refresh token
+     * Check if user is authenticated (using current session)
      */
-    getRefreshToken(): string | null {
-        return localStorage.getItem(this.REFRESH_TOKEN_KEY);
+    async isAuthenticated(): Promise<boolean> {
+        const { data: { session } } = await supabase.auth.getSession();
+        return !!session;
     }
 
     /**
-     * Set token
+     * Reset password
      */
-    private setToken(token: string): void {
-        localStorage.setItem(this.TOKEN_KEY, token);
-    }
-
-    /**
-     * Set refresh token
-     */
-    private setRefreshToken(token: string): void {
-        localStorage.setItem(this.REFRESH_TOKEN_KEY, token);
-    }
-
-    /**
-     * Clear all tokens
-     */
-    clearTokens(): void {
-        localStorage.removeItem(this.TOKEN_KEY);
-        localStorage.removeItem(this.REFRESH_TOKEN_KEY);
+    async resetPassword(email: string): Promise<void> {
+        const { error } = await supabase.auth.resetPasswordForEmail(email);
+        if (error) throw error;
     }
 }
 
-export const authService = new AuthService();
-export default authService;
+export default new AuthService();

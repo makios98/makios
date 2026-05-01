@@ -92,7 +92,7 @@ const MessageBubble = ({
             <div className={`flex-1 max-w-3xl ${isUser ? 'items-end' : 'items-start'}`}>
                 {/* Timestamp & Name */}
                 <div className={`text-xs text-gray-400 mb-1 flex items-center gap-2 ${isUser ? 'justify-end' : 'justify-start'}`}>
-                    {!isUser && <span className="font-semibold text-cyan-400">Predix AI</span>}
+                    {!isUser && <span className="font-semibold text-cyan-400">MakiOS AI</span>}
                     <span>{formatTime(message.timestamp)}</span>
                     {isUser && <span className="font-semibold text-gray-300">Tú</span>}
                 </div>

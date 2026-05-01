@@ -106,7 +106,7 @@ const AuthSystem = () => {
   const handleDemo = () => {
     login({
       name: 'Usuario Demo',
-      email: 'demo@predix.app',
+      email: 'demo@makios.app',
       country: '🇲🇽 México',
       interests: ['marketing', 'trends']
     });
@@ -146,7 +146,7 @@ const AuthSystem = () => {
             <div className="w-14 h-14 bg-gradient-to-r from-[#007bff] to-[#00ff9d] rounded-2xl flex items-center justify-center shadow-2xl">
               <Brain className="w-8 h-8 text-white" />
             </div>
-            <div className="text-4xl font-bold gradient-text">Predix</div>
+            <div className="text-4xl font-bold gradient-text">MakiOS</div>
             <span className="text-xs bg-[#00ff9d]/20 text-[#00ff9d] px-3 py-1 rounded-full border border-[#00ff9d]/30">
               <Sparkles className="w-3 h-3 inline mr-1" />
               AI-Powered

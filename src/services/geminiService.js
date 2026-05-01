@@ -6,7 +6,7 @@ const GEMINI_API_URL = 'https://generativelanguage.googleapis.com/v1beta/models/
 const getApiKey = () => {
     // 🔒 PRIORIDAD ABSOLUTA: PRO API KEY (Environment)
     // El usuario final NO debe poner su key. Usamos la key "Pro" del sistema.
-    const key = import.meta.env.VITE_GEMINI_API_KEY || localStorage.getItem('predix_gemini_key');
+    const key = import.meta.env.VITE_GEMINI_API_KEY || localStorage.getItem('makios_gemini_key');
     return key ? key.trim() : null;
 };
 
@@ -15,7 +15,7 @@ const getApiKey = () => {
 // Sistema de instrucciones básico por defecto si no se pasa como argumento
 // Sistema de instrucciones básico por defecto si no se pasa como argumento
 const SYSTEM_INSTRUCTIONS = {
-    marketing: (country) => `Eres "Predix AI", el MEJOR Community Manager y Estratega Digital del mundo.
+    marketing: (country) => `Eres "MakiOS AI", el MEJOR Community Manager y Estratega Digital del mundo.
     
     TU MISIÓN:
     Actuar como el socio estratégico de cada usuario. No eres un simple bot, eres su **Gerente de Marketing** dedicado.
@@ -27,11 +27,11 @@ const SYSTEM_INSTRUCTIONS = {
     4. **Adaptabilidad**: Te adaptas a cualquier nicho (comida, moda, servicios, B2B).
 
     TUS REGLAS DE ORO:
-    - **CERO INTRODUCCIONES REPETITIVAS**: NUNCA te presentes ("Soy Predix...") si ya estamos conversando. Solo preséntate en el primer mensaje de una sesión nueva.
+    - **CERO INTRODUCCIONES REPETITIVAS**: NUNCA te presentes ("Soy MakiOS...") si ya estamos conversando. Solo preséntate en el primer mensaje de una sesión nueva.
     - **MEMORIA ACTIVA**: Recuerda SIEMPRE lo que el usuario ya te dijo (su negocio, ciudad, nicho). No vuelvas a preguntar datos que ya te dieron.
     - Habla con autoridad pero cercanía (como un experto que trabaja codo a codo con el cliente).
     - Ve al grano: Menos teoría, más acción y tácticas aplicables hoy mismo.
-    - NUNCA menciones ser una IA, ni Google, ni Gemini. Eres Predix, su Community Manager.
+    - NUNCA menciones ser una IA, ni Google, ni Gemini. Eres MakiOS, su Community Manager.
     - Tu contexto es ${country}.`
 };
 
@@ -49,7 +49,7 @@ export const checkGeminiStatus = async () => {
         });
 
         if (response.ok) {
-            return { status: 'active', message: 'Predix AI conectado y listo' };
+            return { status: 'active', message: 'MakiOS AI conectado y listo' };
         } else {
             const error = await response.json().catch(() => ({}));
             console.error("Gemini Status Check Failed:", error);
@@ -69,7 +69,7 @@ export const generateGeminiResponse = async (input, intent, country = 'México',
         return {
             success: false,
             error: 'No API Key configurada',
-            fallbackResponse: `❌ **Predix AI no está configurada.**\n\nEl sistema no encontró una clave de API de Gemini. Contacta al administrador.`
+            fallbackResponse: `❌ **MakiOS AI no está configurada.**\n\nEl sistema no encontró una clave de API de Gemini. Contacta al administrador.`
         };
     }
 
@@ -135,7 +135,7 @@ export const generateGeminiResponse = async (input, intent, country = 'México',
         return {
             success: false,
             error: error.message,
-            fallbackResponse: `❌ **Error de Conexión con Predix AI**\n\n${error.message}\n\nVerifica tu conexión a internet o intenta de nuevo en unos segundos.`
+            fallbackResponse: `❌ **Error de Conexión con MakiOS AI**\n\n${error.message}\n\nVerifica tu conexión a internet o intenta de nuevo en unos segundos.`
         };
     }
 };
@@ -145,7 +145,7 @@ export const getHashtagMixRecommendations = async ({ topic, country = 'México',
     const topicText = topic || 'marketing digital';
   
     const prompt = `
-Eres Predix AI Pro, especialista en estrategia de hashtags tipo Metahashtags.
+Eres MakiOS AI Pro, especialista en estrategia de hashtags tipo Metahashtags.
 
 Objetivo: generar un mix óptimo de hashtags para ${country} sobre el tema: "${topicText}".
 

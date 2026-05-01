@@ -1,5 +1,5 @@
 /**
- * 🔗 MODULE CONNECTOR - Sistema de conexiones entre módulos de Predix
+ * 🔗 MODULE CONNECTOR - Sistema de conexiones entre módulos de MakiOS
  * 
  * Permite comunicación e integración fluida entre:
  * - Chat IA ↔ Calendario

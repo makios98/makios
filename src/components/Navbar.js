@@ -28,7 +28,7 @@ const Navbar = ({ onLogout, currentUser }) => {
           className="text-2xl font-bold gradient-text mb-8"
           whileHover={{ scale: 1.05 }}
         >
-          Predix
+          MakiOS
         </motion.div>
 
         <div className="space-y-2">

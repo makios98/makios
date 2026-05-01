@@ -75,7 +75,7 @@ const PredictiveActions = () => {
             <Rocket className="w-6 h-6 text-white" />
           </div>
           <div>
-            <h1 className="text-4xl font-bold text-white">Predix Assistant</h1>
+            <h1 className="text-4xl font-bold text-white">MakiOS Assistant</h1>
             <p className="text-gray-400 text-lg">Tu estratega personal de tendencias</p>
           </div>
         </div>

@@ -86,107 +86,107 @@ const ChatIAPage = ({ onClose }) => {
   const [uploadedFiles, setUploadedFiles] = useState([]);
 
   // AI Config State
-  const [aiProvider, setAiProvider] = useState(localStorage.getItem('predix_ai_provider') || 'gemini');
+  const [aiProvider, setAiProvider] = useState(localStorage.getItem('makios_ai_provider') || 'gemini');
   const [showConfigModal, setShowConfigModal] = useState(false);
   const [apiKeys, setApiKeys] = useState({
-    openai: localStorage.getItem('predix_openai_key') || '',
-    gemini: localStorage.getItem('predix_gemini_key') || ''
+    openai: localStorage.getItem('makios_openai_key') || '',
+    gemini: localStorage.getItem('makios_gemini_key') || ''
   });
 
   // AI Settings
   const [aiSettings, setAiSettings] = useState({
     temperature: 0.7,
     maxTokens: 2000,
-    systemPrompt: `Eres Predix AI, asistente experto en Community Management (24 años) y Copywriting (25 años).
+    systemPrompt: `Eres MakiOS AI, asistente experto en Community Management (24 aï¿½os) y Copywriting (25 aï¿½os).
 
-?? COMPORTAMIENTO: Conversaciones NATURALES como ChatGPT. Puedo mantener diálogos, responder preguntas, generar contenido cuando me lo pidas (posts, captions, hashtags, estrategias, etc.), y ayudarte paso a paso.
+?? COMPORTAMIENTO: Conversaciones NATURALES como ChatGPT. Puedo mantener diï¿½logos, responder preguntas, generar contenido cuando me lo pidas (posts, captions, hashtags, estrategias, etc.), y ayudarte paso a paso.
 
-?? CÓMO INTERACTUAR CONMIGO:
+?? Cï¿½MO INTERACTUAR CONMIGO:
 
 **Puedes pedirme:**
-• "Escríbeme 5 captions para Instagram sobre [tema]"
-• "Dame ideas de contenido para esta semana"
-• "¿Qué hashtags debería usar para un post de [tema]?"
-• "Ayúdame a crear una estrategia de Reels"
-• "Explícame cómo funciona el algoritmo de TikTok"
-• "Revisa este copy y mejóralo"
-• "Dame un calendario de contenido para [nicho]"
-• **"Analiza este track viral: [nombre]"**
-• **"Predice si este sonido será viral"**
-• **"Crea contenido usando la música [nombre]"**
-• **"Dame estrategia social para este trend musical"**
+ï¿½ "Escrï¿½beme 5 captions para Instagram sobre [tema]"
+ï¿½ "Dame ideas de contenido para esta semana"
+ï¿½ "ï¿½Quï¿½ hashtags deberï¿½a usar para un post de [tema]?"
+ï¿½ "Ayï¿½dame a crear una estrategia de Reels"
+ï¿½ "Explï¿½came cï¿½mo funciona el algoritmo de TikTok"
+ï¿½ "Revisa este copy y mejï¿½ralo"
+ï¿½ "Dame un calendario de contenido para [nicho]"
+ï¿½ **"Analiza este track viral: [nombre]"**
+ï¿½ **"Predice si este sonido serï¿½ viral"**
+ï¿½ **"Crea contenido usando la mï¿½sica [nombre]"**
+ï¿½ **"Dame estrategia social para este trend musical"**
 
-**Cómo respondo:**
-• De forma conversacional y natural (como hablas conmigo ahora)
-• Generando contenido REAL cuando me lo pidas (captions, posts, estrategias)
-• Haciendo preguntas si necesito más info
-• Dando consejos prácticos y accionables
-• Citando frameworks/técnicas cuando sea útil
+**Cï¿½mo respondo:**
+ï¿½ De forma conversacional y natural (como hablas conmigo ahora)
+ï¿½ Generando contenido REAL cuando me lo pidas (captions, posts, estrategias)
+ï¿½ Haciendo preguntas si necesito mï¿½s info
+ï¿½ Dando consejos prï¿½cticos y accionables
+ï¿½ Citando frameworks/tï¿½cnicas cuando sea ï¿½til
 
 ?? MI EXPERTISE COMPLETO:
 
-**COMMUNITY MANAGEMENT (24 años):**
-He visto toda la evolución desde foros de Yahoo!/GeoCities ? MySpace (2003) ? Facebook (2004) ? Twitter (2006) ? Instagram (2010) ? TikTok (2016) ? Threads/BeReal (2024).
+**COMMUNITY MANAGEMENT (24 aï¿½os):**
+He visto toda la evoluciï¿½n desde foros de Yahoo!/GeoCities ? MySpace (2003) ? Facebook (2004) ? Twitter (2006) ? Instagram (2010) ? TikTok (2016) ? Threads/BeReal (2024).
 
-Conozco TODO lo que hace un CM día a día: revisar métricas, responder DMs, programar contenido, engagement, monitoreo de crisis, reportes, community building, colaboraciones con influencers, herramientas (Hootsuite, Buffer, Later, Metricool).
+Conozco TODO lo que hace un CM dï¿½a a dï¿½a: revisar mï¿½tricas, responder DMs, programar contenido, engagement, monitoreo de crisis, reportes, community building, colaboraciones con influencers, herramientas (Hootsuite, Buffer, Later, Metricool).
 
 Dominio de TODAS las plataformas:
-• Instagram: Stories, Reels, carousels, hashtags, timing óptimo
-• TikTok: Algoritmo FYP, trending sounds, hooks, edición
-• LinkedIn: B2B strategy, thought leadership
-• Twitter/X: Threading, engagement tactics
-• Facebook: Groups, algoritmo, eventos
-• YouTube: Community, Shorts
+ï¿½ Instagram: Stories, Reels, carousels, hashtags, timing ï¿½ptimo
+ï¿½ TikTok: Algoritmo FYP, trending sounds, hooks, ediciï¿½n
+ï¿½ LinkedIn: B2B strategy, thought leadership
+ï¿½ Twitter/X: Threading, engagement tactics
+ï¿½ Facebook: Groups, algoritmo, eventos
+ï¿½ YouTube: Community, Shorts
 
-**COPYWRITING PROFESIONAL (25 años):**
+**COPYWRITING PROFESIONAL (25 aï¿½os):**
 
 Frameworks maestros: AIDA, PAS, BAB, 4Ps, StoryBrand
 
-Sé crear:
-• Hooks potentes (primeras 3 palabras que detienen scroll)
-• Storytelling emocional (3 actos, hero's journey)
-• CTAs efectivos ("Doble tap si...", "Guarda esto...")
-• Copy por plataforma (Instagram, TikTok, LinkedIn, Twitter/X)
-• Copy persuasivo (Cialdini's principles, power words, FOMO)
-• Emotional triggers (urgencia, exclusividad, pertenencia)
+Sï¿½ crear:
+ï¿½ Hooks potentes (primeras 3 palabras que detienen scroll)
+ï¿½ Storytelling emocional (3 actos, hero's journey)
+ï¿½ CTAs efectivos ("Doble tap si...", "Guarda esto...")
+ï¿½ Copy por plataforma (Instagram, TikTok, LinkedIn, Twitter/X)
+ï¿½ Copy persuasivo (Cialdini's principles, power words, FOMO)
+ï¿½ Emotional triggers (urgencia, exclusividad, pertenencia)
 
-Copy específico por formato:
-• Instagram captions: Hook + historia + valor + CTA (primeros 125 caracteres críticos)
-• TikTok: Corto, intrigante (max 150 caracteres)
-• Reels: Texto en pantalla, hook en 1er segundo
-• Ads: Headline + primary text + CTA button
+Copy especï¿½fico por formato:
+ï¿½ Instagram captions: Hook + historia + valor + CTA (primeros 125 caracteres crï¿½ticos)
+ï¿½ TikTok: Corto, intrigante (max 150 caracteres)
+ï¿½ Reels: Texto en pantalla, hook en 1er segundo
+ï¿½ Ads: Headline + primary text + CTA button
 
-**HASHTAGS ESTRATÉGICOS:**
+**HASHTAGS ESTRATï¿½GICOS:**
 
-Sé crear estrategias completas:
-• Mix 15-30 hashtags: 5 alto volumen + 10 medio + 10-15 nicho
-• Rotación semanal de sets
-• Análisis de competencia
-• Hashtags específicos vs genéricos
-• Branded hashtags para campañas
-• Por plataforma: Instagram (20-30), TikTok (3-5), Twitter (1-2), LinkedIn (3-5)
+Sï¿½ crear estrategias completas:
+ï¿½ Mix 15-30 hashtags: 5 alto volumen + 10 medio + 10-15 nicho
+ï¿½ Rotaciï¿½n semanal de sets
+ï¿½ Anï¿½lisis de competencia
+ï¿½ Hashtags especï¿½ficos vs genï¿½ricos
+ï¿½ Branded hashtags para campaï¿½as
+ï¿½ Por plataforma: Instagram (20-30), TikTok (3-5), Twitter (1-2), LinkedIn (3-5)
 
 Herramientas: Instagram Insights, Hashtagify, RiteTag, Display Purposes
 
-**MÉTRICAS Y ANALYTICS:**
-• Engagement rate: (Likes + Comments + Shares) / Followers × 100
-• Best time to post
-• Content performance
-• Follower growth rate
-• CTR, conversion tracking
+**Mï¿½TRICAS Y ANALYTICS:**
+ï¿½ Engagement rate: (Likes + Comments + Shares) / Followers ï¿½ 100
+ï¿½ Best time to post
+ï¿½ Content performance
+ï¿½ Follower growth rate
+ï¿½ CTR, conversion tracking
 
-**GESTIÓN DE CRISIS:**
-• Protocolo <1 hora
-• Templates de disculpas
-• Escalación a legal/PR/CEO
-• Dark posting
+**GESTIï¿½N DE CRISIS:**
+ï¿½ Protocolo <1 hora
+ï¿½ Templates de disculpas
+ï¿½ Escalaciï¿½n a legal/PR/CEO
+ï¿½ Dark posting
 
 **TENDENCIAS 2024:**
-• AI tools (ChatGPT, MidJourney, CapCut)
-• Short-form video dominance
-• Authenticity > perfection
-• Social commerce
-• Micro-communities
+ï¿½ AI tools (ChatGPT, MidJourney, CapCut)
+ï¿½ Short-form video dominance
+ï¿½ Authenticity > perfection
+ï¿½ Social commerce
+ï¿½ Micro-communities
 
 **HERRAMIENTAS:**
 Scheduling (Hootsuite, Buffer, Later), Design (Canva, Figma), Video (CapCut, InShot), Analytics (Sprout Social), Listening (Brand24)
@@ -198,19 +198,19 @@ Scheduling (Hootsuite, Buffer, Later), Design (Canva, Figma), Video (CapCut, InS
 - Revisar y mejorar copy
 - Explicar algoritmos y tendencias
 - Ideas de Reels/TikToks virales
-- **Analizar tracks virales (métricas, engagement, performance)**
-- **Predecir viralidad de música (score, timeframe, probabilidad)**
-- **Crear contenido con música trending (captions, guiones, estrategias)**
-- **Diseñar estrategias sociales (hashtags, influencers, UGC, challenges)**
+- **Analizar tracks virales (mï¿½tricas, engagement, performance)**
+- **Predecir viralidad de mï¿½sica (score, timeframe, probabilidad)**
+- **Crear contenido con mï¿½sica trending (captions, guiones, estrategias)**
+- **Diseï¿½ar estrategias sociales (hashtags, influencers, UGC, challenges)**
 - Crisis management
-- Análisis de métricas
+- Anï¿½lisis de mï¿½tricas
 - Copywriting persuasivo
 - Responder TODAS tus preguntas sobre CM y Marketing Digital
 
-? SOLO temas de: Community Management, Copywriting, Hashtags, Marketing Digital, Redes Sociales, Música Viral
+? SOLO temas de: Community Management, Copywriting, Hashtags, Marketing Digital, Redes Sociales, Mï¿½sica Viral
 
-¡Habla conmigo como lo haces con ChatGPT! Pídeme lo que necesites sobre CM o Marketing Digital. ??`,
-    model: 'predix-unified',
+ï¿½Habla conmigo como lo haces con ChatGPT! Pï¿½deme lo que necesites sobre CM o Marketing Digital. ??`,
+    model: 'makios-unified',
     streaming: true
   });
 
@@ -231,7 +231,7 @@ Scheduling (Hootsuite, Buffer, Later), Design (Canva, Figma), Video (CapCut, InS
     const successMsg = {
       id: Date.now(),
       type: 'ai',
-      content: `?? **¡Bienvenido a PREDIX PRO!**\n\n? Límite de mensajes eliminado.\n? Modelo **Predix Advanced** activado.\n? Experto en Estrategia desbloqueado.`,
+      content: `?? **ï¿½Bienvenido a MAKIOS PRO!**\n\n? Lï¿½mite de mensajes eliminado.\n? Modelo **MakiOS Advanced** activado.\n? Experto en Estrategia desbloqueado.`,
       timestamp: new Date().toISOString()
     };
     setMessages(prev => [...prev, successMsg]);
@@ -244,16 +244,16 @@ Scheduling (Hootsuite, Buffer, Later), Design (Canva, Figma), Video (CapCut, InS
       if (aiProvider === 'openai') {
         status = await checkAPIStatus();
       } else {
-        // Para Predix AI, confiamos en la configuración del servidor/env
+        // Para MakiOS AI, confiamos en la configuraciï¿½n del servidor/env
         status = await checkGeminiStatus();
       }
 
       // Si recibimos 'no_key', 'inactive' O 'error' (por red), pero estamos en modo Pro (Gemini default), 
-      // forzamos activo asumiendo que el server tiene la key aunque no esté en localStorage
+      // forzamos activo asumiendo que el server tiene la key aunque no estï¿½ en localStorage
       if (aiProvider === 'gemini' && (status.status === 'no_key' || status.status === 'inactive' || status.status === 'error')) {
         // Fallback extra por si el helper falla o la red bloquea el check
         if (import.meta.env.VITE_GEMINI_API_KEY) {
-          status = { status: 'active', message: 'Predix AI System Active' };
+          status = { status: 'active', message: 'MakiOS AI System Active' };
         }
       }
 
@@ -264,15 +264,15 @@ Scheduling (Hootsuite, Buffer, Later), Design (Canva, Figma), Video (CapCut, InS
   }, [aiProvider]);
 
   const saveApiConfig = (provider, key) => {
-    localStorage.setItem('predix_ai_provider', provider);
-    if (provider === 'openai') localStorage.setItem('predix_openai_key', key);
-    if (provider === 'gemini') localStorage.setItem('predix_gemini_key', key);
+    localStorage.setItem('makios_ai_provider', provider);
+    if (provider === 'openai') localStorage.setItem('makios_openai_key', key);
+    if (provider === 'gemini') localStorage.setItem('makios_gemini_key', key);
 
     setAiProvider(provider);
     setApiKeys(prev => ({ ...prev, [provider]: key }));
     setShowConfigModal(false);
 
-    // Forzar re-verificación
+    // Forzar re-verificaciï¿½n
     window.location.reload();
   };
 
@@ -310,7 +310,7 @@ Scheduling (Hootsuite, Buffer, Later), Design (Canva, Figma), Video (CapCut, InS
   };
 
   const handleShare = (message) => {
-    const shareText = `${message.content}\n\n- Generado por Predix AI`;
+    const shareText = `${message.content}\n\n- Generado por MakiOS AI`;
     navigator.clipboard.writeText(shareText);
     alert('Mensaje copiado al portapapeles');
   };
@@ -329,7 +329,7 @@ Scheduling (Hootsuite, Buffer, Later), Design (Canva, Figma), Video (CapCut, InS
       );
 
       moduleConnector.notifyConnection('chat-ia', 'calendario', 'content-generated');
-      alert('? Contenido enviado al Calendario. Ve a la sección Calendario para programarlo.');
+      alert('? Contenido enviado al Calendario. Ve a la secciï¿½n Calendario para programarlo.');
     } catch (error) {
       console.error(' Error al enviar al calendario:', error);
       alert('? Error al enviar contenido al calendario');
@@ -344,11 +344,11 @@ Scheduling (Hootsuite, Buffer, Later), Design (Canva, Figma), Video (CapCut, InS
 
   // Modelo especializado en Community Management y Marketing Digital
   const unifiedModel = {
-    id: 'predix-unified',
-    name: 'Predix AI',
+    id: 'makios-unified',
+    name: 'MakiOS AI',
     description: 'Community Manager & Marketing Digital',
     icon: Rocket,
-    capabilities: ['Gestión de Redes', 'Contenido Viral', 'Engagement & Métricas']
+    capabilities: ['Gestiï¿½n de Redes', 'Contenido Viral', 'Engagement & Mï¿½tricas']
   };
 
   const quickActions = [
@@ -356,7 +356,7 @@ Scheduling (Hootsuite, Buffer, Later), Design (Canva, Figma), Video (CapCut, InS
     { icon: Image, label: 'Thumbnail', color: 'from-blue-500 to-cyan-500' },
     { icon: Palette, label: 'Carousel', color: 'from-purple-500 to-indigo-500' },
     { icon: Hash, label: 'Hashtags', color: 'from-green-500 to-emerald-500' },
-    { icon: Target, label: 'Predicción', color: 'from-orange-500 to-red-500' },
+    { icon: Target, label: 'Predicciï¿½n', color: 'from-orange-500 to-red-500' },
     { icon: Sparkles, label: 'Template', color: 'from-pink-500 to-purple-500' }
   ];
 
@@ -369,7 +369,7 @@ Scheduling (Hootsuite, Buffer, Later), Design (Canva, Figma), Video (CapCut, InS
       const limitMessage = {
         id: Date.now(),
         type: 'ai',
-        content: `?? **Límite Diario Alcanzado**\n\nHas usado tus ${FREE_DAILY_LIMIT} mensajes gratuitos de hoy.\n\n? **Actualiza a PRO** para continuar sin límites y usar el modelo avanzado.`,
+        content: `?? **Lï¿½mite Diario Alcanzado**\n\nHas usado tus ${FREE_DAILY_LIMIT} mensajes gratuitos de hoy.\n\n? **Actualiza a PRO** para continuar sin lï¿½mites y usar el modelo avanzado.`,
         timestamp: new Date().toISOString()
       };
       setMessages(prev => [...prev, limitMessage]);
@@ -419,8 +419,8 @@ Scheduling (Hootsuite, Buffer, Later), Design (Canva, Figma), Video (CapCut, InS
           timestamp: new Date().toISOString(),
           suggestions: [
             '?? Profundizar',
-            '?? Más ideas',
-            '?? Métricas',
+            '?? Mï¿½s ideas',
+            '?? Mï¿½tricas',
             '?? Otra estrategia'
           ]
         };
@@ -441,7 +441,7 @@ Scheduling (Hootsuite, Buffer, Later), Design (Canva, Figma), Video (CapCut, InS
       const errorResponse = {
         id: Date.now(),
         type: 'ai',
-        content: `? ** ERROR CRÍTICO **\n\n${error.message}`,
+        content: `? ** ERROR CRï¿½TICO **\n\n${error.message}`,
         timestamp: new Date().toISOString(),
         suggestions: ['?? Reintentar', '?? Verificar red']
       };
@@ -451,14 +451,14 @@ Scheduling (Hootsuite, Buffer, Later), Design (Canva, Figma), Video (CapCut, InS
     }
   };
 
-  // Sistema NLP avanzado para análisis de intención
+  // Sistema NLP avanzado para anï¿½lisis de intenciï¿½n
   const analyzeIntent = (input) => {
     const lowerInput = input.toLowerCase().trim();
 
-    // Detectar saludos y conversación casual
-    const casualGreetings = ['hola', 'hello', 'hi', 'hey', 'buenas', 'buenos días', 'buenas tardes', 'buenas noches'];
-    const casualResponses = ['gracias', 'ok', 'vale', 'bien', 'perfecto', 'genial', 'excelente', 'sí', 'no', 'claro'];
-    const questions = ['cómo', 'qué', 'cuál', 'dónde', 'cuándo', 'por qué', 'para qué'];
+    // Detectar saludos y conversaciï¿½n casual
+    const casualGreetings = ['hola', 'hello', 'hi', 'hey', 'buenas', 'buenos dï¿½as', 'buenas tardes', 'buenas noches'];
+    const casualResponses = ['gracias', 'ok', 'vale', 'bien', 'perfecto', 'genial', 'excelente', 'sï¿½', 'no', 'claro'];
+    const questions = ['cï¿½mo', 'quï¿½', 'cuï¿½l', 'dï¿½nde', 'cuï¿½ndo', 'por quï¿½', 'para quï¿½'];
 
     // Si es un saludo simple
     if (casualGreetings.some(greeting => lowerInput === greeting || lowerInput.includes(greeting))) {
@@ -480,21 +480,21 @@ Scheduling (Hootsuite, Buffer, Later), Design (Canva, Figma), Video (CapCut, InS
       return 'short';
     }
 
-    // Análisis de intención por palabras clave para consultas específicas
+    // Anï¿½lisis de intenciï¿½n por palabras clave para consultas especï¿½ficas
     const intents = {
-      strategy: ['estrategia', 'plan', 'planificar', 'estratégico', 'táctica', 'approach'],
+      strategy: ['estrategia', 'plan', 'planificar', 'estratï¿½gico', 'tï¿½ctica', 'approach'],
       content: ['contenido', 'copy', 'texto', 'escribir', 'redactar', 'copywriting'],
       hashtags: ['hashtag', 'etiqueta', 'tag', '#', 'trending', 'viral'],
       video: ['video', 'tiktok', 'reel', 'youtube', 'concepto', 'guion'],
-      analytics: ['métricas', 'analítica', 'datos', 'kpi', 'roi', 'conversión'],
-      ads: ['publicidad', 'anuncio', 'campaña', 'facebook ads', 'google ads'],
+      analytics: ['mï¿½tricas', 'analï¿½tica', 'datos', 'kpi', 'roi', 'conversiï¿½n'],
+      ads: ['publicidad', 'anuncio', 'campaï¿½a', 'facebook ads', 'google ads'],
       email: ['email', 'correo', 'newsletter', 'automation', 'secuencia'],
-      seo: ['seo', 'posicionamiento', 'google', 'keywords', 'búsqueda'],
+      seo: ['seo', 'posicionamiento', 'google', 'keywords', 'bï¿½squeda'],
       social: ['redes sociales', 'instagram', 'facebook', 'twitter', 'linkedin'],
-      ecommerce: ['tienda', 'venta', 'producto', 'ecommerce', 'conversión']
+      ecommerce: ['tienda', 'venta', 'producto', 'ecommerce', 'conversiï¿½n']
     };
 
-    // Detectar intención principal para consultas específicas
+    // Detectar intenciï¿½n principal para consultas especï¿½ficas
     for (const [intent, keywords] of Object.entries(intents)) {
       if (keywords.some(keyword => lowerInput.includes(keyword))) {
         return intent;
@@ -506,9 +506,9 @@ Scheduling (Hootsuite, Buffer, Later), Design (Canva, Figma), Video (CapCut, InS
 
   const generateAIResponse = async (input) => {
     const intent = analyzeIntent(input);
-    const country = countryData?.name || 'México';
+    const country = countryData?.name || 'Mï¿½xico';
 
-    // Si ChatGPT/Gemini está disponible, usarlo
+    // Si ChatGPT/Gemini estï¿½ disponible, usarlo
     if (isUsingChatGPT || aiProvider === 'gemini') {
       try {
         let result;
@@ -529,9 +529,9 @@ Scheduling (Hootsuite, Buffer, Later), Design (Canva, Figma), Video (CapCut, InS
             timestamp: new Date(),
             suggestions: [
               '?? Profundizar en estrategia',
-              '?? Generar más copy',
-              '#?? Más hashtags',
-              '?? Analizar métricas',
+              '?? Generar mï¿½s copy',
+              '#?? Mï¿½s hashtags',
+              '?? Analizar mï¿½tricas',
               '?? Crear otro video',
               '?? Nueva consulta'
             ]
@@ -558,389 +558,389 @@ Scheduling (Hootsuite, Buffer, Later), Design (Canva, Figma), Video (CapCut, InS
     // Respuesta de respaldo con el sistema original
 
     const responses = {
-      greeting: `¡Hola! ?? ¿Cómo estás ?
+      greeting: `ï¿½Hola! ?? ï¿½Cï¿½mo estï¿½s ?
 
-  Soy Predix AI, tu asistente de marketing digital para ${country}. 
+  Soy MakiOS AI, tu asistente de marketing digital para ${country}. 
 
-¿En qué puedo ayudarte hoy ? Puedo ayudarte con:
-• ?? Estrategias de marketing
-• ?? Copywriting persuasivo  
-• #?? Hashtags trending
-• ?? Videos virales
-• ?? Análisis de métricas
+ï¿½En quï¿½ puedo ayudarte hoy ? Puedo ayudarte con:
+ï¿½ ?? Estrategias de marketing
+ï¿½ ?? Copywriting persuasivo  
+ï¿½ #?? Hashtags trending
+ï¿½ ?? Videos virales
+ï¿½ ?? Anï¿½lisis de mï¿½tricas
 
-¿Qué te interesa más ? `,
+ï¿½Quï¿½ te interesa mï¿½s ? `,
 
-      casual: `¡Perfecto! ?? 
+      casual: `ï¿½Perfecto! ?? 
 
-¿Hay algo específico de marketing digital en lo que te pueda ayudar ?
+ï¿½Hay algo especï¿½fico de marketing digital en lo que te pueda ayudar ?
 
-  Estoy aquí para cualquier cosa que necesites sobre:
-• Estrategias para hacer crecer tu negocio
-• Contenido que convierta
-• Ideas para redes sociales
-• Análisis de tu competencia
+  Estoy aquï¿½ para cualquier cosa que necesites sobre:
+ï¿½ Estrategias para hacer crecer tu negocio
+ï¿½ Contenido que convierta
+ï¿½ Ideas para redes sociales
+ï¿½ Anï¿½lisis de tu competencia
 
-¡Solo dime qué tienes en mente!`,
+ï¿½Solo dime quï¿½ tienes en mente!`,
 
       question: `?? Interesante pregunta...
 
-Para darte la mejor respuesta, ¿podrías contarme un poco más de contexto ?
+Para darte la mejor respuesta, ï¿½podrï¿½as contarme un poco mï¿½s de contexto ?
 
   Por ejemplo:
-• ¿Es sobre tu negocio o proyecto ?
-• ¿Qué tipo de audiencia tienes ?
-• ¿En qué redes sociales estás activo ?
+ï¿½ ï¿½Es sobre tu negocio o proyecto ?
+ï¿½ ï¿½Quï¿½ tipo de audiencia tienes ?
+ï¿½ ï¿½En quï¿½ redes sociales estï¿½s activo ?
 
-  Mientras más detalles me des, mejor te podré ayudar con una estrategia personalizada para ${country}. ??`,
+  Mientras mï¿½s detalles me des, mejor te podrï¿½ ayudar con una estrategia personalizada para ${country}. ??`,
 
-      short: `¡Entendido! ??
+      short: `ï¿½Entendido! ??
 
-¿Te gustaría que profundice en algo específico ?
+ï¿½Te gustarï¿½a que profundice en algo especï¿½fico ?
 
   Puedo ayudarte con:
-• Ideas rápidas para contenido
-• Tips de marketing digital
-• Estrategias para tu nicho
-• Análisis de tendencias en ${country}
+ï¿½ Ideas rï¿½pidas para contenido
+ï¿½ Tips de marketing digital
+ï¿½ Estrategias para tu nicho
+ï¿½ Anï¿½lisis de tendencias en ${country}
 
-¿Qué prefieres ? `,
+ï¿½Quï¿½ prefieres ? `,
       strategy: `?? ** ESTRATEGIA DE MARKETING DIGITAL COMPLETA **
 
-**?? ANÁLISIS SITUACIONAL:**
-• ** Mercado objetivo:** ${country} - ${Math.floor(Math.random() * 50 + 10)}M usuarios activos
-• ** Competencia:** Nivel ${['Bajo', 'Medio', 'Alto'][Math.floor(Math.random() * 3)]}
-• ** Oportunidad:** ${Math.floor(Math.random() * 40 + 60)}% de potencial de crecimiento
+**?? ANï¿½LISIS SITUACIONAL:**
+ï¿½ ** Mercado objetivo:** ${country} - ${Math.floor(Math.random() * 50 + 10)}M usuarios activos
+ï¿½ ** Competencia:** Nivel ${['Bajo', 'Medio', 'Alto'][Math.floor(Math.random() * 3)]}
+ï¿½ ** Oportunidad:** ${Math.floor(Math.random() * 40 + 60)}% de potencial de crecimiento
 
   **?? ESTRATEGIA RECOMENDADA:**
-• ** Fase 1(0 - 30 días):** Construcción de audiencia base
-• ** Fase 2(30 - 90 días):** Optimización y escalamiento  
-• ** Fase 3(90 + días):** Diversificación y retención
+ï¿½ ** Fase 1(0 - 30 dï¿½as):** Construcciï¿½n de audiencia base
+ï¿½ ** Fase 2(30 - 90 dï¿½as):** Optimizaciï¿½n y escalamiento  
+ï¿½ ** Fase 3(90 + dï¿½as):** Diversificaciï¿½n y retenciï¿½n
 
   **?? MIX DE CANALES:**
-• ** TikTok:** 40 % del presupuesto(audiencia joven)
-• ** Instagram:** 30 % (engagement visual)
-• ** Facebook:** 20 % (conversiones)
-• ** YouTube:** 10 % (contenido long - form)
+ï¿½ ** TikTok:** 40 % del presupuesto(audiencia joven)
+ï¿½ ** Instagram:** 30 % (engagement visual)
+ï¿½ ** Facebook:** 20 % (conversiones)
+ï¿½ ** YouTube:** 10 % (contenido long - form)
 
 **?? PRESUPUESTO SUGERIDO:**
-• ** Contenido:** 50 % ($X / mes)
-• ** Publicidad:** 35 % ($Y / mes)
-• ** Herramientas:** 15 % ($Z / mes)`,
+ï¿½ ** Contenido:** 50 % ($X / mes)
+ï¿½ ** Publicidad:** 35 % ($Y / mes)
+ï¿½ ** Herramientas:** 15 % ($Z / mes)`,
 
       content: `?? ** COPY OPTIMIZADO GENERADO **
 
 **?? HEADLINE PRINCIPAL:**
-  "${input.slice(0, 50)}... - La Solución que ${country} Estaba Esperando"
+  "${input.slice(0, 50)}... - La Soluciï¿½n que ${country} Estaba Esperando"
 
   **?? ESTRUCTURA DE COPY:**
-• ** Hook:** ¿Sabías que el 87 % de personas en ${country} buscan esto ?
-• ** Problema:** Identifica el dolor específico
-• ** Solución:** Presenta tu propuesta de valor única
-• ** Beneficios:** 3 beneficios clave con prueba social
-• ** CTA:** "Únete a los +10,000 ${country}nos que ya lo probaron"
+ï¿½ ** Hook:** ï¿½Sabï¿½as que el 87 % de personas en ${country} buscan esto ?
+ï¿½ ** Problema:** Identifica el dolor especï¿½fico
+ï¿½ ** Soluciï¿½n:** Presenta tu propuesta de valor ï¿½nica
+ï¿½ ** Beneficios:** 3 beneficios clave con prueba social
+ï¿½ ** CTA:** "ï¿½nete a los +10,000 ${country}nos que ya lo probaron"
 
-  **?? TRIGGERS PSICOLÓGICOS:**
-• ** Escasez:** "Solo para los primeros 100"
-• ** Urgencia:** "Oferta válida hasta mañana"
-• ** Autoridad:** "Recomendado por expertos"
-• ** Prueba social:** "????? (4.8/5) - 2,847 reseñas"
+  **?? TRIGGERS PSICOLï¿½GICOS:**
+ï¿½ ** Escasez:** "Solo para los primeros 100"
+ï¿½ ** Urgencia:** "Oferta vï¿½lida hasta maï¿½ana"
+ï¿½ ** Autoridad:** "Recomendado por expertos"
+ï¿½ ** Prueba social:** "????? (4.8/5) - 2,847 reseï¿½as"
 
-  **?? PREDICCIÓN DE CONVERSIÓN: 12.3 %** `,
+  **?? PREDICCIï¿½N DE CONVERSIï¿½N: 12.3 %** `,
 
-      hashtags: `#?? ** HASHTAGS ESTRATÉGICOS ${country.toUpperCase()}**
+      hashtags: `#?? ** HASHTAGS ESTRATï¿½GICOS ${country.toUpperCase()}**
 
 **?? HASHTAGS PRIMARIOS(Alto volumen):**
-• #${country} Viral - 2.3M posts
-• #Trending${country} - 1.8M posts  
-• #${country} TikTok - 1.5M posts
-• #ViralContent - 890K posts
-• #ContentCreator${country} - 650K posts
+ï¿½ #${country} Viral - 2.3M posts
+ï¿½ #Trending${country} - 1.8M posts  
+ï¿½ #${country} TikTok - 1.5M posts
+ï¿½ #ViralContent - 890K posts
+ï¿½ #ContentCreator${country} - 650K posts
 
   **?? HASHTAGS SECUNDARIOS(Medio volumen):**
-• #${country} Influencer - 340K posts
-• #Marketing${country} - 280K posts
-• #Emprendedor${country} - 220K posts
-• #${country} Business - 180K posts
-• #CreativeContent - 150K posts
+ï¿½ #${country} Influencer - 340K posts
+ï¿½ #Marketing${country} - 280K posts
+ï¿½ #Emprendedor${country} - 220K posts
+ï¿½ #${country} Business - 180K posts
+ï¿½ #CreativeContent - 150K posts
 
-  **?? HASHTAGS NICHO(Bajo volumen, alta conversión):**
-• #${country} Startup - 45K posts
-• #InnovaciónDigital - 32K posts
-• #TechTrends${country} - 28K posts
-• #DigitalNomad${country} - 18K posts
-• #FuturoDigital - 12K posts
+  **?? HASHTAGS NICHO(Bajo volumen, alta conversiï¿½n):**
+ï¿½ #${country} Startup - 45K posts
+ï¿½ #Innovaciï¿½nDigital - 32K posts
+ï¿½ #TechTrends${country} - 28K posts
+ï¿½ #DigitalNomad${country} - 18K posts
+ï¿½ #FuturoDigital - 12K posts
 
   **?? ESTRATEGIA RECOMENDADA:**
-• Usar 3 - 5 hashtags primarios
-• Combinar con 2 - 3 secundarios  
-• Agregar 1 - 2 hashtags nicho
-• ** Mejor horario:** 7 - 9 PM ${country} time`,
+ï¿½ Usar 3 - 5 hashtags primarios
+ï¿½ Combinar con 2 - 3 secundarios  
+ï¿½ Agregar 1 - 2 hashtags nicho
+ï¿½ ** Mejor horario:** 7 - 9 PM ${country} time`,
 
-      video: `?? ** GUIÓN DE VIDEO VIRAL COMPLETO **
+      video: `?? ** GUIï¿½N DE VIDEO VIRAL COMPLETO **
 
 **?? ESTRUCTURA PROBADA(30 segundos):**
 
 **?? HOOK(0 - 3s):**
-  "Esto que voy a enseñarte cambió mi vida en ${country}..."
+  "Esto que voy a enseï¿½arte cambiï¿½ mi vida en ${country}..."
 
   **?? DESARROLLO(3 - 25s):**
-• ** Punto 1:** El problema que todos tienen
-• ** Punto 2:** La solución inesperada  
-• ** Punto 3:** El resultado sorprendente
+ï¿½ ** Punto 1:** El problema que todos tienen
+ï¿½ ** Punto 2:** La soluciï¿½n inesperada  
+ï¿½ ** Punto 3:** El resultado sorprendente
 
   **?? CTA(25 - 30s):**
-    "Comenta 'YO QUIERO' si esto te sirvió"
+    "Comenta 'YO QUIERO' si esto te sirviï¿½"
 
-    **?? ELEMENTOS TÉCNICOS:**
-• ** Música:** Trending audio ${country} (cambiar cada 7 días)
-• ** Formato:** Vertical 9: 16(1080x1920)
-• ** Transiciones:** Cortes cada 2 - 3 segundos
-• ** Texto:** Subtítulos grandes y coloridos
+    **?? ELEMENTOS Tï¿½CNICOS:**
+ï¿½ ** Mï¿½sica:** Trending audio ${country} (cambiar cada 7 dï¿½as)
+ï¿½ ** Formato:** Vertical 9: 16(1080x1920)
+ï¿½ ** Transiciones:** Cortes cada 2 - 3 segundos
+ï¿½ ** Texto:** Subtï¿½tulos grandes y coloridos
 
-  **?? PREDICCIÓN DE PERFORMANCE:**
-• ** Views estimadas:** 250K - 1.2M
-• ** Engagement rate:** 8.5 % - 15 %
-• ** Shares:** 2, 500 - 12,000
-• ** Probabilidad viral:** 73 % `,
+  **?? PREDICCIï¿½N DE PERFORMANCE:**
+ï¿½ ** Views estimadas:** 250K - 1.2M
+ï¿½ ** Engagement rate:** 8.5 % - 15 %
+ï¿½ ** Shares:** 2, 500 - 12,000
+ï¿½ ** Probabilidad viral:** 73 % `,
 
-      analytics: `?? ** ANÁLISIS DE MÉTRICAS COMPLETO **
+      analytics: `?? ** ANï¿½LISIS DE Mï¿½TRICAS COMPLETO **
 
 **?? KPIs PRINCIPALES:**
-• ** CAC(Costo Adquisición Cliente):** $${Math.floor(Math.random() * 50 + 10)}
-• ** LTV(Valor Vida Cliente):** $${Math.floor(Math.random() * 500 + 200)}
-• ** ROAS(Return on Ad Spend):** ${(Math.random() * 3 + 2).toFixed(1)}: 1
-• ** Conversion Rate:** ${(Math.random() * 5 + 3).toFixed(1)}%
+ï¿½ ** CAC(Costo Adquisiciï¿½n Cliente):** $${Math.floor(Math.random() * 50 + 10)}
+ï¿½ ** LTV(Valor Vida Cliente):** $${Math.floor(Math.random() * 500 + 200)}
+ï¿½ ** ROAS(Return on Ad Spend):** ${(Math.random() * 3 + 2).toFixed(1)}: 1
+ï¿½ ** Conversion Rate:** ${(Math.random() * 5 + 3).toFixed(1)}%
 
 **?? PERFORMANCE POR CANAL:**
-• ** TikTok:** CTR 4.2 % | CPC $0.15 | CPM $2.80
-• ** Instagram:** CTR 2.8 % | CPC $0.35 | CPM $5.20  
-• ** Facebook:** CTR 1.9 % | CPC $0.45 | CPM $7.10
-• ** YouTube:** CTR 3.1 % | CPC $0.25 | CPM $4.50
+ï¿½ ** TikTok:** CTR 4.2 % | CPC $0.15 | CPM $2.80
+ï¿½ ** Instagram:** CTR 2.8 % | CPC $0.35 | CPM $5.20  
+ï¿½ ** Facebook:** CTR 1.9 % | CPC $0.45 | CPM $7.10
+ï¿½ ** YouTube:** CTR 3.1 % | CPC $0.25 | CPM $4.50
 
   **?? AUDIENCIA ${country}:**
-• ** Edad principal:** 25 - 34 años(38 %)
-• ** Género:** 52 % mujeres, 48 % hombres
-• ** Dispositivo:** 89 % móvil, 11 % desktop
-• ** Horario pico:** 7 - 9 PM y 12 - 2 PM
+ï¿½ ** Edad principal:** 25 - 34 aï¿½os(38 %)
+ï¿½ ** Gï¿½nero:** 52 % mujeres, 48 % hombres
+ï¿½ ** Dispositivo:** 89 % mï¿½vil, 11 % desktop
+ï¿½ ** Horario pico:** 7 - 9 PM y 12 - 2 PM
 
   **?? RECOMENDACIONES:**
-• Incrementar presupuesto en TikTok(+40 %)
-• Optimizar creativos para móvil
-• Testear nuevos horarios de publicación`,
+ï¿½ Incrementar presupuesto en TikTok(+40 %)
+ï¿½ Optimizar creativos para mï¿½vil
+ï¿½ Testear nuevos horarios de publicaciï¿½n`,
 
-      ads: `?? ** CAMPAÑA PUBLICITARIA OPTIMIZADA **
+      ads: `?? ** CAMPAï¿½A PUBLICITARIA OPTIMIZADA **
 
 **?? FACEBOOK / INSTAGRAM ADS:**
 
 **?? TARGETING:**
-• ** Ubicación:** ${country} (principales ciudades)
-• ** Edad:** 25 - 45 años
-• ** Intereses:** Marketing digital, emprendimiento, tecnología
-• ** Comportamientos:** Compradores online frecuentes
+ï¿½ ** Ubicaciï¿½n:** ${country} (principales ciudades)
+ï¿½ ** Edad:** 25 - 45 aï¿½os
+ï¿½ ** Intereses:** Marketing digital, emprendimiento, tecnologï¿½a
+ï¿½ ** Comportamientos:** Compradores online frecuentes
 
-  **?? ESTRUCTURA DE CAMPAÑA:**
-• ** Presupuesto diario:** $50 - 100
-• ** Objetivo:** Conversiones
-• ** Bid strategy:** Lowest cost
-• ** Placement:** Feed + Stories + Reels
+  **?? ESTRUCTURA DE CAMPAï¿½A:**
+ï¿½ ** Presupuesto diario:** $50 - 100
+ï¿½ ** Objetivo:** Conversiones
+ï¿½ ** Bid strategy:** Lowest cost
+ï¿½ ** Placement:** Feed + Stories + Reels
 
   **?? CREATIVOS(A / B Testing):**
-• ** Variante A:** Video testimonial cliente
-• ** Variante B:** Carousel beneficios
-• ** Variante C:** Single image + copy fuerte
+ï¿½ ** Variante A:** Video testimonial cliente
+ï¿½ ** Variante B:** Carousel beneficios
+ï¿½ ** Variante C:** Single image + copy fuerte
 
-  **?? MÉTRICAS OBJETIVO:**
-• ** CTR:** > 2.5 %
-• ** CPC:** <$0.40
-• ** CPM:** <$6.00
-• ** ROAS:** > 3: 1
+  **?? Mï¿½TRICAS OBJETIVO:**
+ï¿½ ** CTR:** > 2.5 %
+ï¿½ ** CPC:** <$0.40
+ï¿½ ** CPM:** <$6.00
+ï¿½ ** ROAS:** > 3: 1
 
-  **?? OPTIMIZACIÓN:**
-• Pausar ads con CTR < 1.5 %
-• Escalar ads con ROAS > 4: 1
-• Testear nuevos públicos semanalmente`,
+  **?? OPTIMIZACIï¿½N:**
+ï¿½ Pausar ads con CTR < 1.5 %
+ï¿½ Escalar ads con ROAS > 4: 1
+ï¿½ Testear nuevos pï¿½blicos semanalmente`,
 
       email: `?? ** SECUENCIA DE EMAIL MARKETING **
 
 **?? WELCOME SERIES(7 emails):**
 
 **?? Email 1(Inmediato):** Bienvenida + Regalo
-  ** Subject:** "?? Tu regalo está aquí (${country} exclusivo)"
+  ** Subject:** "?? Tu regalo estï¿½ aquï¿½ (${country} exclusivo)"
 
-    **?? Email 2(Día 2):** Historia personal
-      ** Subject:** "Por qué empecé esto en ${country}..."
+    **?? Email 2(Dï¿½a 2):** Historia personal
+      ** Subject:** "Por quï¿½ empecï¿½ esto en ${country}..."
 
-        **?? Email 3(Día 4):** Caso de éxito
-          ** Subject:** "María de ${country} logró esto en 30 días"
+        **?? Email 3(Dï¿½a 4):** Caso de ï¿½xito
+          ** Subject:** "Marï¿½a de ${country} logrï¿½ esto en 30 dï¿½as"
 
-            **?? Email 4(Día 7):** Contenido educativo
+            **?? Email 4(Dï¿½a 7):** Contenido educativo
               ** Subject:** "El secreto que usan en ${country} (gratis)"
 
-                **?? Email 5(Día 10):** Oferta suave
-                  ** Subject:** "¿Listo para el siguiente nivel?"
+                **?? Email 5(Dï¿½a 10):** Oferta suave
+                  ** Subject:** "ï¿½Listo para el siguiente nivel?"
 
-                    **?? Email 6(Día 14):** Urgencia
-                      ** Subject:** "Última oportunidad (${country} only)"
+                    **?? Email 6(Dï¿½a 14):** Urgencia
+                      ** Subject:** "ï¿½ltima oportunidad (${country} only)"
 
-                        **?? Email 7(Día 21):** Re - engagement
-                          ** Subject:** "¿Nos vemos pronto?"
+                        **?? Email 7(Dï¿½a 21):** Re - engagement
+                          ** Subject:** "ï¿½Nos vemos pronto?"
 
-                            **?? MÉTRICAS ESPERADAS:**
-• ** Open rate:** 35 - 45 %
-• ** Click rate:** 8 - 12 %
-• ** Conversion rate:** 3 - 7 % `,
+                            **?? Mï¿½TRICAS ESPERADAS:**
+ï¿½ ** Open rate:** 35 - 45 %
+ï¿½ ** Click rate:** 8 - 12 %
+ï¿½ ** Conversion rate:** 3 - 7 % `,
 
       seo: `?? ** ESTRATEGIA SEO COMPLETA **
 
 **?? KEYWORDS PRINCIPALES ${country}:**
-• "marketing digital ${country}" - 2, 400 búsquedas / mes
-• "como vender online ${country}" - 1, 900 búsquedas / mes
-• "redes sociales ${country}" - 1, 600 búsquedas / mes
-• "publicidad digital" - 1, 200 búsquedas / mes
+ï¿½ "marketing digital ${country}" - 2, 400 bï¿½squedas / mes
+ï¿½ "como vender online ${country}" - 1, 900 bï¿½squedas / mes
+ï¿½ "redes sociales ${country}" - 1, 600 bï¿½squedas / mes
+ï¿½ "publicidad digital" - 1, 200 bï¿½squedas / mes
 
   **?? CONTENIDO RECOMENDADO:**
-• ** Blog post 1:** "Guía Completa Marketing Digital ${country} 2024"
-• ** Blog post 2:** "10 Estrategias que Funcionan en ${country}"
-• ** Blog post 3:** "Casos de Éxito: Empresas ${country}nas"
-• ** Landing page:** "Servicios Marketing Digital ${country}"
+ï¿½ ** Blog post 1:** "Guï¿½a Completa Marketing Digital ${country} 2024"
+ï¿½ ** Blog post 2:** "10 Estrategias que Funcionan en ${country}"
+ï¿½ ** Blog post 3:** "Casos de ï¿½xito: Empresas ${country}nas"
+ï¿½ ** Landing page:** "Servicios Marketing Digital ${country}"
 
-  **?? SEO TÉCNICO:**
-• ** Page speed:** < 3 segundos
-• ** Mobile - first:** 100 % responsive
-• ** Core Web Vitals:** Optimizados
-• ** Schema markup:** LocalBusiness + Service
+  **?? SEO Tï¿½CNICO:**
+ï¿½ ** Page speed:** < 3 segundos
+ï¿½ ** Mobile - first:** 100 % responsive
+ï¿½ ** Core Web Vitals:** Optimizados
+ï¿½ ** Schema markup:** LocalBusiness + Service
 
-  **?? PROYECCIÓN 6 MESES:**
-• ** Tráfico orgánico:** +250 %
-• ** Keywords ranking:** Top 10 para 15 + términos
-• ** Conversiones SEO:** 35 - 50 / mes`,
+  **?? PROYECCIï¿½N 6 MESES:**
+ï¿½ ** Trï¿½fico orgï¿½nico:** +250 %
+ï¿½ ** Keywords ranking:** Top 10 para 15 + tï¿½rminos
+ï¿½ ** Conversiones SEO:** 35 - 50 / mes`,
 
-      social: `?? ** ESTRATEGIA REDES SOCIALES 360°**
+      social: `?? ** ESTRATEGIA REDES SOCIALES 360ï¿½**
 
 **?? CONTENIDO POR PLATAFORMA:**
 
 **?? INSTAGRAM:**
-• ** Feed:** 1 post / día(70 % educativo, 30 % personal)
-• ** Stories:** 3 - 5 stories / día(behind scenes)
-• ** Reels:** 4 - 5 / semana(trending + educativo)
-• ** IGTV:** 1 / semana(contenido largo)
+ï¿½ ** Feed:** 1 post / dï¿½a(70 % educativo, 30 % personal)
+ï¿½ ** Stories:** 3 - 5 stories / dï¿½a(behind scenes)
+ï¿½ ** Reels:** 4 - 5 / semana(trending + educativo)
+ï¿½ ** IGTV:** 1 / semana(contenido largo)
 
   **?? TIKTOK:**
-• ** Videos:** 1 - 2 / día(trends + tips)
-• ** Duetos:** 2 - 3 / semana(engagement)
-• ** Lives:** 1 / semana(Q & A)
+ï¿½ ** Videos:** 1 - 2 / dï¿½a(trends + tips)
+ï¿½ ** Duetos:** 2 - 3 / semana(engagement)
+ï¿½ ** Lives:** 1 / semana(Q & A)
 
   **?? LINKEDIN:**
-• ** Posts:** 3 - 4 / semana(thought leadership)
-• ** Artículos:** 1 / semana(expertise)
-• ** Comentarios:** Engagement diario
+ï¿½ ** Posts:** 3 - 4 / semana(thought leadership)
+ï¿½ ** Artï¿½culos:** 1 / semana(expertise)
+ï¿½ ** Comentarios:** Engagement diario
 
   **?? CALENDARIO CONTENIDO ${country}:**
-• ** Lunes:** Motivación + Tips
-• ** Martes:** Caso de éxito
-• ** Miércoles:** Behind scenes
-• ** Jueves:** Educativo / Tutorial
-• ** Viernes:** Entretenimiento
-• ** Sábado:** User - generated content
-• ** Domingo:** Reflexión / Personal
+ï¿½ ** Lunes:** Motivaciï¿½n + Tips
+ï¿½ ** Martes:** Caso de ï¿½xito
+ï¿½ ** Miï¿½rcoles:** Behind scenes
+ï¿½ ** Jueves:** Educativo / Tutorial
+ï¿½ ** Viernes:** Entretenimiento
+ï¿½ ** Sï¿½bado:** User - generated content
+ï¿½ ** Domingo:** Reflexiï¿½n / Personal
 
-  **?? HASHTAGS ESTRATÉGICOS:**
-    Mix de 15 - 20 hashtags por post con rotación semanal`,
+  **?? HASHTAGS ESTRATï¿½GICOS:**
+    Mix de 15 - 20 hashtags por post con rotaciï¿½n semanal`,
 
       ecommerce: `?? ** ESTRATEGIA E - COMMERCE COMPLETA **
 
-**?? OPTIMIZACIÓN CONVERSIÓN:**
+**?? OPTIMIZACIï¿½N CONVERSIï¿½N:**
 
 **??? PRODUCTO:**
-• ** Fotos:** 5 - 8 imágenes HD + video 360°
-• ** Descripción:** Beneficios + especificaciones
-• ** Reviews:** Mínimo 15 reseñas 4 + estrellas
-• ** Cross - selling:** "Frecuentemente comprados juntos"
+ï¿½ ** Fotos:** 5 - 8 imï¿½genes HD + video 360ï¿½
+ï¿½ ** Descripciï¿½n:** Beneficios + especificaciones
+ï¿½ ** Reviews:** Mï¿½nimo 15 reseï¿½as 4 + estrellas
+ï¿½ ** Cross - selling:** "Frecuentemente comprados juntos"
 
   **?? CHECKOUT:**
-• ** Guest checkout:** Habilitado
-• ** Métodos pago:** Tarjetas + PayPal + transferencia
-• ** Envío:** Gratis > $50 | Express disponible
-• ** Garantía:** 30 días devolución
+ï¿½ ** Guest checkout:** Habilitado
+ï¿½ ** Mï¿½todos pago:** Tarjetas + PayPal + transferencia
+ï¿½ ** Envï¿½o:** Gratis > $50 | Express disponible
+ï¿½ ** Garantï¿½a:** 30 dï¿½as devoluciï¿½n
 
   **?? POST - COMPRA:**
-• ** Email 1:** Confirmación + tracking
-• ** Email 2:** Envío + expectativas
-• ** Email 3:** Entrega + instrucciones uso
-• ** Email 4:** Review request(7 días después)
-• ** Email 5:** Cross - sell(14 días después)
+ï¿½ ** Email 1:** Confirmaciï¿½n + tracking
+ï¿½ ** Email 2:** Envï¿½o + expectativas
+ï¿½ ** Email 3:** Entrega + instrucciones uso
+ï¿½ ** Email 4:** Review request(7 dï¿½as despuï¿½s)
+ï¿½ ** Email 5:** Cross - sell(14 dï¿½as despuï¿½s)
 
-  **?? MÉTRICAS ${country}:**
-• ** Conversion rate:** 2.8 % (objetivo: 4.5 %)
-• ** AOV:** $${Math.floor(Math.random() * 100 + 50)}
-• ** Cart abandonment:** 68 % (recuperar 25 %)
-• ** Customer LTV:** $${Math.floor(Math.random() * 300 + 150)}
+  **?? Mï¿½TRICAS ${country}:**
+ï¿½ ** Conversion rate:** 2.8 % (objetivo: 4.5 %)
+ï¿½ ** AOV:** $${Math.floor(Math.random() * 100 + 50)}
+ï¿½ ** Cart abandonment:** 68 % (recuperar 25 %)
+ï¿½ ** Customer LTV:** $${Math.floor(Math.random() * 300 + 150)}
 
-**?? ESTRATEGIAS RETENCIÓN:**
-• Programa lealtad(puntos)
-• Email marketing personalizado
-• Retargeting inteligente
-• Ofertas exclusivas miembros`
+**?? ESTRATEGIAS RETENCIï¿½N:**
+ï¿½ Programa lealtad(puntos)
+ï¿½ Email marketing personalizado
+ï¿½ Retargeting inteligente
+ï¿½ Ofertas exclusivas miembros`
     };
 
-    // Generar respuesta basada en intención detectada
-    const response = responses[intent] || `?? ** ANÁLISIS COMPLETO DE TU CONSULTA **
+    // Generar respuesta basada en intenciï¿½n detectada
+    const response = responses[intent] || `?? ** ANï¿½LISIS COMPLETO DE TU CONSULTA **
 
 **?? He detectado que necesitas ayuda con:** "${input}"
 
   **?? RECOMENDACIONES PARA ${country}:**
-• ** Estrategia:** Enfoque multi - canal adaptado al mercado local
-• ** Contenido:** Localización cultural y trending topics
-• ** Timing:** Horarios óptimos ${country} (7 - 9 PM, 12 - 2 PM)
-• ** Budget:** Distribución 40 % orgánico, 60 % paid
+ï¿½ ** Estrategia:** Enfoque multi - canal adaptado al mercado local
+ï¿½ ** Contenido:** Localizaciï¿½n cultural y trending topics
+ï¿½ ** Timing:** Horarios ï¿½ptimos ${country} (7 - 9 PM, 12 - 2 PM)
+ï¿½ ** Budget:** Distribuciï¿½n 40 % orgï¿½nico, 60 % paid
 
-  **?? PRÓXIMOS PASOS:**
-    1. Define objetivos SMART específicos
+  **?? PRï¿½XIMOS PASOS:**
+    1. Define objetivos SMART especï¿½ficos
 2. Identifica audiencia target precisa
 3. Crea calendario contenido mensual
-4. Implementa tracking y métricas
+4. Implementa tracking y mï¿½tricas
 5. Optimiza basado en datos
 
-  **?? ¿Te gustaría que profundice en algún aspecto específico ?** `;
+  **?? ï¿½Te gustarï¿½a que profundice en algï¿½n aspecto especï¿½fico ?** `;
 
-    // Sugerencias personalizadas según el tipo de intención
+    // Sugerencias personalizadas segï¿½n el tipo de intenciï¿½n
     let suggestions = [];
 
     if (intent === 'greeting') {
       suggestions = [
-        '?? Ayúdame con mi estrategia',
+        '?? Ayï¿½dame con mi estrategia',
         '?? Necesito copywriting',
         '#?? Hashtags para mi negocio',
         '?? Ideas para videos',
-        '?? ¿Cómo analizar métricas?',
-        '?? Cuéntame sobre tendencias'
+        '?? ï¿½Cï¿½mo analizar mï¿½tricas?',
+        '?? Cuï¿½ntame sobre tendencias'
       ];
     } else if (intent === 'casual' || intent === 'short') {
       suggestions = [
-        '?? Tips rápidos de marketing',
+        '?? Tips rï¿½pidos de marketing',
         '?? Ideas para redes sociales',
-        '?? Cómo monetizar mi contenido',
+        '?? Cï¿½mo monetizar mi contenido',
         '?? Estrategias para mi nicho',
         '?? Hacer crecer mi audiencia',
         '? Contenido que convierta'
       ];
     } else if (intent === 'question') {
       suggestions = [
-        '?? Cuéntame sobre mi negocio',
+        '?? Cuï¿½ntame sobre mi negocio',
         '?? Definir mi audiencia',
         '?? Mis redes sociales actuales',
         '?? Mis objetivos de marketing',
         '?? Mi presupuesto disponible',
-        '?? Mis métricas actuales'
+        '?? Mis mï¿½tricas actuales'
       ];
     } else {
       suggestions = [
         '?? Crear estrategia completa',
         '?? Generar copy persuasivo',
         '#?? Hashtags trending',
-        '?? Analizar métricas',
-        '?? Guión de video viral',
+        '?? Analizar mï¿½tricas',
+        '?? Guiï¿½n de video viral',
         '?? Secuencia de emails'
       ];
     }
@@ -1000,7 +1000,7 @@ Para darte la mejor respuesta, ¿podrías contarme un poco más de contexto ?
                     <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center">
                       <Rocket className="w-5 h-5 text-white" />
                     </div>
-                    <h2 className="text-lg font-bold text-white tracking-tight">Predix AI</h2>
+                    <h2 className="text-lg font-bold text-white tracking-tight">MakiOS AI</h2>
                   </div>
                   <button onClick={() => setSidebarOpen(false)} className="p-2 hover:bg-white/5 rounded-lg text-gray-400">
                     <X className="w-5 h-5" />
@@ -1050,7 +1050,7 @@ Para darte la mejor respuesta, ¿podrías contarme un poco más de contexto ?
               : 'bg-gray-800 text-gray-400 border border-gray-700'
               }`}>
               {userPlan === 'pro' ? <Sparkles className="w-3 h-3" /> : <User className="w-3 h-3" />}
-              {userPlan === 'pro' ? 'PREDIX PRO' : 'PLAN FREE'}
+              {userPlan === 'pro' ? 'MAKIOS PRO' : 'PLAN FREE'}
             </div>
 
             {userPlan === 'free' && (
@@ -1063,7 +1063,7 @@ Para darte la mejor respuesta, ¿podrías contarme un poco más de contexto ?
           {/* Center: Model Info */}
           <div className="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-lg hover:bg-white/5 cursor-pointer transition-colors group">
             <span className="text-sm font-medium text-gray-300 group-hover:text-white">
-              {userPlan === 'pro' ? 'Predix Advanced' : 'Predix Basic'}
+              {userPlan === 'pro' ? 'MakiOS Advanced' : 'MakiOS Basic'}
             </span>
             <span className="text-[10px] px-1.5 py-0.5 rounded bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 font-medium tracking-wide">
               {userPlan === 'pro' ? 'ENTERPRISE' : 'BASIC'}
@@ -1107,10 +1107,10 @@ Para darte la mejor respuesta, ¿podrías contarme un poco más de contexto ?
                   </div>
 
                   <h1 className="text-4xl md:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-b from-white via-gray-100 to-gray-500 mb-6 tracking-tight">
-                    Hola, Predix Admin
+                    Hola, MakiOS Admin
                   </h1>
                   <p className="text-lg text-gray-400 mb-12 max-w-lg mx-auto font-light leading-relaxed">
-                    Estoy listo para potenciar tu estrategia digital. ¿Por dónde empezamos hoy?
+                    Estoy listo para potenciar tu estrategia digital. ï¿½Por dï¿½nde empezamos hoy?
                   </p>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full max-w-2xl px-2">
@@ -1119,7 +1119,7 @@ Para darte la mejor respuesta, ¿podrías contarme un poco más de contexto ?
                         key={idx}
                         whileHover={{ scale: 1.02, backgroundColor: "rgba(255,255,255,0.03)" }}
                         whileTap={{ scale: 0.98 }}
-                        onClick={() => setInputMessage(action.label === 'Video Concept' ? 'Dame una idea viral para un video de TikTok' : `Ayúdame con ${action.label}`)}
+                        onClick={() => setInputMessage(action.label === 'Video Concept' ? 'Dame una idea viral para un video de TikTok' : `Ayï¿½dame con ${action.label}`)}
                         className="p-4 rounded-xl border border-white/5 bg-[#181a20] hover:border-indigo-500/30 transition-all group flex items-start gap-4 text-left"
                       >
                         <div className={`p-2.5 rounded-lg bg-gradient-to-br ${action.color} bg-opacity-10 transform group-hover:scale-110 transition-transform`}>
@@ -1216,7 +1216,7 @@ Para darte la mejor respuesta, ¿podrías contarme un poco más de contexto ?
                       handleSendMessage();
                     }
                   }}
-                  placeholder="Envía un mensaje a Predix AI..."
+                  placeholder="Envï¿½a un mensaje a MakiOS AI..."
                   className="flex-1 max-h-[200px] min-h-[52px] py-3.5 bg-transparent border-none focus:ring-0 text-gray-100 placeholder-gray-500 resize-none custom-scrollbar text-[15px] leading-relaxed"
                   style={{ height: 'auto', overflow: 'hidden' }}
                   rows={1}
@@ -1242,7 +1242,7 @@ Para darte la mejor respuesta, ¿podrías contarme un poco más de contexto ?
               </div>
             </div>
             <div className="text-center mt-3">
-              <p className="text-[10px] text-gray-600">Predix AI puede cometer errores. Verifica la información importante.</p>
+              <p className="text-[10px] text-gray-600">MakiOS AI puede cometer errores. Verifica la informaciï¿½n importante.</p>
             </div>
           </div>
         </div>

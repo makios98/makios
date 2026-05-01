@@ -535,7 +535,7 @@ const RadarCompacto = ({ onTrendSelect, selectedTrend, setSelectedTrend, onSendH
                 <div className="flex items-center gap-1">
                   <div className={`w-2 h-2 rounded-full ${isLoadingTrends ? 'bg-cyan-400 animate-pulse' : 'bg-green-500'}`}></div>
                   <span className="text-xs text-gray-400">
-                    {isLoadingTrends ? 'IA analizando tendencias actuales...' : 'Predix AI Conectado'}
+                    {isLoadingTrends ? 'IA analizando tendencias actuales...' : 'MakiOS AI Conectado'}
                   </span>
                 </div>
                 {!isLoadingTrends && (
@@ -946,7 +946,7 @@ const RadarCompacto = ({ onTrendSelect, selectedTrend, setSelectedTrend, onSendH
             <div className="pt-2 border-t border-gray-700/60">
               <h4 className="text-white font-semibold text-sm mb-1">Mix optimizado por IA</h4>
               <p className="text-xs text-gray-400 mb-2">
-                Pídele a Predix que genere un mix tipo Metahashtags con reglas de core / trending / geolocalizados.
+                Pídele a MakiOS que genere un mix tipo Metahashtags con reglas de core / trending / geolocalizados.
               </p>
               <button
                 disabled={hashtagIaLoading}

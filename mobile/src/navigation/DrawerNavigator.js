@@ -33,8 +33,8 @@ const CustomDrawerContent = (props) => {
                 <View className="w-16 h-16 bg-gradient-to-br from-blue-500 to-green-500 rounded-2xl items-center justify-center mb-3">
                     <Text className="text-white text-2xl font-bold">{user?.name?.charAt(0) || 'U'}</Text>
                 </View>
-                <Text className="text-white font-bold text-lg">{user?.name || 'Predix User'}</Text>
-                <Text className="text-gray-400 text-sm">{user?.email || 'user@predix.ai'}</Text>
+                <Text className="text-white font-bold text-lg">{user?.name || 'MakiOS User'}</Text>
+                <Text className="text-gray-400 text-sm">{user?.email || 'user@makios.ai'}</Text>
             </View>
 
             <DrawerContentScrollView {...props} contentContainerStyle={{ paddingTop: 10 }}>

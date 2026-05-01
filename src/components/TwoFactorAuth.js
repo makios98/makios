@@ -160,7 +160,7 @@ const TwoFactorAuth = ({ onClose }) => {
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = 'predix-backup-codes.txt';
+        a.download = 'makios-backup-codes.txt';
         a.click();
         toast.success('Backup codes downloaded');
     };

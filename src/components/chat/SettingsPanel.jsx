@@ -18,7 +18,7 @@ const SettingsPanel = ({ isOpen, onClose, settings, onSettingsChange }) => {
         temperature: 0.7,
         maxTokens: 2000,
         systemPrompt: '',
-        model: 'predix-pro',
+        model: 'makios-pro',
         streaming: true
     });
 
@@ -85,9 +85,9 @@ const SettingsPanel = ({ isOpen, onClose, settings, onSettingsChange }) => {
                                     onChange={(e) => handleChange('model', e.target.value)}
                                     className="w-full px-4 py-3 bg-[#0f1117] border border-white/10 rounded-xl text-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-green-500/30 transition-all appearance-none cursor-pointer hover:border-gray-600 pl-4"
                                 >
-                                    <option value="predix-pro">Predix Pro (Marketing Viral)</option>
-                                    <option value="predix-creative">Predix Creative (Contenido Visual)</option>
-                                    <option value="predix-analytics">Predix Analytics (Análisis)</option>
+                                    <option value="makios-pro">MakiOS Pro (Marketing Viral)</option>
+                                    <option value="makios-creative">MakiOS Creative (Contenido Visual)</option>
+                                    <option value="makios-analytics">MakiOS Analytics (Análisis)</option>
                                 </select>
                             </div>
 

@@ -6,9 +6,10 @@
 import { useState, useEffect, useCallback } from 'react';
 import type { User } from '../types';
 import authService from '../services/authService';
+import { supabase } from '../services/supabaseClient';
 
 export interface UseAuthReturn {
-    user: User | null;
+    user: any | null;
     isAuthenticated: boolean;
     isLoading: boolean;
     error: string | null;
@@ -18,33 +19,43 @@ export interface UseAuthReturn {
 }
 
 export function useAuth(): UseAuthReturn {
-    const [user, setUser] = useState<User | null>(null);
+    const [user, setUser] = useState<any | null>(null);
     const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
 
-    // Load user on mount
+    // Load user on mount and listen for changes
     useEffect(() => {
-        const loadUser = async () => {
+        // Initial check
+        const checkUser = async () => {
             try {
-                const currentUser = await authService.getCurrentUser();
-                setUser(currentUser);
+                const { data: { user } } = await supabase.auth.getUser();
+                setUser(user);
             } catch (err) {
-                // User not logged in
                 setUser(null);
             } finally {
                 setIsLoading(false);
             }
         };
 
-        loadUser();
+        checkUser();
+
+        // Listen for auth changes
+        const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+            setUser(session?.user ?? null);
+            setIsLoading(false);
+        });
+
+        return () => {
+            subscription.unsubscribe();
+        };
     }, []);
 
     const login = useCallback(async (email: string, password: string) => {
         setIsLoading(true);
         setError(null);
         try {
-            const response = await authService.login({ email, password });
-            setUser(response.user);
+            await authService.login({ email, password });
+            // User state will be updated by onAuthStateChange
         } catch (err: any) {
             setError(err.message || 'Login failed');
             throw err;
@@ -53,9 +64,9 @@ export function useAuth(): UseAuthReturn {
         }
     }, []);
 
-    const logout = useCallback(() => {
-        authService.logout();
-        setUser(null);
+    const logout = useCallback(async () => {
+        await authService.logout();
+        // User state will be updated by onAuthStateChange
     }, []);
 
     const refreshUser = useCallback(async () => {

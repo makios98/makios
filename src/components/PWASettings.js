@@ -94,7 +94,7 @@ const PWASettings = () => {
     const result = await installPrompt.prompt();
     if (result.outcome === 'accepted') {
       setIsInstalled(true);
-      showToast('¡Predix instalado correctamente!', 'success');
+      showToast('¡MakiOS instalado correctamente!', 'success');
     }
     setInstallPrompt(null);
   };
@@ -140,7 +140,7 @@ const PWASettings = () => {
       items: [
         {
           label: 'Estado de instalación',
-          description: isInstalled ? 'Predix está instalado como PWA' : 'Predix no está instalado',
+          description: isInstalled ? 'MakiOS está instalado como PWA' : 'MakiOS no está instalado',
           value: isInstalled ? 'Instalado' : 'No instalado',
           action: !isInstalled && installPrompt ? (
             <motion.button

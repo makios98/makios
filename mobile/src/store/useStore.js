@@ -75,7 +75,7 @@ const useStore = create(
             })),
         }),
         {
-            name: 'predix-mobile-storage',
+            name: 'makios-mobile-storage',
             storage: createJSONStorage(() => AsyncStorage),
         }
     )

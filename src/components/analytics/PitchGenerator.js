@@ -121,7 +121,7 @@ ${form.differentiator || 'Ofrecemos un servicio de gestión de marketing digital
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 Este documento es confidencial y está preparado exclusivamente para ${form.clientName}.
-Generado con Predix — La plataforma de Marketing Intelligence.
+Generado con MakiOS — La plataforma de Marketing Intelligence.
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`;
   };
 

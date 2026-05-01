@@ -47,7 +47,7 @@ const useTranslation = () => {
   const changeLanguage = useCallback((newLanguage) => {
     if (translations[newLanguage]) {
       setLanguage(newLanguage);
-      localStorage.setItem('predix-language', newLanguage);
+      localStorage.setItem('makios-language', newLanguage);
     }
   }, [setLanguage]);
 

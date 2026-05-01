@@ -13,7 +13,7 @@ const OnboardingWizard = ({ onComplete }) => {
     const steps = [
         {
             id: 'welcome',
-            title: '¡Bienvenido a Predix!',
+            title: '¡Bienvenido a MakiOS!',
             subtitle: 'Te ayudaremos a promocionar tu negocio en redes sociales',
             content: (
                 <div className="text-center py-12">
@@ -22,7 +22,7 @@ const OnboardingWizard = ({ onComplete }) => {
                         ¡Hola! Empecemos juntos
                     </h2>
                     <p className="text-xl text-gray-400 max-w-md mx-auto">
-                        En 3 simples pasos configuraremos Predix para que sea perfecto para ti.
+                        En 3 simples pasos configuraremos MakiOS para que sea perfecto para ti.
                         No te preocupes, es muy fácil.
                     </p>
                 </div>
@@ -122,7 +122,7 @@ const OnboardingWizard = ({ onComplete }) => {
         {
             id: 'complete',
             title: '¡Todo listo!',
-            subtitle: 'Configuramos Predix para ti',
+            subtitle: 'Configuramos MakiOS para ti',
             content: (
                 <div className="text-center py-12">
                     <div className="text-8xl mb-8">✅</div>
@@ -182,7 +182,7 @@ const OnboardingWizard = ({ onComplete }) => {
             setCurrentStep(currentStep + 1);
         } else {
             // Guardar configuración
-            localStorage.setItem('predix_onboarding', JSON.stringify(selections));
+            localStorage.setItem('makios_onboarding', JSON.stringify(selections));
             onComplete && onComplete(selections);
         }
     };
@@ -265,7 +265,7 @@ const OnboardingWizard = ({ onComplete }) => {
                                     : 'bg-gray-700 text-gray-500 cursor-not-allowed'
                                 }`}
                         >
-                            {currentStep === steps.length - 1 ? 'Empezar a usar Predix' : 'Siguiente'}
+                            {currentStep === steps.length - 1 ? 'Empezar a usar MakiOS' : 'Siguiente'}
                             <ChevronRight className="w-5 h-5" />
                         </button>
                     </div>

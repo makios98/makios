@@ -218,7 +218,7 @@ export const useNotifications = (): UseNotificationsReturn => {
         });
 
         // Browser notification
-        showBrowserNotification('Nueva Tendencia - Predix', {
+        showBrowserNotification('Nueva Tendencia - MakiOS', {
             body: message,
             tag: 'new-trend',
             data: { trendId: trend.id, type: 'trend' }
@@ -253,7 +253,7 @@ export const useNotifications = (): UseNotificationsReturn => {
         });
 
         // Browser notification
-        showBrowserNotification('Alerta Crítica - Predix', {
+        showBrowserNotification('Alerta Crítica - MakiOS', {
             body: alert.message,
             tag: 'critical-alert',
             requireInteraction: true,
@@ -276,7 +276,7 @@ export const useNotifications = (): UseNotificationsReturn => {
             }
         });
 
-        showBrowserNotification('Predicción Confirmada - Predix', {
+        showBrowserNotification('Predicción Confirmada - MakiOS', {
             body: message,
             tag: 'prediction-confirmed',
             data: { predictionId: prediction.id, type: 'prediction' }
@@ -309,7 +309,7 @@ export const useNotifications = (): UseNotificationsReturn => {
             }
         });
 
-        showBrowserNotification('Microtendencia Emergente - Predix', {
+        showBrowserNotification('Microtendencia Emergente - MakiOS', {
             body: message,
             tag: 'micro-trend',
             data: { trendId: microTrend.id, type: 'microtrend' }

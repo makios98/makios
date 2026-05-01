@@ -260,7 +260,7 @@ const PricingPlans = ({ onSelectPlan }) => {
           <Shield className="w-8 h-8 text-[#00ff9d] mx-auto mb-4" />
           <h3 className="text-xl font-bold text-white mb-2">Garantía de 14 días</h3>
           <p className="text-gray-400">
-            Si no estás satisfecho con Predix, te devolvemos tu dinero sin preguntas.
+            Si no estás satisfecho con MakiOS, te devolvemos tu dinero sin preguntas.
           </p>
         </motion.div>
       </div>

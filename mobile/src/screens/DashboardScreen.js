@@ -43,7 +43,7 @@ const DashboardScreen = () => {
                             <Menu color="#9ca3af" size={24} />
                         </TouchableOpacity>
                         <View>
-                            <Text className="text-white font-bold text-lg">Predix</Text>
+                            <Text className="text-white font-bold text-lg">MakiOS</Text>
                             <Text className="text-gray-500 text-xs">Hola, {user?.name || mockUser.name}</Text>
                         </View>
                     </View>

@@ -1,8 +1,8 @@
-// Predix PWA Service Worker
-const CACHE_NAME = 'predix-v1.0.0';
-const STATIC_CACHE = 'predix-static-v1';
-const DYNAMIC_CACHE = 'predix-dynamic-v1';
-const API_CACHE = 'predix-api-v1'; // Added missing constant
+// MakiOS PWA Service Worker
+const CACHE_NAME = 'makios-v1.0.0';
+const STATIC_CACHE = 'makios-static-v1';
+const DYNAMIC_CACHE = 'makios-dynamic-v1';
+const API_CACHE = 'makios-api-v1'; // Added missing constant
 
 // Archivos a cachear inmediatamente
 const STATIC_FILES = [
@@ -216,7 +216,7 @@ async function networkFirstWithFallback(request) {
       <!DOCTYPE html>
       <html>
         <head>
-          <title>Predix - Offline</title>
+          <title>MakiOS - Offline</title>
           <meta name="viewport" content="width=device-width, initial-scale=1">
           <style>
             body { 
@@ -252,7 +252,7 @@ async function networkFirstWithFallback(request) {
         </head>
         <body>
           <div class="offline-container">
-            <div class="logo">Predix</div>
+            <div class="logo">MakiOS</div>
             <div class="message">
               <h2>Sin conexión</h2>
               <p>Parece que no tienes conexión a internet. Algunas funciones pueden estar limitadas.</p>

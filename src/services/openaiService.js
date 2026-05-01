@@ -3,7 +3,7 @@ import OpenAI from 'openai';
 // Función para verificar si tenemos API key válida
 const hasValidApiKey = () => {
   const envKey = import.meta.env.VITE_OPENAI_API_KEY;
-  const localKey = localStorage.getItem('predix_openai_key');
+  const localKey = localStorage.getItem('makios_openai_key');
 
   const keyToCheck = localKey || envKey;
   return keyToCheck && keyToCheck !== 'your_openai_api_key_here' && keyToCheck.startsWith('sk-');
@@ -14,7 +14,7 @@ const createOpenAIInstance = () => {
   if (hasValidApiKey()) {
     try {
       return new OpenAI({
-        apiKey: localStorage.getItem('predix_openai_key') || import.meta.env.VITE_OPENAI_API_KEY,
+        apiKey: localStorage.getItem('makios_openai_key') || import.meta.env.VITE_OPENAI_API_KEY,
         dangerouslyAllowBrowser: true
       });
     } catch (error) {
@@ -28,7 +28,7 @@ const createOpenAIInstance = () => {
 // Prompts especializados por tipo de consulta
 const MARKETING_PROMPTS = {
   greeting: (input, country) => `
-Eres Predix AI Pro, un asistente de marketing digital amigable y conversacional.
+Eres MakiOS AI Pro, un asistente de marketing digital amigable y conversacional.
 
 El usuario te está saludando: "${input}"
 
@@ -40,7 +40,7 @@ Mantén la respuesta corta (máximo 100 palabras) y conversacional. No des infor
 `,
 
   casual: (input, country) => `
-Eres Predix AI Pro, un asistente de marketing digital conversacional.
+Eres MakiOS AI Pro, un asistente de marketing digital conversacional.
 
 El usuario respondió de manera casual: "${input}"
 
@@ -52,7 +52,7 @@ Mantén la respuesta corta (máximo 80 palabras) y conversacional.
 `,
 
   question: (input, country) => `
-Eres Predix AI Pro, un asistente de marketing digital conversacional.
+Eres MakiOS AI Pro, un asistente de marketing digital conversacional.
 
 El usuario hizo una pregunta: "${input}"
 
@@ -64,7 +64,7 @@ Mantén la respuesta corta (máximo 100 palabras) y conversacional.
 `,
 
   short: (input, country) => `
-Eres Predix AI Pro, un asistente de marketing digital conversacional.
+Eres MakiOS AI Pro, un asistente de marketing digital conversacional.
 
 El usuario escribió algo breve: "${input}"
 
@@ -75,7 +75,7 @@ Menciona 3-4 áreas donde puedes ayudar, específicas para el mercado de ${count
 Mantén la respuesta corta (máximo 80 palabras) y conversacional.
 `,
   strategy: (input, country) => `
-Eres Predix AI Pro, el asistente de marketing digital más avanzado del mundo. 
+Eres MakiOS AI Pro, el asistente de marketing digital más avanzado del mundo. 
 Tienes 30+ años de conocimiento en marketing digital y eres experto en el mercado de ${country}.
 
 El usuario necesita una ESTRATEGIA DE MARKETING DIGITAL completa para: "${input}"
@@ -106,7 +106,7 @@ Usa emojis, formato markdown y datos específicos de ${country}. Sé detallado y
 `,
 
   content: (input, country) => `
-Eres Predix AI Pro, experto en copywriting y contenido persuasivo para ${country}.
+Eres MakiOS AI Pro, experto en copywriting y contenido persuasivo para ${country}.
 
 El usuario necesita COPYWRITING PERSUASIVO para: "${input}"
 
@@ -138,7 +138,7 @@ Incluye ejemplos específicos, usa emojis y formato markdown profesional.
 `,
 
   hashtags: (input, country) => `
-Eres Predix AI Pro, especialista en hashtags y tendencias virales de ${country}.
+Eres MakiOS AI Pro, especialista en hashtags y tendencias virales de ${country}.
 
 El usuario necesita HASHTAGS ESTRATÉGICOS para: "${input}"
 
@@ -169,7 +169,7 @@ Incluye datos realistas de volumen y engagement para ${country}.
 `,
 
   video: (input, country) => `
-Eres Predix AI Pro, creador de contenido viral especializado en ${country}.
+Eres MakiOS AI Pro, creador de contenido viral especializado en ${country}.
 
 El usuario necesita un GUIÓN DE VIDEO VIRAL para: "${input}"
 
@@ -206,7 +206,7 @@ Sé específico, creativo y orientado a resultados.
 `,
 
   analytics: (input, country) => `
-Eres Predix AI Pro, analista de datos y métricas de marketing digital para ${country}.
+Eres MakiOS AI Pro, analista de datos y métricas de marketing digital para ${country}.
 
 El usuario necesita ANÁLISIS DE MÉTRICAS para: "${input}"
 
@@ -244,7 +244,7 @@ Incluye datos realistas y recomendaciones accionables.
 `,
 
   general: (input, country) => `
-Eres Predix AI Pro, el asistente de marketing digital más avanzado, especializado en ${country}.
+Eres MakiOS AI Pro, el asistente de marketing digital más avanzado, especializado en ${country}.
 
 El usuario pregunta: "${input}"
 
@@ -417,7 +417,7 @@ Objetivo: genera recomendaciones accionables para la próxima semana basadas en 
 `;
 
   const prompt = `
-Eres Predix AI Pro, estratega senior de marketing digital.
+Eres MakiOS AI Pro, estratega senior de marketing digital.
 
 Usa los datos del calendario y los mejores posts para:
 1) Resumir qué tipo de contenido y en qué plataformas está funcionando mejor.
@@ -440,7 +440,7 @@ export const getHashtagMixRecommendations = async ({ topic, country = 'México',
   const topicText = topic || 'marketing digital';
 
   const prompt = `
-Eres Predix AI Pro, especialista en estrategia de hashtags tipo Metahashtags.
+Eres MakiOS AI Pro, especialista en estrategia de hashtags tipo Metahashtags.
 
 Objetivo: generar un mix óptimo de hashtags para ${country} sobre el tema: "${topicText}".
 

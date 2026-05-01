@@ -25,7 +25,7 @@ const CookieConsentBanner: React.FC = () => {
 
     useEffect(() => {
         // Check if user has already given consent
-        const savedConsent = localStorage.getItem('predix_cookie_consent');
+        const savedConsent = localStorage.getItem('makios_cookie_consent');
         if (!savedConsent) {
             // Show banner after 1 second delay
             setTimeout(() => setShowBanner(true), 1000);
@@ -33,7 +33,7 @@ const CookieConsentBanner: React.FC = () => {
     }, []);
 
     const saveConsent = (consentData: CookieConsent) => {
-        localStorage.setItem('predix_cookie_consent', JSON.stringify({
+        localStorage.setItem('makios_cookie_consent', JSON.stringify({
             ...consentData,
             timestamp: new Date().toISOString(),
         }));
@@ -41,7 +41,7 @@ const CookieConsentBanner: React.FC = () => {
         // Set individual cookies based on consent
         if (!consentData.analytics) {
             // Remove analytics cookies if declined
-            document.cookie = 'predix_analytics=; Max-Age=0; path=/;';
+            document.cookie = 'makios_analytics=; Max-Age=0; path=/;';
         }
 
         setShowBanner(false);
@@ -100,7 +100,7 @@ const CookieConsentBanner: React.FC = () => {
 
                                     <p className={`text-sm mb-4 ${theme === 'dark' ? 'text-gray-300' : 'text-gray-600'
                                         }`}>
-                                        Utilizamos cookies esenciales para que Predix funcione correctamente,
+                                        Utilizamos cookies esenciales para que MakiOS funcione correctamente,
                                         y cookies opcionales para mejorar tu experiencia. Puedes elegir qué
                                         cookies aceptar.{' '}
                                         <a
@@ -208,7 +208,7 @@ const CookieConsentBanner: React.FC = () => {
                                             </h4>
                                             <p className={`text-sm ${theme === 'dark' ? 'text-gray-400' : 'text-gray-600'
                                                 }`}>
-                                                Nos ayudan a entender cómo usas Predix
+                                                Nos ayudan a entender cómo usas MakiOS
                                             </p>
                                         </div>
                                         <button

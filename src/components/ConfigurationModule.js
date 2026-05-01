@@ -27,7 +27,10 @@ import {
   BellRing,
   Clock, // Added for billing history
   MapPin,
-  Palette
+  Palette,
+  Laptop,
+  Users,
+  Upload
 } from 'lucide-react';
 import useStore from '../store/useStore';
 import { useNotifications } from '../hooks/useNotifications';
@@ -92,7 +95,7 @@ const ConfigurationModule = () => {
   const [editingProfile, setEditingProfile] = useState(false);
   const [profileData, setProfileData] = useState({
     name: user?.name || 'Usuario Demo',
-    email: user?.email || 'demo@predix.app',
+    email: user?.email || 'demo@makios.app',
     country: user?.country || '🇲🇽 México',
     bio: user?.bio || 'Especialista en marketing digital y tendencias',
     interests: user?.interests || ['tech', 'marketing']
@@ -654,7 +657,7 @@ const ConfigurationModule = () => {
                                 {whiteLabel.primaryColor.toUpperCase()}
                               </span>
                             </div>
-                            <p className="text-xs text-gray-500 mt-2">Este color reemplazará el verde esmeralda base de Predix.</p>
+                            <p className="text-xs text-gray-500 mt-2">Este color reemplazará el verde esmeralda base de MakiOS.</p>
                           </div>
                         </div>
                       </div>

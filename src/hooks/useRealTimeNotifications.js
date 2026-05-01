@@ -1,7 +1,7 @@
 import { useEffect, useCallback, useState } from 'react';
 import { useNotifications } from './useNotifications';
 import useStore from '../store/useStore';
-import predixWebSocket from '../services/websocket';
+import makiosWebSocket from '../services/websocket';
 
 const useRealTimeNotifications = () => {
   const { user } = useStore();
@@ -20,14 +20,14 @@ const useRealTimeNotifications = () => {
     }
 
     return () => {
-      predixWebSocket.disconnect();
+      makiosWebSocket.disconnect();
     };
   }, [user?.id]);
 
   // Función para conectar al WebSocket
   const connectToWebSocket = useCallback(async () => {
     try {
-      await predixWebSocket.connect(user?.id);
+      await makiosWebSocket.connect(user?.id);
       setConnectionState(prev => ({ ...prev, isConnected: true }));
     } catch (error) {
       console.error('Failed to connect to WebSocket:', error);
@@ -140,37 +140,37 @@ const useRealTimeNotifications = () => {
     };
 
     // Registrar listeners
-    predixWebSocket.on('connected', handleConnected);
-    predixWebSocket.on('disconnected', handleDisconnected);
-    predixWebSocket.on('heartbeat', handleHeartbeat);
-    predixWebSocket.on('viral_alert', handleViralAlert);
-    predixWebSocket.on('microtrend', handleMicrotrend);
-    predixWebSocket.on('ai_recommendation', handleAIRecommendation);
-    predixWebSocket.on('trend_update', handleTrendUpdate);
-    predixWebSocket.on('reconnect_failed', handleReconnectFailed);
+    makiosWebSocket.on('connected', handleConnected);
+    makiosWebSocket.on('disconnected', handleDisconnected);
+    makiosWebSocket.on('heartbeat', handleHeartbeat);
+    makiosWebSocket.on('viral_alert', handleViralAlert);
+    makiosWebSocket.on('microtrend', handleMicrotrend);
+    makiosWebSocket.on('ai_recommendation', handleAIRecommendation);
+    makiosWebSocket.on('trend_update', handleTrendUpdate);
+    makiosWebSocket.on('reconnect_failed', handleReconnectFailed);
 
     // Cleanup
     return () => {
-      predixWebSocket.off('connected', handleConnected);
-      predixWebSocket.off('disconnected', handleDisconnected);
-      predixWebSocket.off('heartbeat', handleHeartbeat);
-      predixWebSocket.off('viral_alert', handleViralAlert);
-      predixWebSocket.off('microtrend', handleMicrotrend);
-      predixWebSocket.off('ai_recommendation', handleAIRecommendation);
-      predixWebSocket.off('trend_update', handleTrendUpdate);
-      predixWebSocket.off('reconnect_failed', handleReconnectFailed);
+      makiosWebSocket.off('connected', handleConnected);
+      makiosWebSocket.off('disconnected', handleDisconnected);
+      makiosWebSocket.off('heartbeat', handleHeartbeat);
+      makiosWebSocket.off('viral_alert', handleViralAlert);
+      makiosWebSocket.off('microtrend', handleMicrotrend);
+      makiosWebSocket.off('ai_recommendation', handleAIRecommendation);
+      makiosWebSocket.off('trend_update', handleTrendUpdate);
+      makiosWebSocket.off('reconnect_failed', handleReconnectFailed);
     };
   }, [showToast]);
 
   // Función para enviar mensaje
   const sendMessage = useCallback((message) => {
-    return predixWebSocket.send(message);
+    return makiosWebSocket.send(message);
   }, []);
 
   // Función para reconectar manualmente
   const reconnect = useCallback(() => {
     if (user?.id) {
-      predixWebSocket.reconnect(user.id);
+      makiosWebSocket.reconnect(user.id);
     }
   }, [user?.id]);
 
@@ -225,7 +225,7 @@ const useRealTimeNotifications = () => {
     markAlertAsRead,
     
     // Estado del WebSocket
-    webSocketState: predixWebSocket.getConnectionState()
+    webSocketState: makiosWebSocket.getConnectionState()
   };
 };
 

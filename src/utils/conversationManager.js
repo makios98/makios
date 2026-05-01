@@ -4,7 +4,7 @@
 
 class ConversationManager {
     constructor() {
-        this.storageKey = 'predix_ai_conversations';
+        this.storageKey = 'makios_ai_conversations';
     }
 
     // Get all conversations from localStorage
@@ -39,11 +39,11 @@ class ConversationManager {
             updatedAt: new Date().toISOString(),
             isPinned: false,
             isArchived: false,
-            model: 'predix-pro',
+            model: 'makios-pro',
             metadata: {
                 totalMessages: 0,
                 totalTokens: 0,
-                lastModel: 'predix-pro'
+                lastModel: 'makios-pro'
             }
         };
 
@@ -215,7 +215,7 @@ class ConversationManager {
         markdown += `---\n\n`;
 
         conversation.messages.forEach(msg => {
-            const role = msg.type === 'user' ? '**You**' : '**Predix AI**';
+            const role = msg.type === 'user' ? '**You**' : '**MakiOS AI**';
             const timestamp = new Date(msg.timestamp).toLocaleTimeString();
             markdown += `### ${role} (${timestamp})\n\n`;
             markdown += `${msg.content}\n\n`;

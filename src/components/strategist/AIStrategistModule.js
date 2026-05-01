@@ -186,7 +186,7 @@ export default function AIStrategistModule() {
               <span className="text-xs font-bold text-gray-400 uppercase tracking-widest">Identidad Core</span>
             </div>
             {[
-              { key: 'name', label: 'Nombre de la Marca', ph: 'Ej: Predix Tech', type: 'input' },
+              { key: 'name', label: 'Nombre de la Marca', ph: 'Ej: MakiOS Tech', type: 'input' },
               { key: 'industry', label: 'Industria / Nicho', ph: 'Ej: Tecnología B2B, Moda Sustentable', type: 'input' },
               { key: 'competitors', label: 'Competidores principales', ph: 'Marcas de las que quieres diferenciarte...', type: 'area' },
             ].map(field => (

@@ -660,7 +660,7 @@ const AlertsModule = () => {
     dailySummary.channels.forEach(channel => {
       sendNotification({
         id: Date.now(),
-        title: '📊 Resumen Diario - Predix',
+        title: '📊 Resumen Diario - MakiOS',
         description: summaryMessage,
         type: 'summary'
       }, channel, { priority: 'medium', immediate: true });
@@ -693,7 +693,7 @@ const AlertsModule = () => {
     weeklySummary.channels.forEach(channel => {
       sendNotification({
         id: Date.now(),
-        title: '📈 Resumen Semanal - Predix',
+        title: '📈 Resumen Semanal - MakiOS',
         description: summaryMessage,
         type: 'weekly_summary'
       }, channel, { priority: 'medium', immediate: true });
@@ -914,7 +914,7 @@ const AlertsModule = () => {
   // Exportar reporte
   const exportReport = (format) => {
     const reportContent = generateExportableReport(format);
-    const fileName = `predix-alerts-report-${new Date().toISOString().split('T')[0]}.${format}`;
+    const fileName = `makios-alerts-report-${new Date().toISOString().split('T')[0]}.${format}`;
     
     const blob = new Blob([reportContent], { 
       type: format === 'csv' ? 'text/csv' : 'application/json' 

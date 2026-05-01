@@ -149,7 +149,7 @@ export default function EmailFunnelModule() {
 
   const downloadWA = () => {
     const all = curSeq.msgs.map((m, i) => `══ ${m.moment} ══\n🕐 ${m.delay}\n\n${m.tpl(waData)}`).join('\n\n' + '─'.repeat(40) + '\n\n');
-    const blob = new Blob([`SECUENCIA WHATSAPP — ${curSeq.label}\nPredix Agency OS\n\n${all}`], { type: 'text/plain' });
+    const blob = new Blob([`SECUENCIA WHATSAPP — ${curSeq.label}\nMakiOS Agency OS\n\n${all}`], { type: 'text/plain' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a'); a.href = url; a.download = `secuencia-${waSeq}.txt`; a.click();
     URL.revokeObjectURL(url);

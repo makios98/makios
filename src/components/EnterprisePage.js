@@ -109,7 +109,7 @@ const EnterprisePage = () => {
 
   const testimonials = [
     {
-      quote: "Predix Enterprise nos permitió anticipar tendencias de mercado con 72 horas de ventaja, resultando en un incremento del 340% en engagement de nuestras campañas.",
+      quote: "MakiOS Enterprise nos permitió anticipar tendencias de mercado con 72 horas de ventaja, resultando en un incremento del 340% en engagement de nuestras campañas.",
       author: "Sarah Johnson",
       position: "CMO, Global Tech Corp",
       company: "Fortune 100",
@@ -181,7 +181,7 @@ const EnterprisePage = () => {
               <div className="w-8 h-8 bg-gradient-to-r from-purple-500 to-pink-500 rounded-lg flex items-center justify-center">
                 <Building2 className="w-5 h-5 text-white" />
               </div>
-              <span className="text-xl font-bold text-white">Predix</span>
+              <span className="text-xl font-bold text-white">MakiOS</span>
               <span className="text-xs bg-purple-500/20 text-purple-400 px-2 py-1 rounded-full">Enterprise</span>
             </div>
 
@@ -242,7 +242,7 @@ const EnterprisePage = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3 }}
           >
-            <p className="text-gray-400 mb-8">Empresas Fortune 500 confían en Predix</p>
+            <p className="text-gray-400 mb-8">Empresas Fortune 500 confían en MakiOS</p>
             <div className="grid grid-cols-3 md:grid-cols-6 gap-8 items-center">
               {clientLogos.map((client, index) => (
                 <motion.div
@@ -269,7 +269,7 @@ const EnterprisePage = () => {
           >
             <h2 className="text-4xl font-bold text-white mb-6">Características Enterprise</h2>
             <p className="text-xl text-gray-400">
-              Todo lo que necesitas para implementar Predix a escala corporativa
+              Todo lo que necesitas para implementar MakiOS a escala corporativa
             </p>
           </motion.div>
 
@@ -473,11 +473,11 @@ const EnterprisePage = () => {
           >
             <Briefcase className="w-16 h-16 text-purple-400 mx-auto mb-6" />
             <h2 className="text-3xl font-bold text-white mb-4">
-              ¿Listo para Implementar Predix Enterprise?
+              ¿Listo para Implementar MakiOS Enterprise?
             </h2>
             <p className="text-xl text-gray-400 mb-8">
               Habla con nuestro equipo de ventas para una demostración personalizada 
-              y descubre cómo Predix puede transformar tu organización
+              y descubre cómo MakiOS puede transformar tu organización
             </p>
             
             <div className="flex flex-col sm:flex-row gap-4 justify-center">

@@ -11,6 +11,8 @@ import toast from 'react-hot-toast';
 
 import { pricingPlans } from '../data/pricingData';
 import useStore from '../store/useStore';
+import authService from '../services/authService';
+import { supabase } from '../services/supabaseClient';
 
 // ============================================
 // TYPES & INTERFACES
@@ -105,7 +107,7 @@ const AuthPage: React.FC = () => {
 
     const testimonials: Testimonial[] = [
         {
-            quote: "Predix nos ayudó a incrementar nuestro engagement en 340% anticipando tendencias virales.",
+            quote: "MakiOS nos ayudó a incrementar nuestro engagement en 340% anticipando tendencias virales.",
             author: "Sarah Johnson",
             position: "CMO, TechCorp",
             avatar: "👩‍💼"
@@ -174,69 +176,42 @@ const AuthPage: React.FC = () => {
 
         setIsLoading(true);
 
-        // Simulate API call
-        const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
-
         try {
-            let response;
             if (isLogin) {
-                response = await fetch(`${API_URL}/users/login`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ email: formData.email, password: formData.password })
+                const { user } = await authService.login({
+                    email: formData.email,
+                    password: formData.password
                 });
+                login(user);
+                toast.success('¡Bienvenido de nuevo!');
             } else {
-                response = await fetch(`${API_URL}/users/register`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        name: formData.name,
-                        username: formData.email.split('@')[0], // Generate a default username since form doesn't have it
-                        email: formData.email,
-                        password: formData.password
-                    })
+                const { user } = await authService.register({
+                    full_name: formData.name,
+                    username: formData.email.split('@')[0],
+                    email: formData.email,
+                    password: formData.password
                 });
+                login(user);
+                toast.success('¡Cuenta creada exitosamente!');
             }
 
-            const data = await response.json();
-
-            if (response.ok) {
-                // Success
-                toast.success(isLogin ? 'Bienvenido de nuevo!' : 'Cuenta creada exitosamente');
-
-                // Construct user object (merge data.user with plan details if registering)
-                const userToLogin = {
-                    ...data.user,
-                    status: 'active', // Should come from backend ideally
-                    planId: selectedPlan.id, // Should sync with backend
-                    planName: selectedPlan.name
-                };
-
-                login(userToLogin);
-                navigate('/dashboard');
-            } else {
-                toast.error(data.error || 'Error en autenticación');
-                // setErrors({ submit: data.error || 'Error desconocido' });
-            }
-        } catch (error) {
-            console.error('Auth Error:', error);
-            
-            // MODO DE PRUEBA OFFLINE (Temporal)
-            toast.success('Modo de prueba: Entrando offline');
-            const mockUser = {
-                id: '12345',
-                name: formData.name || 'Usuario de Prueba',
-                email: formData.email,
-                status: 'active',
-                planId: selectedPlan.id,
-                planName: selectedPlan.name
-            };
-            login(mockUser);
             navigate('/dashboard');
-            
+        } catch (error: any) {
+            console.error('Auth error:', error);
+            toast.error(error.message || 'Error en la autenticación');
         } finally {
             setIsLoading(false);
         }
+    };
+
+    const handleGoogleLogin = async () => {
+        const { error } = await supabase.auth.signInWithOAuth({
+            provider: 'google',
+            options: {
+                redirectTo: `${window.location.origin}/dashboard`
+            }
+        });
+        if (error) toast.error('Error al conectar con Google');
     };
 
     const switchMode = (): void => {
@@ -273,11 +248,11 @@ const AuthPage: React.FC = () => {
                         </motion.button>
 
                         <div className="flex items-center justify-center gap-3 mb-6">
-                            <img src="/logo.png" alt="Predix Logo" className="w-32 h-16 object-contain" />
+                            <img src="/logo.png" alt="MakiOS Logo" className="w-32 h-16 object-contain" />
                         </div>
 
                         <h1 className="text-3xl font-bold text-white mb-2">
-                            {isLogin ? 'Bienvenido de vuelta' : 'Únete a Predix'}
+                            {isLogin ? 'Bienvenido de vuelta' : 'Únete a MakiOS'}
                         </h1>
                         <p className="text-gray-400">
                             {isLogin
@@ -296,8 +271,9 @@ const AuthPage: React.FC = () => {
                         transition={{ delay: 0.1 }}
                     >
                         {/* Google Sign In Button */}
-                        <motion.a
-                            href={`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/auth/google`}
+                        <motion.button
+                            type="button"
+                            onClick={handleGoogleLogin}
                             className="w-full bg-white text-gray-700 font-semibold py-3 rounded-lg flex items-center justify-center gap-3 hover:bg-gray-50 transition-all border border-gray-600 hover:border-gray-400 mb-6"
                             whileHover={{ scale: 1.02 }}
                             whileTap={{ scale: 0.98 }}
@@ -321,7 +297,7 @@ const AuthPage: React.FC = () => {
                                 />
                             </svg>
                             <span>Continuar con Google</span>
-                        </motion.a>
+                        </motion.button>
 
                         <div className="relative flex items-center justify-center mb-6">
                             <div className="border-t border-gray-700 w-full absolute"></div>

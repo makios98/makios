@@ -21,7 +21,7 @@ const DemoPage = () => {
   const demoSteps = [
     {
       title: "Recolección de Datos",
-      description: "Predix monitorea más de 50 plataformas en tiempo real",
+      description: "MakiOS monitorea más de 50 plataformas en tiempo real",
       icon: Globe,
       duration: 3000,
       action: () => {
@@ -163,7 +163,7 @@ const DemoPage = () => {
               <div className="w-8 h-8 bg-gradient-to-r from-green-500 to-emerald-400 rounded-lg flex items-center justify-center">
                 <Play className="w-5 h-5 text-white" />
               </div>
-              <span className="text-xl font-bold text-white">Predix</span>
+              <span className="text-xl font-bold text-white">MakiOS</span>
               <span className="text-xs bg-green-500/20 text-green-400 px-2 py-1 rounded-full">Demo Live</span>
             </div>
 
@@ -193,7 +193,7 @@ const DemoPage = () => {
               Demo <span className="bg-gradient-to-r from-green-400 to-emerald-400 bg-clip-text text-transparent">Interactivo</span>
             </h1>
             <p className="text-xl text-gray-400 max-w-3xl mx-auto mb-8">
-              Experimenta en tiempo real cómo Predix identifica y predice tendencias virales 
+              Experimenta en tiempo real cómo MakiOS identifica y predice tendencias virales 
               con precisión del 99.7%
             </p>
 
@@ -447,7 +447,7 @@ const DemoPage = () => {
               ¿Impresionado con el Demo?
             </h2>
             <p className="text-xl text-gray-400 mb-8">
-              Esto es solo una pequeña muestra del poder de Predix. 
+              Esto es solo una pequeña muestra del poder de MakiOS. 
               Regístrate gratis y accede a todas las funcionalidades
             </p>
             

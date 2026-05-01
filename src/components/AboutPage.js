@@ -45,7 +45,7 @@ const AboutPage = () => {
                     <div className="w-10 h-10 bg-gradient-to-r from-[#007bff] to-[#00ff9d] rounded-xl flex items-center justify-center">
                         <Brain className="w-6 h-6 text-white" />
                     </div>
-                    <span className="text-2xl font-bold gradient-text">Predix</span>
+                    <span className="text-2xl font-bold gradient-text">MakiOS</span>
                 </div>
                 <button
                     onClick={() => navigate('/')}
@@ -109,7 +109,7 @@ const AboutPage = () => {
                         viewport={{ once: true }}
                     >
                         <h2 className="text-3xl md:text-5xl font-bold text-white mb-6">Nuestros Valores</h2>
-                        <p className="text-gray-400 max-w-2xl mx-auto">Los pilares fundamentales que impulsan cada línea de código y cada decisión en Predix.</p>
+                        <p className="text-gray-400 max-w-2xl mx-auto">Los pilares fundamentales que impulsan cada línea de código y cada decisión en MakiOS.</p>
                     </motion.div>
 
                     <div className="grid md:grid-cols-3 gap-8">

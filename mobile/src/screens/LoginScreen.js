@@ -19,7 +19,7 @@ const LoginScreen = () => {
             navigation.replace('Main');
         } else {
             // Fallback for empty
-            login({ name: 'Usuario Demo', email: 'demo@predix.ai' });
+            login({ name: 'Usuario Demo', email: 'demo@makios.ai' });
             navigation.replace('Main');
         }
     };
@@ -46,7 +46,7 @@ const LoginScreen = () => {
                                 <Sparkles color="white" size={32} />
                             </LinearGradient>
                         </View>
-                        <Text className="text-3xl font-bold text-white mb-2">Predix</Text>
+                        <Text className="text-3xl font-bold text-white mb-2">MakiOS</Text>
                         <Text className="text-gray-400 text-center">
                             Inteligencia Artificial para{'\n'}Dominar las Tendencias
                         </Text>

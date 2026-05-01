@@ -233,7 +233,7 @@ const MainDashboard = () => {
   const [showOnboarding, setShowOnboarding] = useState(false);
 
   useEffect(() => {
-    const hasSeenTour = localStorage.getItem('predix_tour_completed');
+    const hasSeenTour = localStorage.getItem('makios_tour_completed');
     if (!hasSeenTour) {
       setTimeout(() => setShowOnboarding(true), 1500);
     }
@@ -241,7 +241,7 @@ const MainDashboard = () => {
 
   const completeOnboarding = () => {
     setShowOnboarding(false);
-    localStorage.setItem('predix_tour_completed', 'true');
+    localStorage.setItem('makios_tour_completed', 'true');
     showToast('¡Todo listo! Explora el dashboard libremente.', 'success');
   };
   // ---------------------------
@@ -286,7 +286,7 @@ const MainDashboard = () => {
     const contextMessage = {
       id: Date.now(),
       type: 'ai',
-      message: `🎯 ¡Predix detectó una nueva tendencia! "${trend.name}" en la categoría ${trend.category} está creciendo ${trend.growth} con un score de ${trend.score}. ¿Te gustaría que genere copy optimizado para esta tendencia?`,
+      message: `🎯 ¡MakiOS detectó una nueva tendencia! "${trend.name}" en la categoría ${trend.category} está creciendo ${trend.growth} con un score de ${trend.score}. ¿Te gustaría que genere copy optimizado para esta tendencia?`,
       time: 'Ahora',
       priority: 'high'
     };
@@ -332,7 +332,7 @@ const MainDashboard = () => {
         aiResponse = {
           id: Date.now() + 1,
           type: 'ai',
-          message: `🤖 Entiendo tu consulta: "${chatMessage}". Como IA de Predix, puedo ayudarte con:\n\n• Análisis de tendencias en tiempo real\n• Generación de copy optimizado\n• Predicciones de crecimiento\n• Estrategias de contenido\n\n¿En qué te gustaría que me enfoque?`,
+          message: `🤖 Entiendo tu consulta: "${chatMessage}". Como IA de MakiOS, puedo ayudarte con:\n\n• Análisis de tendencias en tiempo real\n• Generación de copy optimizado\n• Predicciones de crecimiento\n• Estrategias de contenido\n\n¿En qué te gustaría que me enfoque?`,
           time: 'Ahora',
           priority: 'medium'
         };
@@ -537,7 +537,7 @@ const MainDashboard = () => {
                 animate={{ opacity: 1 }}
                 className={`text-lg font-bold ${theme === 'dark' ? 'gradient-text' : 'text-gray-900'}`}
               >
-                Predix
+                MakiOS
               </motion.div>
             )}
           </div>
@@ -641,7 +641,7 @@ const MainDashboard = () => {
             {sidebarOpen && (
               <div className="flex-1 min-w-0">
                 <p className={`font-medium truncate text-sm ${theme === 'dark' ? 'text-white' : 'text-gray-800'}`}>{user?.name || 'Usuario'}</p>
-                <p className="text-gray-500 text-xs truncate">{user?.email || 'usuario@predix.app'}</p>
+                <p className="text-gray-500 text-xs truncate">{user?.email || 'usuario@makios.app'}</p>
               </div>
             )}
           </div>
@@ -943,7 +943,7 @@ const MainDashboard = () => {
                         <div className="mx-auto w-16 h-16 bg-gradient-to-tr from-[#00ff9d] to-[#007bff] rounded-2xl flex items-center justify-center mb-4 shadow-lg shadow-blue-500/20">
                           <Sparkles className="w-8 h-8 text-black" />
                         </div>
-                        <h2 className="text-2xl font-bold text-white mb-2">¡Bienvenido a Predix! 🚀</h2>
+                        <h2 className="text-2xl font-bold text-white mb-2">¡Bienvenido a MakiOS! 🚀</h2>
                         <p className="text-gray-400">
                           Tu centro de comando para detectar tendencias virales antes que nadie.
                         </p>

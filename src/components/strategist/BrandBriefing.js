@@ -47,7 +47,7 @@ const BrandBriefing = () => {
             <input
               type="text" disabled={!isEditing} value={formData.brandName}
               onChange={e => setFormData({...formData, brandName: e.target.value})}
-              placeholder="Ej: Predix Tech"
+              placeholder="Ej: MakiOS Tech"
               className="w-full bg-[#111318] border border-gray-700/80 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-blue-500 transition-colors disabled:opacity-50"
             />
           </div>

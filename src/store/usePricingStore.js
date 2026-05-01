@@ -131,7 +131,7 @@ const usePricingStore = create(
             'Bonus $100 por cada 10 referidos activos',
             'Acceso VIP a eventos y webinars',
             'Contenido exclusivo para promoción',
-            'Certificación oficial Partner Predix',
+            'Certificación oficial Partner MakiOS',
             'Soporte dedicado para embajadores',
             'Dashboard de afiliados con métricas',
             'Material de marketing personalizado',
@@ -147,7 +147,7 @@ const usePricingStore = create(
           },
           requirements: [
             'Mínimo 1,000 seguidores en redes',
-            'Crear contenido sobre Predix (2 posts/mes)',
+            'Crear contenido sobre MakiOS (2 posts/mes)',
             'Generar mínimo 5 referidos en 3 meses',
             'Mantener engagement activo'
           ],
@@ -307,7 +307,7 @@ const usePricingStore = create(
       })
     }),
     {
-      name: 'predix-pricing-store',
+      name: 'makios-pricing-store',
       partialize: (state) => ({
         currentPlan: state.currentPlan,
         billingCycle: state.billingCycle,

@@ -4,6 +4,7 @@
  */
 
 import axios from 'axios';
+import { supabase } from './supabaseClient';
 
 // API configuration — Backend: Python FastAPI (port 8000)
 const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000/api/v1';
@@ -20,8 +21,11 @@ const apiClient = axios.create({
 
 // Request interceptor
 apiClient.interceptors.request.use(
-    (config: any) => {
-        const token = localStorage.getItem('token');
+    async (config: any) => {
+        // Get token from Supabase session
+        const { data: { session } } = await supabase.auth.getSession();
+        const token = session?.access_token;
+        
         if (token && config.headers) {
             config.headers.Authorization = `Bearer ${token}`;
         }
@@ -47,53 +51,20 @@ apiClient.interceptors.response.use(
         return response;
     },
     async (error: any) => {
-        const originalRequest = error.config;
-
-        // Handle 401 Unauthorized - Token refresh
-        if (error.response?.status === 401 && !originalRequest._retry) {
-            originalRequest._retry = true;
-
-            try {
-                const refreshToken = localStorage.getItem('refresh_token');
-                if (refreshToken) {
-                    const response = await axios.post(`${API_BASE_URL}/users/refresh-token`, {
-                        refresh_token: refreshToken,
-                    });
-
-                    const { access_token } = response.data as { access_token: string };
-                    localStorage.setItem('token', access_token);
-
-                    if (originalRequest.headers) {
-                        originalRequest.headers.Authorization = `Bearer ${access_token}`;
-                    }
-                    return apiClient(originalRequest);
-                }
-            } catch (refreshError) {
-                localStorage.removeItem('token');
-                localStorage.removeItem('refresh_token');
-                window.location.href = '/login';
-                return Promise.reject(refreshError);
-            }
+        // Handle 401 Unauthorized - Redirect to login if needed
+        if (error.response?.status === 401) {
+            window.location.href = '/login';
         }
-
         return Promise.reject(error);
     }
 );
 
 // API Service
 const apiService = {
-    // Set auth token
-    setAuthToken: (token: string | null): void => {
-        if (token) {
-            localStorage.setItem('token', token);
-        } else {
-            localStorage.removeItem('token');
-        }
-    },
-
     // Check if authenticated
-    isAuthenticated: (): boolean => {
-        return !!localStorage.getItem('token');
+    isAuthenticated: async (): Promise<boolean> => {
+        const { data: { session } } = await supabase.auth.getSession();
+        return !!session;
     },
 
     // Generic GET request

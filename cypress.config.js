@@ -40,11 +40,11 @@ module.exports = defineConfig({
         env: {
             apiUrl: 'http://localhost:8000',
             testUser: {
-                email: 'test@predix.com',
+                email: 'test@makios.com',
                 password: 'TestPassword123!',
             },
             adminUser: {
-                email: 'admin@predix.com',
+                email: 'admin@makios.com',
                 password: 'AdminPassword123!',
             },
         },

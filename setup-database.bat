@@ -1,11 +1,11 @@
 @echo off
 REM ========================================
-REM Predix Database Setup (Python Alembic)
+REM MakiOS Database Setup (Python Alembic)
 REM ========================================
 
 echo.
 echo ========================================
-echo   PREDIX DATABASE SETUP
+echo   MAKIOS DATABASE SETUP
 echo ========================================
 echo.
 
@@ -17,9 +17,9 @@ if %errorlevel% neq 0 (
 )
 
 echo [1/3] Creating database and user...
-psql -U postgres -c "CREATE USER predix_user WITH PASSWORD 'predix_pass';" 2>nul
-psql -U postgres -c "CREATE DATABASE predix_db OWNER predix_user;" 2>nul
-psql -U postgres -c "GRANT ALL PRIVILEGES ON DATABASE predix_db TO predix_user;" 2>nul
+psql -U postgres -c "CREATE USER makios_user WITH PASSWORD 'makios_pass';" 2>nul
+psql -U postgres -c "CREATE DATABASE makios_db OWNER makios_user;" 2>nul
+psql -U postgres -c "GRANT ALL PRIVILEGES ON DATABASE makios_db TO makios_user;" 2>nul
 
 echo.
 echo [2/3] Running Alembic Migrations...
@@ -34,7 +34,7 @@ cd ..
 
 echo.
 echo [3/3] Verifying database...
-psql -U predix_user -d predix_db -c "\dt"
+psql -U makios_user -d makios_db -c "\dt"
 
 echo.
 echo ========================================

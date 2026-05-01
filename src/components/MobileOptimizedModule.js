@@ -64,7 +64,7 @@ const MobileOptimizedModule = () => {
 
   const handleShare = async () => {
     await shareContent({
-      title: 'Predix - Predicción de Tendencias',
+      title: 'MakiOS - Predicción de Tendencias',
       text: 'Descubre las próximas tendencias virales con IA',
       url: window.location.href
     });
@@ -82,7 +82,7 @@ const MobileOptimizedModule = () => {
         <div className="flex items-center justify-between p-4">
           <div className="flex items-center gap-3">
             <Smartphone className="w-6 h-6 text-purple-400" />
-            <h1 className="text-lg font-bold text-white">Predix Mobile</h1>
+            <h1 className="text-lg font-bold text-white">MakiOS Mobile</h1>
           </div>
           
           <div className="flex items-center gap-2">

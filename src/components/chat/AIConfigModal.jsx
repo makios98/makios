@@ -24,7 +24,7 @@ const AIConfigModal = ({ isOpen, onClose, onSave, currentProvider, currentKeys }
                             <X className="w-6 h-6" />
                         </button>
                     </div>
-                    <p className="text-blue-100 text-sm mt-2">Conecta tu IA favorita para potenciar Predix</p>
+                    <p className="text-blue-100 text-sm mt-2">Conecta tu IA favorita para potenciar MakiOS</p>
                 </div>
 
                 {/* Content */}
@@ -71,7 +71,7 @@ const AIConfigModal = ({ isOpen, onClose, onSave, currentProvider, currentKeys }
                                     <Check className="w-6 h-6 text-white" />
                                 </div>
                                 <div>
-                                    <h3 className="text-white font-bold text-sm">Predix Pro Activado</h3>
+                                    <h3 className="text-white font-bold text-sm">MakiOS Pro Activado</h3>
                                     <p className="text-blue-200 text-xs">Tu licencia incluye acceso ilimitado a Gemini AI.</p>
                                 </div>
                             </div>

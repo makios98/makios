@@ -162,7 +162,7 @@ const HelpPanel = () => {
                                                 ¿Cómo programo contenido?
                                             </summary>
                                             <p className="mt-2 text-gray-400 text-sm pl-4">
-                                                Ve al Calendario, elige una fecha y hora, y Predix te recordará cuándo publicar.
+                                                Ve al Calendario, elige una fecha y hora, y MakiOS te recordará cuándo publicar.
                                             </p>
                                         </details>
                                     </div>

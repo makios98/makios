@@ -79,7 +79,7 @@ const Settings = ({ currentUser }) => {
         transition={{ duration: 0.6 }}
       >
         <h1 className="text-4xl font-bold text-white mb-2">Configuración</h1>
-        <p className="text-gray-400 text-lg">Personaliza tu experiencia en Predix</p>
+        <p className="text-gray-400 text-lg">Personaliza tu experiencia en MakiOS</p>
       </motion.div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">

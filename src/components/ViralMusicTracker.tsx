@@ -1,7 +1,7 @@
 /**
  * Viral Music Tracker - Main Component
  * Complete music discovery and content strategy tool with ALL 12 Features
- * REDESIGNED to integrate seamlessly with Predix Dashboard
+ * REDESIGNED to integrate seamlessly with MakiOS Dashboard
  */
 
 import React, { useState, useEffect } from 'react';
